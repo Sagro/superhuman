@@ -58,13 +58,10 @@ jobs:
           git pull --rebase
           git push
 
-  deploy:
+  build:
     needs: telegram
     if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.telegram.outputs.changed == 'true') }}
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -77,5 +74,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
