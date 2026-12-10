@@ -36,7 +36,7 @@ Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e roma
 
 ## Come funziona il sistema
 - Ogni mattina alle **07:00** il bot Telegram ti manda la lezione del giorno. Sotto ci sono i pulsanti **✅ Fatta** e il voto **1-5** su quanto l'hai capita.
-- Il sistema registra i pulsanti entro circa un'ora e la dashboard li mostra su telefono e PC.
+- Il sistema registra i pulsanti entro pochi minuti e la dashboard li mostra su telefono e PC.
 - La **dashboard** (GitHub Pages) ha cinque sezioni: Oggi, Calendario, Archivio, Progressi e Ripasso.
 - Le lezioni sono file Markdown in `lezioni/` e restano tue anche senza Claude.
 - Se le lezioni finiscono, il bot ti avvisa. Puoi generarne altre con Claude o, in mancanza, con il prompt di [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) in qualsiasi chatbot.

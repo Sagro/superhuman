@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -147,9 +148,19 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
              markup=tastiera(id_lezione))
 
 
-def elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi):
-    r = tg.chiama("getUpdates", offset=progressi.get("telegram_offset", 0) + 1 if progressi.get("telegram_offset") else 0,
-                  timeout=0, allowed_updates=["message", "callback_query"])
+def elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, secondi=0):
+    """Legge i messaggi in arrivo; se secondi > 0 resta in ascolto per quel tempo e risponde subito."""
+    fine = time.monotonic() + secondi
+    cambiato = elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, 0)
+    while (resto := fine - time.monotonic()) > 1:
+        cambiato |= elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, int(min(25, resto)))
+    return cambiato
+
+
+def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, attesa):
+    offset = progressi.get("telegram_offset") or 0
+    r = tg.chiama("getUpdates", offset=offset + 1 if offset else 0,
+                  timeout=attesa, allowed_updates=["message", "callback_query"])
     if not r.get("ok"):
         print("Avviso: getUpdates fallito:", r, file=sys.stderr)
         return False
@@ -182,14 +193,20 @@ def elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi):
                     invia_lezione(tg, id_oggi, config, programma, file_lezioni)
                 else:
                     tg.invia(f"Il percorso inizia il {config['data_inizio']}.")
+            elif testo.startswith("/lezione"):
+                parti = testo.split()
+                if len(parti) == 2 and re.fullmatch(r"s\d\dg[1-7]", parti[1]):
+                    invia_lezione(tg, parti[1], config, programma, file_lezioni)
+                else:
+                    tg.invia("Scrivi ad esempio: /lezione s01g1 (settimana 01, giorno 1 = lunedì)")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
                 voti = [v["voto"] for v in fatte.values() if "voto" in v]
                 media = f"{sum(voti) / len(voti):.1f}" if voti else "-"
                 tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>")
             else:
-                tg.invia("Comandi: /oggi (rimanda la lezione di oggi), /stato (i tuoi progressi).\n"
-                         "Nota: rispondo a ogni controllo orario, non all'istante.")
+                tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
+                         "/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
     return cambiato
 
 
@@ -198,6 +215,7 @@ def main():
     ap.add_argument("--forza", action="store_true")
     ap.add_argument("--id")
     ap.add_argument("--prova", action="store_true")
+    ap.add_argument("--ascolta", type=int, default=0, help="secondi di ascolto dei messaggi")
     args = ap.parse_args()
 
     config, programma = carica_config(), carica_programma()
@@ -226,6 +244,9 @@ def main():
         print(f"Inviata la lezione {id_oggi}")
     else:
         print(f"Nessun invio (oggi={oggi}, lezione={id_oggi}, già inviata={gia_inviata}, orario passato={orario_passato})")
+
+    if args.ascolta and not args.prova:
+        cambiato |= elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, args.ascolta)
 
     if cambiato:
         salva_progressi(progressi)

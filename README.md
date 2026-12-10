@@ -26,8 +26,8 @@ Poi **Actions → Superhuman → Run workflow**. La dashboard sarà su `https://
 Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Telegram avranno il link alla lezione.
 
 ## Come funziona
-- Ogni ora GitHub Actions registra i pulsanti premuti su Telegram e, dopo le 07:00 (`config.json`), invia la lezione del giorno una sola volta.
-- Comandi del bot: `/oggi` (rimanda la lezione di oggi), `/stato` (progressi). Le risposte arrivano al controllo orario successivo.
+- Ogni 5 minuti GitHub Actions resta in ascolto per 2 minuti e mezzo: risponde a pulsanti e comandi e, dopo le 07:00 (`config.json`), invia la lezione del giorno una sola volta.
+- Comandi del bot: `/oggi` (lezione di oggi), `/lezione s01g1` (lezione a scelta), `/stato` (progressi). Di solito risponde in pochi secondi, al massimo in qualche minuto.
 - Le lezioni sono file Markdown in `lezioni/`. Per aggiungerne: generale con Claude o con [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) e fai push.
 
 ## Comandi utili in locale

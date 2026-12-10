@@ -2,13 +2,17 @@ name: Superhuman
 
 on:
   schedule:
-    - cron: "7 * * * *"      # ogni ora: registra i pulsanti e, dopo l'orario di invio, manda la lezione
+    - cron: "*/5 * * * *"    # ogni 5 minuti: risponde a pulsanti e comandi e, dopo l'orario di invio, manda la lezione
   workflow_dispatch:
     inputs:
       invia_ora:
         description: "Invia subito la lezione di oggi (anche se già inviata)"
         type: boolean
         default: false
+      lezione:
+        description: "Oppure invia una lezione a scelta (es. s01g1); lascia vuoto per nessuna"
+        type: string
+        default: ""
   push:
     branches: [main]
 
@@ -37,7 +41,13 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/invia_telegram.py ${{ inputs.invia_ora && '--forza' || '' }}
+          INVIA_ORA: ${{ inputs.invia_ora }}
+          LEZIONE: ${{ inputs.lezione }}
+        run: |
+          ARGS="--ascolta 150"
+          if [ "$INVIA_ORA" = "true" ]; then ARGS="$ARGS --forza"; fi
+          if [[ "$LEZIONE" =~ ^s[0-9]{2}g[1-7]$ ]]; then ARGS="$ARGS --id $LEZIONE"; fi
+          python scripts/invia_telegram.py $ARGS
       - name: Salva i progressi
         if: steps.invio.outputs.changed == 'true'
         run: |
