@@ -1,0 +1,71 @@
+name: Superhuman
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # ogni ora: registra i pulsanti e, dopo l'orario di invio, manda la lezione
+  workflow_dispatch:
+    inputs:
+      invia_ora:
+        description: "Invia subito la lezione di oggi (anche se già inviata)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: superhuman
+  cancel-in-progress: false
+
+jobs:
+  telegram:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.invio.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lezione e progressi
+        id: invio
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/invia_telegram.py ${{ inputs.invia_ora && '--forza' || '' }}
+      - name: Salva i progressi
+        if: steps.invio.outputs.changed == 'true'
+        run: |
+          git config user.name "superhuman-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati/progressi.json
+          git commit -m "Aggiorna progressi"
+          git pull --rebase
+          git push
+
+  deploy:
+    needs: telegram
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.telegram.outputs.changed == 'true') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4

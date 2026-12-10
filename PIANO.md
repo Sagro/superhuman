@@ -1,0 +1,47 @@
+# Piano Superhuman: cultura generale e dialettica in 6 mesi
+
+Obiettivo: arricchire la cultura generale e migliorare il modo di parlare, argomentare e stare in pubblico, studiando **40-60 minuti al giorno**, partendo da ciò che è più famoso e importante.
+
+Primo ciclo: **26 settimane** (dal 14/12/2026). Poi si ripete, approfondendo ciò che è piaciuto di più.
+Il calendario giorno per giorno è in [CALENDARIO.md](CALENDARIO.md).
+
+## Le 9 aree
+Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e romana · Arte · Storia mondiale e geopolitica · Psicologia e bias cognitivi · Scienza ed economia · Dialettica (parlare, argomentare, public speaking).
+
+## Il metodo
+1. **Poco ma ogni giorno**: una lezione da 10-15 minuti di lettura, su un solo tema.
+2. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard, 5-10 minuti al giorno. Il CSV per Anki è in `dati/flashcard.csv`.
+3. **Tecnica di Feynman**: a fine lezione spiega l'argomento **a voce in 2 minuti**, come a un amico. È anche allenamento alla dialettica.
+4. **Collegamenti**: ogni lezione rimanda ad altre. Le cose collegate si ricordano.
+5. **Frasi spendibili**: ogni lezione chiude con 2-3 idee o citazioni da usare in conversazione.
+
+### La sessione giornaliera (~45-60 min)
+| Fase | Tempo |
+|---|---|
+| Ripasso flashcard | 5-10 min |
+| Lettura della lezione | 15-20 min |
+| Spiegazione a voce + 3 righe di appunti | 10 min |
+| Facoltativo: podcast o video ([RISORSE.md](RISORSE.md)) | 10-20 min |
+
+### La settimana
+| Giorno | Area |
+|---|---|
+| Lunedì | Filosofia |
+| Martedì | Storia d'Italia e politica |
+| Mercoledì | Letteratura |
+| Giovedì | Mitologia (settimane dispari) / Arte (settimane pari) |
+| Venerdì | A rotazione: Geopolitica → Psicologia → Scienza ed economia |
+| Sabato | Dialettica, con un esercizio parlato (registrati 2-3 minuti) |
+| Domenica | Quiz della settimana + racconta a qualcuno una cosa imparata |
+
+## Come funziona il sistema
+- Ogni mattina alle **07:00** il bot Telegram ti manda la lezione del giorno. Sotto ci sono i pulsanti **✅ Fatta** e il voto **1-5** su quanto l'hai capita.
+- Il sistema registra i pulsanti entro circa un'ora e la dashboard li mostra su telefono e PC.
+- La **dashboard** (GitHub Pages) ha cinque sezioni: Oggi, Calendario, Archivio, Progressi e Ripasso.
+- Le lezioni sono file Markdown in `lezioni/` e restano tue anche senza Claude.
+- Se le lezioni finiscono, il bot ti avvisa. Puoi generarne altre con Claude o, in mancanza, con il prompt di [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) in qualsiasi chatbot.
+
+## Check periodici
+- **Dopo 2 settimane**: ritmo, difficoltà, lunghezza delle lezioni, aree da allargare o ridurre.
+- **A metà ciclo (settimana 13)**: guarda le aree con il voto medio più basso nella dashboard e ripassale.
+- **Fine ciclo**: il discorso finale di 5 minuti (sabato della settimana 26) e la scelta dei temi per il secondo ciclo.

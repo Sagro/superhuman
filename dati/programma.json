@@ -1,0 +1,1472 @@
+{
+ "aree": {
+  "filosofia": "Filosofia",
+  "storia-italia": "Storia d'Italia e politica",
+  "letteratura": "Letteratura",
+  "mitologia": "Mitologia",
+  "arte": "Arte",
+  "geopolitica": "Storia mondiale e geopolitica",
+  "psicologia": "Psicologia e bias",
+  "scienza-economia": "Scienza ed economia",
+  "dialettica": "Dialettica",
+  "ripasso": "Ripasso e quiz"
+ },
+ "lezioni": [
+  {
+   "id": "s01g1",
+   "settimana": 1,
+   "giorno": 1,
+   "data": "2026-12-14",
+   "area": "filosofia",
+   "titolo": "I Presocratici: la nascita della filosofia"
+  },
+  {
+   "id": "s01g2",
+   "settimana": 1,
+   "giorno": 2,
+   "data": "2026-12-15",
+   "area": "storia-italia",
+   "titolo": "Roma 1: dalla fondazione alla Repubblica"
+  },
+  {
+   "id": "s01g3",
+   "settimana": 1,
+   "giorno": 3,
+   "data": "2026-12-16",
+   "area": "letteratura",
+   "titolo": "Dante 1: la vita e l'Inferno"
+  },
+  {
+   "id": "s01g4",
+   "settimana": 1,
+   "giorno": 4,
+   "data": "2026-12-17",
+   "area": "mitologia",
+   "titolo": "Dal Caos agli dei: Urano, Crono, Zeus"
+  },
+  {
+   "id": "s01g5",
+   "settimana": 1,
+   "giorno": 5,
+   "data": "2026-12-18",
+   "area": "geopolitica",
+   "titolo": "Le rivoluzioni americana e francese"
+  },
+  {
+   "id": "s01g6",
+   "settimana": 1,
+   "giorno": 6,
+   "data": "2026-12-19",
+   "area": "dialettica",
+   "titolo": "Ethos, pathos e logos: la retorica di Aristotele"
+  },
+  {
+   "id": "s01g7",
+   "settimana": 1,
+   "giorno": 7,
+   "data": "2026-12-20",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 1"
+  },
+  {
+   "id": "s02g1",
+   "settimana": 2,
+   "giorno": 1,
+   "data": "2026-12-21",
+   "area": "filosofia",
+   "titolo": "Socrate: so di non sapere"
+  },
+  {
+   "id": "s02g2",
+   "settimana": 2,
+   "giorno": 2,
+   "data": "2026-12-22",
+   "area": "storia-italia",
+   "titolo": "Roma 2: l'Impero e la sua caduta"
+  },
+  {
+   "id": "s02g3",
+   "settimana": 2,
+   "giorno": 3,
+   "data": "2026-12-23",
+   "area": "letteratura",
+   "titolo": "Dante 2: Purgatorio e Paradiso"
+  },
+  {
+   "id": "s02g4",
+   "settimana": 2,
+   "giorno": 4,
+   "data": "2026-12-24",
+   "area": "arte",
+   "titolo": "L'arte greca e romana"
+  },
+  {
+   "id": "s02g5",
+   "settimana": 2,
+   "giorno": 5,
+   "data": "2026-12-25",
+   "area": "psicologia",
+   "titolo": "Sistema 1 e Sistema 2 (Kahneman)"
+  },
+  {
+   "id": "s02g6",
+   "settimana": 2,
+   "giorno": 6,
+   "data": "2026-12-26",
+   "area": "dialettica",
+   "titolo": "Il messaggio chiaro: il metodo PREP"
+  },
+  {
+   "id": "s02g7",
+   "settimana": 2,
+   "giorno": 7,
+   "data": "2026-12-27",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 2"
+  },
+  {
+   "id": "s03g1",
+   "settimana": 3,
+   "giorno": 1,
+   "data": "2026-12-28",
+   "area": "filosofia",
+   "titolo": "Platone: il mito della caverna e le idee"
+  },
+  {
+   "id": "s03g2",
+   "settimana": 3,
+   "giorno": 2,
+   "data": "2026-12-29",
+   "area": "storia-italia",
+   "titolo": "Medioevo, Comuni e Signorie"
+  },
+  {
+   "id": "s03g3",
+   "settimana": 3,
+   "giorno": 3,
+   "data": "2026-12-30",
+   "area": "letteratura",
+   "titolo": "Petrarca e Boccaccio"
+  },
+  {
+   "id": "s03g4",
+   "settimana": 3,
+   "giorno": 4,
+   "data": "2026-12-31",
+   "area": "mitologia",
+   "titolo": "Gli dei dell'Olimpo"
+  },
+  {
+   "id": "s03g5",
+   "settimana": 3,
+   "giorno": 5,
+   "data": "2027-01-01",
+   "area": "scienza-economia",
+   "titolo": "Il metodo scientifico e Galileo"
+  },
+  {
+   "id": "s03g6",
+   "settimana": 3,
+   "giorno": 6,
+   "data": "2027-01-02",
+   "area": "dialettica",
+   "titolo": "Lo storytelling"
+  },
+  {
+   "id": "s03g7",
+   "settimana": 3,
+   "giorno": 7,
+   "data": "2027-01-03",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 3"
+  },
+  {
+   "id": "s04g1",
+   "settimana": 4,
+   "giorno": 1,
+   "data": "2027-01-04",
+   "area": "filosofia",
+   "titolo": "Aristotele: logica, etica e la via di mezzo"
+  },
+  {
+   "id": "s04g2",
+   "settimana": 4,
+   "giorno": 2,
+   "data": "2027-01-05",
+   "area": "storia-italia",
+   "titolo": "Il Rinascimento: l'Italia culla d'Europa"
+  },
+  {
+   "id": "s04g3",
+   "settimana": 4,
+   "giorno": 3,
+   "data": "2027-01-06",
+   "area": "letteratura",
+   "titolo": "Shakespeare 1: le tragedie (Amleto, Romeo e Giulietta, Macbeth)"
+  },
+  {
+   "id": "s04g4",
+   "settimana": 4,
+   "giorno": 4,
+   "data": "2027-01-07",
+   "area": "arte",
+   "titolo": "Giotto e la rivoluzione dello spazio"
+  },
+  {
+   "id": "s04g5",
+   "settimana": 4,
+   "giorno": 5,
+   "data": "2027-01-08",
+   "area": "geopolitica",
+   "titolo": "La Rivoluzione industriale"
+  },
+  {
+   "id": "s04g6",
+   "settimana": 4,
+   "giorno": 6,
+   "data": "2027-01-09",
+   "area": "dialettica",
+   "titolo": "L'ascolto attivo"
+  },
+  {
+   "id": "s04g7",
+   "settimana": 4,
+   "giorno": 7,
+   "data": "2027-01-10",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 4"
+  },
+  {
+   "id": "s05g1",
+   "settimana": 5,
+   "giorno": 1,
+   "data": "2027-01-11",
+   "area": "filosofia",
+   "titolo": "Epicurei e Stoici: come vivere bene (Seneca, Marco Aurelio)"
+  },
+  {
+   "id": "s05g2",
+   "settimana": 5,
+   "giorno": 2,
+   "data": "2027-01-12",
+   "area": "storia-italia",
+   "titolo": "Le dominazioni straniere (1500-1800)"
+  },
+  {
+   "id": "s05g3",
+   "settimana": 5,
+   "giorno": 3,
+   "data": "2027-01-13",
+   "area": "letteratura",
+   "titolo": "Shakespeare 2: Otello, Re Lear e le commedie"
+  },
+  {
+   "id": "s05g4",
+   "settimana": 5,
+   "giorno": 4,
+   "data": "2027-01-14",
+   "area": "mitologia",
+   "titolo": "Prometeo e Pandora"
+  },
+  {
+   "id": "s05g5",
+   "settimana": 5,
+   "giorno": 5,
+   "data": "2027-01-15",
+   "area": "psicologia",
+   "titolo": "Il bias di conferma"
+  },
+  {
+   "id": "s05g6",
+   "settimana": 5,
+   "giorno": 6,
+   "data": "2027-01-16",
+   "area": "dialettica",
+   "titolo": "L'arte di fare buone domande"
+  },
+  {
+   "id": "s05g7",
+   "settimana": 5,
+   "giorno": 7,
+   "data": "2027-01-17",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 5"
+  },
+  {
+   "id": "s06g1",
+   "settimana": 6,
+   "giorno": 1,
+   "data": "2027-01-18",
+   "area": "filosofia",
+   "titolo": "Agostino: tempo, interiorità e la città di Dio"
+  },
+  {
+   "id": "s06g2",
+   "settimana": 6,
+   "giorno": 2,
+   "data": "2027-01-19",
+   "area": "storia-italia",
+   "titolo": "Risorgimento 1: Mazzini e i moti"
+  },
+  {
+   "id": "s06g3",
+   "settimana": 6,
+   "giorno": 3,
+   "data": "2027-01-20",
+   "area": "letteratura",
+   "titolo": "Cervantes: Don Chisciotte"
+  },
+  {
+   "id": "s06g4",
+   "settimana": 6,
+   "giorno": 4,
+   "data": "2027-01-21",
+   "area": "arte",
+   "titolo": "Brunelleschi, Donatello, Masaccio"
+  },
+  {
+   "id": "s06g5",
+   "settimana": 6,
+   "giorno": 5,
+   "data": "2027-01-22",
+   "area": "scienza-economia",
+   "titolo": "Newton e Darwin"
+  },
+  {
+   "id": "s06g6",
+   "settimana": 6,
+   "giorno": 6,
+   "data": "2027-01-23",
+   "area": "dialettica",
+   "titolo": "Fallacie logiche 1: ad hominem, uomo di paglia, falso dilemma"
+  },
+  {
+   "id": "s06g7",
+   "settimana": 6,
+   "giorno": 7,
+   "data": "2027-01-24",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 6"
+  },
+  {
+   "id": "s07g1",
+   "settimana": 7,
+   "giorno": 1,
+   "data": "2027-01-25",
+   "area": "filosofia",
+   "titolo": "Tommaso d'Aquino: fede e ragione"
+  },
+  {
+   "id": "s07g2",
+   "settimana": 7,
+   "giorno": 2,
+   "data": "2027-01-26",
+   "area": "storia-italia",
+   "titolo": "Risorgimento 2: Cavour e la diplomazia"
+  },
+  {
+   "id": "s07g3",
+   "settimana": 7,
+   "giorno": 3,
+   "data": "2027-01-27",
+   "area": "letteratura",
+   "titolo": "Manzoni: I promessi sposi"
+  },
+  {
+   "id": "s07g4",
+   "settimana": 7,
+   "giorno": 4,
+   "data": "2027-01-28",
+   "area": "mitologia",
+   "titolo": "Persefone, Demetra e gli amori degli dei"
+  },
+  {
+   "id": "s07g5",
+   "settimana": 7,
+   "giorno": 5,
+   "data": "2027-01-29",
+   "area": "geopolitica",
+   "titolo": "Il colonialismo"
+  },
+  {
+   "id": "s07g6",
+   "settimana": 7,
+   "giorno": 6,
+   "data": "2027-01-30",
+   "area": "dialettica",
+   "titolo": "Fallacie logiche 2: pendio scivoloso, appello all'autorità, alla maggioranza"
+  },
+  {
+   "id": "s07g7",
+   "settimana": 7,
+   "giorno": 7,
+   "data": "2027-01-31",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 7"
+  },
+  {
+   "id": "s08g1",
+   "settimana": 8,
+   "giorno": 1,
+   "data": "2027-02-01",
+   "area": "filosofia",
+   "titolo": "Machiavelli: il fine e i mezzi"
+  },
+  {
+   "id": "s08g2",
+   "settimana": 8,
+   "giorno": 2,
+   "data": "2027-02-02",
+   "area": "storia-italia",
+   "titolo": "Risorgimento 3: Garibaldi e l'Unità"
+  },
+  {
+   "id": "s08g3",
+   "settimana": 8,
+   "giorno": 3,
+   "data": "2027-02-03",
+   "area": "letteratura",
+   "titolo": "Leopardi: l'infinito e il pessimismo"
+  },
+  {
+   "id": "s08g4",
+   "settimana": 8,
+   "giorno": 4,
+   "data": "2027-02-04",
+   "area": "arte",
+   "titolo": "Botticelli: la Primavera e la Venere"
+  },
+  {
+   "id": "s08g5",
+   "settimana": 8,
+   "giorno": 5,
+   "data": "2027-02-05",
+   "area": "psicologia",
+   "titolo": "Ancoraggio ed effetto Dunning-Kruger"
+  },
+  {
+   "id": "s08g6",
+   "settimana": 8,
+   "giorno": 6,
+   "data": "2027-02-06",
+   "area": "dialettica",
+   "titolo": "Fallacie logiche 3: correlazione e causa, generalizzazione, benaltrismo"
+  },
+  {
+   "id": "s08g7",
+   "settimana": 8,
+   "giorno": 7,
+   "data": "2027-02-07",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 8"
+  },
+  {
+   "id": "s09g1",
+   "settimana": 9,
+   "giorno": 1,
+   "data": "2027-02-08",
+   "area": "filosofia",
+   "titolo": "Cartesio: penso, dunque sono"
+  },
+  {
+   "id": "s09g2",
+   "settimana": 9,
+   "giorno": 2,
+   "data": "2027-02-09",
+   "area": "storia-italia",
+   "titolo": "L'Italia liberale e l'età giolittiana"
+  },
+  {
+   "id": "s09g3",
+   "settimana": 9,
+   "giorno": 3,
+   "data": "2027-02-10",
+   "area": "letteratura",
+   "titolo": "Jane Austen: Orgoglio e pregiudizio"
+  },
+  {
+   "id": "s09g4",
+   "settimana": 9,
+   "giorno": 4,
+   "data": "2027-02-11",
+   "area": "mitologia",
+   "titolo": "Eracle e le dodici fatiche"
+  },
+  {
+   "id": "s09g5",
+   "settimana": 9,
+   "giorno": 5,
+   "data": "2027-02-12",
+   "area": "scienza-economia",
+   "titolo": "Einstein e la relatività in parole semplici"
+  },
+  {
+   "id": "s09g6",
+   "settimana": 9,
+   "giorno": 6,
+   "data": "2027-02-13",
+   "area": "dialettica",
+   "titolo": "Lo steelmanning: capire davvero la tesi altrui"
+  },
+  {
+   "id": "s09g7",
+   "settimana": 9,
+   "giorno": 7,
+   "data": "2027-02-14",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 9"
+  },
+  {
+   "id": "s10g1",
+   "settimana": 10,
+   "giorno": 1,
+   "data": "2027-02-15",
+   "area": "filosofia",
+   "titolo": "Hobbes e Locke: Stato, contratto sociale e libertà"
+  },
+  {
+   "id": "s10g2",
+   "settimana": 10,
+   "giorno": 2,
+   "data": "2027-02-16",
+   "area": "storia-italia",
+   "titolo": "L'Italia nella Prima guerra mondiale"
+  },
+  {
+   "id": "s10g3",
+   "settimana": 10,
+   "giorno": 3,
+   "data": "2027-02-17",
+   "area": "letteratura",
+   "titolo": "Le sorelle Brontë: Jane Eyre e Cime tempestose"
+  },
+  {
+   "id": "s10g4",
+   "settimana": 10,
+   "giorno": 4,
+   "data": "2027-02-18",
+   "area": "arte",
+   "titolo": "Leonardo da Vinci"
+  },
+  {
+   "id": "s10g5",
+   "settimana": 10,
+   "giorno": 5,
+   "data": "2027-02-19",
+   "area": "geopolitica",
+   "titolo": "Le due guerre mondiali in sintesi"
+  },
+  {
+   "id": "s10g6",
+   "settimana": 10,
+   "giorno": 6,
+   "data": "2027-02-20",
+   "area": "dialettica",
+   "titolo": "Gestire un disaccordo senza litigare"
+  },
+  {
+   "id": "s10g7",
+   "settimana": 10,
+   "giorno": 7,
+   "data": "2027-02-21",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 10"
+  },
+  {
+   "id": "s11g1",
+   "settimana": 11,
+   "giorno": 1,
+   "data": "2027-02-22",
+   "area": "filosofia",
+   "titolo": "Spinoza: Dio, natura e libertà"
+  },
+  {
+   "id": "s11g2",
+   "settimana": 11,
+   "giorno": 2,
+   "data": "2027-02-23",
+   "area": "storia-italia",
+   "titolo": "Il fascismo 1: la presa del potere"
+  },
+  {
+   "id": "s11g3",
+   "settimana": 11,
+   "giorno": 3,
+   "data": "2027-02-24",
+   "area": "letteratura",
+   "titolo": "Dickens: Oliver Twist e Canto di Natale"
+  },
+  {
+   "id": "s11g4",
+   "settimana": 11,
+   "giorno": 4,
+   "data": "2027-02-25",
+   "area": "mitologia",
+   "titolo": "Perseo, Teseo e Giasone"
+  },
+  {
+   "id": "s11g5",
+   "settimana": 11,
+   "giorno": 5,
+   "data": "2027-02-26",
+   "area": "psicologia",
+   "titolo": "Le 6 leve della persuasione di Cialdini"
+  },
+  {
+   "id": "s11g6",
+   "settimana": 11,
+   "giorno": 6,
+   "data": "2027-02-27",
+   "area": "dialettica",
+   "titolo": "Small talk e conversazione"
+  },
+  {
+   "id": "s11g7",
+   "settimana": 11,
+   "giorno": 7,
+   "data": "2027-02-28",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 11"
+  },
+  {
+   "id": "s12g1",
+   "settimana": 12,
+   "giorno": 1,
+   "data": "2027-03-01",
+   "area": "filosofia",
+   "titolo": "Hume: abitudine, causalità e scetticismo"
+  },
+  {
+   "id": "s12g2",
+   "settimana": 12,
+   "giorno": 2,
+   "data": "2027-03-02",
+   "area": "storia-italia",
+   "titolo": "Il fascismo 2: il regime"
+  },
+  {
+   "id": "s12g3",
+   "settimana": 12,
+   "giorno": 3,
+   "data": "2027-03-03",
+   "area": "letteratura",
+   "titolo": "Victor Hugo: I miserabili"
+  },
+  {
+   "id": "s12g4",
+   "settimana": 12,
+   "giorno": 4,
+   "data": "2027-03-04",
+   "area": "arte",
+   "titolo": "Michelangelo"
+  },
+  {
+   "id": "s12g5",
+   "settimana": 12,
+   "giorno": 5,
+   "data": "2027-03-05",
+   "area": "scienza-economia",
+   "titolo": "DNA e genetica"
+  },
+  {
+   "id": "s12g6",
+   "settimana": 12,
+   "giorno": 6,
+   "data": "2027-03-06",
+   "area": "dialettica",
+   "titolo": "Voce, pause e ritmo"
+  },
+  {
+   "id": "s12g7",
+   "settimana": 12,
+   "giorno": 7,
+   "data": "2027-03-07",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 12"
+  },
+  {
+   "id": "s13g1",
+   "settimana": 13,
+   "giorno": 1,
+   "data": "2027-03-08",
+   "area": "filosofia",
+   "titolo": "Illuminismo e Rousseau: il coraggio di sapere"
+  },
+  {
+   "id": "s13g2",
+   "settimana": 13,
+   "giorno": 2,
+   "data": "2027-03-09",
+   "area": "storia-italia",
+   "titolo": "Seconda guerra mondiale e Resistenza"
+  },
+  {
+   "id": "s13g3",
+   "settimana": 13,
+   "giorno": 3,
+   "data": "2027-03-10",
+   "area": "letteratura",
+   "titolo": "Melville: Moby Dick"
+  },
+  {
+   "id": "s13g4",
+   "settimana": 13,
+   "giorno": 4,
+   "data": "2027-03-11",
+   "area": "mitologia",
+   "titolo": "La guerra di Troia: le origini"
+  },
+  {
+   "id": "s13g5",
+   "settimana": 13,
+   "giorno": 5,
+   "data": "2027-03-12",
+   "area": "geopolitica",
+   "titolo": "La Guerra fredda"
+  },
+  {
+   "id": "s13g6",
+   "settimana": 13,
+   "giorno": 6,
+   "data": "2027-03-13",
+   "area": "dialettica",
+   "titolo": "Il linguaggio del corpo"
+  },
+  {
+   "id": "s13g7",
+   "settimana": 13,
+   "giorno": 7,
+   "data": "2027-03-14",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 13"
+  },
+  {
+   "id": "s14g1",
+   "settimana": 14,
+   "giorno": 1,
+   "data": "2027-03-15",
+   "area": "filosofia",
+   "titolo": "Kant: cosa posso conoscere, cosa devo fare"
+  },
+  {
+   "id": "s14g2",
+   "settimana": 14,
+   "giorno": 2,
+   "data": "2027-03-16",
+   "area": "storia-italia",
+   "titolo": "Il referendum del 1946 e la Costituzione"
+  },
+  {
+   "id": "s14g3",
+   "settimana": 14,
+   "giorno": 3,
+   "data": "2027-03-17",
+   "area": "letteratura",
+   "titolo": "Flaubert: Madame Bovary"
+  },
+  {
+   "id": "s14g4",
+   "settimana": 14,
+   "giorno": 4,
+   "data": "2027-03-18",
+   "area": "arte",
+   "titolo": "Raffaello e Tiziano"
+  },
+  {
+   "id": "s14g5",
+   "settimana": 14,
+   "giorno": 5,
+   "data": "2027-03-19",
+   "area": "psicologia",
+   "titolo": "La dissonanza cognitiva"
+  },
+  {
+   "id": "s14g6",
+   "settimana": 14,
+   "giorno": 6,
+   "data": "2027-03-20",
+   "area": "dialettica",
+   "titolo": "L'ansia di parlare in pubblico"
+  },
+  {
+   "id": "s14g7",
+   "settimana": 14,
+   "giorno": 7,
+   "data": "2027-03-21",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 14"
+  },
+  {
+   "id": "s15g1",
+   "settimana": 15,
+   "giorno": 1,
+   "data": "2027-03-22",
+   "area": "filosofia",
+   "titolo": "Hegel: la dialettica e la storia"
+  },
+  {
+   "id": "s15g2",
+   "settimana": 15,
+   "giorno": 2,
+   "data": "2027-03-23",
+   "area": "storia-italia",
+   "titolo": "Come funzionano le istituzioni italiane"
+  },
+  {
+   "id": "s15g3",
+   "settimana": 15,
+   "giorno": 3,
+   "data": "2027-03-24",
+   "area": "letteratura",
+   "titolo": "Tolstoj: Guerra e pace e Anna Karenina"
+  },
+  {
+   "id": "s15g4",
+   "settimana": 15,
+   "giorno": 4,
+   "data": "2027-03-25",
+   "area": "mitologia",
+   "titolo": "L'Iliade: l'ira di Achille"
+  },
+  {
+   "id": "s15g5",
+   "settimana": 15,
+   "giorno": 5,
+   "data": "2027-03-26",
+   "area": "scienza-economia",
+   "titolo": "Come funziona l'intelligenza artificiale"
+  },
+  {
+   "id": "s15g6",
+   "settimana": 15,
+   "giorno": 6,
+   "data": "2027-03-27",
+   "area": "dialettica",
+   "titolo": "Il discorso improvvisato in 60 secondi"
+  },
+  {
+   "id": "s15g7",
+   "settimana": 15,
+   "giorno": 7,
+   "data": "2027-03-28",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 15"
+  },
+  {
+   "id": "s16g1",
+   "settimana": 16,
+   "giorno": 1,
+   "data": "2027-03-29",
+   "area": "filosofia",
+   "titolo": "Marx: lavoro, classi e capitale"
+  },
+  {
+   "id": "s16g2",
+   "settimana": 16,
+   "giorno": 2,
+   "data": "2027-03-30",
+   "area": "storia-italia",
+   "titolo": "I partiti della Prima Repubblica 1: DC e PCI"
+  },
+  {
+   "id": "s16g3",
+   "settimana": 16,
+   "giorno": 3,
+   "data": "2027-03-31",
+   "area": "letteratura",
+   "titolo": "Dostoevskij 1: Delitto e castigo"
+  },
+  {
+   "id": "s16g4",
+   "settimana": 16,
+   "giorno": 4,
+   "data": "2027-04-01",
+   "area": "arte",
+   "titolo": "Caravaggio e Bernini: il Barocco"
+  },
+  {
+   "id": "s16g5",
+   "settimana": 16,
+   "giorno": 5,
+   "data": "2027-04-02",
+   "area": "geopolitica",
+   "titolo": "La nascita dell'Unione Europea"
+  },
+  {
+   "id": "s16g6",
+   "settimana": 16,
+   "giorno": 6,
+   "data": "2027-04-03",
+   "area": "dialettica",
+   "titolo": "Presentazioni efficaci"
+  },
+  {
+   "id": "s16g7",
+   "settimana": 16,
+   "giorno": 7,
+   "data": "2027-04-04",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 16"
+  },
+  {
+   "id": "s17g1",
+   "settimana": 17,
+   "giorno": 1,
+   "data": "2027-04-05",
+   "area": "filosofia",
+   "titolo": "Schopenhauer: la volontà e il dolore"
+  },
+  {
+   "id": "s17g2",
+   "settimana": 17,
+   "giorno": 2,
+   "data": "2027-04-06",
+   "area": "storia-italia",
+   "titolo": "I partiti della Prima Repubblica 2: PSI, MSI e partiti laici"
+  },
+  {
+   "id": "s17g3",
+   "settimana": 17,
+   "giorno": 3,
+   "data": "2027-04-07",
+   "area": "letteratura",
+   "titolo": "Dostoevskij 2: I fratelli Karamazov"
+  },
+  {
+   "id": "s17g4",
+   "settimana": 17,
+   "giorno": 4,
+   "data": "2027-04-08",
+   "area": "mitologia",
+   "titolo": "L'Odissea: il viaggio di Ulisse"
+  },
+  {
+   "id": "s17g5",
+   "settimana": 17,
+   "giorno": 5,
+   "data": "2027-04-09",
+   "area": "psicologia",
+   "titolo": "Esperimenti famosi: Milgram, Asch, Stanford"
+  },
+  {
+   "id": "s17g6",
+   "settimana": 17,
+   "giorno": 6,
+   "data": "2027-04-10",
+   "area": "dialettica",
+   "titolo": "La persuasione etica"
+  },
+  {
+   "id": "s17g7",
+   "settimana": 17,
+   "giorno": 7,
+   "data": "2027-04-11",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 17"
+  },
+  {
+   "id": "s18g1",
+   "settimana": 18,
+   "giorno": 1,
+   "data": "2027-04-12",
+   "area": "filosofia",
+   "titolo": "Kierkegaard: la scelta e l'angoscia"
+  },
+  {
+   "id": "s18g2",
+   "settimana": 18,
+   "giorno": 2,
+   "data": "2027-04-13",
+   "area": "storia-italia",
+   "titolo": "Il boom economico"
+  },
+  {
+   "id": "s18g3",
+   "settimana": 18,
+   "giorno": 3,
+   "data": "2027-04-14",
+   "area": "letteratura",
+   "titolo": "Verga e il Verismo: I Malavoglia"
+  },
+  {
+   "id": "s18g4",
+   "settimana": 18,
+   "giorno": 4,
+   "data": "2027-04-15",
+   "area": "arte",
+   "titolo": "L'Impressionismo"
+  },
+  {
+   "id": "s18g5",
+   "settimana": 18,
+   "giorno": 5,
+   "data": "2027-04-16",
+   "area": "scienza-economia",
+   "titolo": "PIL, inflazione e tassi d'interesse"
+  },
+  {
+   "id": "s18g6",
+   "settimana": 18,
+   "giorno": 6,
+   "data": "2027-04-17",
+   "area": "dialettica",
+   "titolo": "Argomentare con i dati"
+  },
+  {
+   "id": "s18g7",
+   "settimana": 18,
+   "giorno": 7,
+   "data": "2027-04-18",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 18"
+  },
+  {
+   "id": "s19g1",
+   "settimana": 19,
+   "giorno": 1,
+   "data": "2027-04-19",
+   "area": "filosofia",
+   "titolo": "Nietzsche: Dio è morto e il superuomo"
+  },
+  {
+   "id": "s19g2",
+   "settimana": 19,
+   "giorno": 2,
+   "data": "2027-04-20",
+   "area": "storia-italia",
+   "titolo": "Gli anni di piombo"
+  },
+  {
+   "id": "s19g3",
+   "settimana": 19,
+   "giorno": 3,
+   "data": "2027-04-21",
+   "area": "letteratura",
+   "titolo": "Pirandello: Il fu Mattia Pascal e le maschere"
+  },
+  {
+   "id": "s19g4",
+   "settimana": 19,
+   "giorno": 4,
+   "data": "2027-04-22",
+   "area": "mitologia",
+   "titolo": "I miti tragici: Edipo, Antigone, Medea"
+  },
+  {
+   "id": "s19g5",
+   "settimana": 19,
+   "giorno": 5,
+   "data": "2027-04-23",
+   "area": "geopolitica",
+   "titolo": "Il Medio Oriente spiegato semplice"
+  },
+  {
+   "id": "s19g6",
+   "settimana": 19,
+   "giorno": 6,
+   "data": "2027-04-24",
+   "area": "dialettica",
+   "titolo": "I grandi discorsi 1: Pericle e Cicerone"
+  },
+  {
+   "id": "s19g7",
+   "settimana": 19,
+   "giorno": 7,
+   "data": "2027-04-25",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 19"
+  },
+  {
+   "id": "s20g1",
+   "settimana": 20,
+   "giorno": 1,
+   "data": "2027-04-26",
+   "area": "filosofia",
+   "titolo": "Mill e l'utilitarismo: la massima felicità"
+  },
+  {
+   "id": "s20g2",
+   "settimana": 20,
+   "giorno": 2,
+   "data": "2027-04-27",
+   "area": "storia-italia",
+   "titolo": "Mani Pulite e la fine della Prima Repubblica"
+  },
+  {
+   "id": "s20g3",
+   "settimana": 20,
+   "giorno": 3,
+   "data": "2027-04-28",
+   "area": "letteratura",
+   "titolo": "Kafka: La metamorfosi e Il processo"
+  },
+  {
+   "id": "s20g4",
+   "settimana": 20,
+   "giorno": 4,
+   "data": "2027-04-29",
+   "area": "arte",
+   "titolo": "Van Gogh e il Post-impressionismo"
+  },
+  {
+   "id": "s20g5",
+   "settimana": 20,
+   "giorno": 5,
+   "data": "2027-04-30",
+   "area": "psicologia",
+   "titolo": "Maslow e la motivazione"
+  },
+  {
+   "id": "s20g6",
+   "settimana": 20,
+   "giorno": 6,
+   "data": "2027-05-01",
+   "area": "dialettica",
+   "titolo": "I grandi discorsi 2: Lincoln, Churchill, Martin Luther King"
+  },
+  {
+   "id": "s20g7",
+   "settimana": 20,
+   "giorno": 7,
+   "data": "2027-05-02",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 20"
+  },
+  {
+   "id": "s21g1",
+   "settimana": 21,
+   "giorno": 1,
+   "data": "2027-05-03",
+   "area": "filosofia",
+   "titolo": "Freud: l'inconscio"
+  },
+  {
+   "id": "s21g2",
+   "settimana": 21,
+   "giorno": 2,
+   "data": "2027-05-04",
+   "area": "storia-italia",
+   "titolo": "Seconda Repubblica 1: Berlusconi e la discesa in campo"
+  },
+  {
+   "id": "s21g3",
+   "settimana": 21,
+   "giorno": 3,
+   "data": "2027-05-05",
+   "area": "letteratura",
+   "titolo": "Proust e Joyce: il flusso della memoria"
+  },
+  {
+   "id": "s21g4",
+   "settimana": 21,
+   "giorno": 4,
+   "data": "2027-05-06",
+   "area": "mitologia",
+   "titolo": "Le Metamorfosi: Orfeo, Narciso, Icaro"
+  },
+  {
+   "id": "s21g5",
+   "settimana": 21,
+   "giorno": 5,
+   "data": "2027-05-07",
+   "area": "scienza-economia",
+   "titolo": "Domanda e offerta: Adam Smith e Keynes"
+  },
+  {
+   "id": "s21g6",
+   "settimana": 21,
+   "giorno": 6,
+   "data": "2027-05-08",
+   "area": "dialettica",
+   "titolo": "Rispondere a obiezioni e domande difficili"
+  },
+  {
+   "id": "s21g7",
+   "settimana": 21,
+   "giorno": 7,
+   "data": "2027-05-09",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 21"
+  },
+  {
+   "id": "s22g1",
+   "settimana": 22,
+   "giorno": 1,
+   "data": "2027-05-10",
+   "area": "filosofia",
+   "titolo": "L'esistenzialismo: Sartre e Camus"
+  },
+  {
+   "id": "s22g2",
+   "settimana": 22,
+   "giorno": 2,
+   "data": "2027-05-11",
+   "area": "storia-italia",
+   "titolo": "Seconda Repubblica 2: Ulivo, Prodi e il bipolarismo"
+  },
+  {
+   "id": "s22g3",
+   "settimana": 22,
+   "giorno": 3,
+   "data": "2027-05-12",
+   "area": "letteratura",
+   "titolo": "Fitzgerald e Hemingway: Il grande Gatsby e Il vecchio e il mare"
+  },
+  {
+   "id": "s22g4",
+   "settimana": 22,
+   "giorno": 4,
+   "data": "2027-05-13",
+   "area": "arte",
+   "titolo": "Picasso e le avanguardie"
+  },
+  {
+   "id": "s22g5",
+   "settimana": 22,
+   "giorno": 5,
+   "data": "2027-05-14",
+   "area": "geopolitica",
+   "titolo": "Cina e Stati Uniti"
+  },
+  {
+   "id": "s22g6",
+   "settimana": 22,
+   "giorno": 6,
+   "data": "2027-05-15",
+   "area": "dialettica",
+   "titolo": "Dibattito 1: pro e contro su un tema di attualità"
+  },
+  {
+   "id": "s22g7",
+   "settimana": 22,
+   "giorno": 7,
+   "data": "2027-05-16",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 22"
+  },
+  {
+   "id": "s23g1",
+   "settimana": 23,
+   "giorno": 1,
+   "data": "2027-05-17",
+   "area": "filosofia",
+   "titolo": "Wittgenstein: i limiti del linguaggio"
+  },
+  {
+   "id": "s23g2",
+   "settimana": 23,
+   "giorno": 2,
+   "data": "2027-05-18",
+   "area": "storia-italia",
+   "titolo": "Crisi del 2011, governi tecnici e Movimento 5 Stelle"
+  },
+  {
+   "id": "s23g3",
+   "settimana": 23,
+   "giorno": 3,
+   "data": "2027-05-19",
+   "area": "letteratura",
+   "titolo": "Orwell: 1984 e La fattoria degli animali"
+  },
+  {
+   "id": "s23g4",
+   "settimana": 23,
+   "giorno": 4,
+   "data": "2027-05-20",
+   "area": "mitologia",
+   "titolo": "Roma: Enea, Romolo e Remo e gli dei romani"
+  },
+  {
+   "id": "s23g5",
+   "settimana": 23,
+   "giorno": 5,
+   "data": "2027-05-21",
+   "area": "psicologia",
+   "titolo": "L'intelligenza emotiva"
+  },
+  {
+   "id": "s23g6",
+   "settimana": 23,
+   "giorno": 6,
+   "data": "2027-05-22",
+   "area": "dialettica",
+   "titolo": "Dibattito 2: tecnologia e società"
+  },
+  {
+   "id": "s23g7",
+   "settimana": 23,
+   "giorno": 7,
+   "data": "2027-05-23",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 23"
+  },
+  {
+   "id": "s24g1",
+   "settimana": 24,
+   "giorno": 1,
+   "data": "2027-05-24",
+   "area": "filosofia",
+   "titolo": "Popper: la scienza e la società aperta"
+  },
+  {
+   "id": "s24g2",
+   "settimana": 24,
+   "giorno": 2,
+   "data": "2027-05-25",
+   "area": "storia-italia",
+   "titolo": "I partiti di oggi 1: la destra e il centrodestra"
+  },
+  {
+   "id": "s24g3",
+   "settimana": 24,
+   "giorno": 3,
+   "data": "2027-05-26",
+   "area": "letteratura",
+   "titolo": "Primo Levi: Se questo è un uomo"
+  },
+  {
+   "id": "s24g4",
+   "settimana": 24,
+   "giorno": 4,
+   "data": "2027-05-27",
+   "area": "arte",
+   "titolo": "Il Novecento: Dalí, Magritte, Pollock, Warhol"
+  },
+  {
+   "id": "s24g5",
+   "settimana": 24,
+   "giorno": 5,
+   "data": "2027-05-28",
+   "area": "scienza-economia",
+   "titolo": "Debito pubblico, spread, BCE e le grandi crisi (1929, 2008)"
+  },
+  {
+   "id": "s24g6",
+   "settimana": 24,
+   "giorno": 6,
+   "data": "2027-05-29",
+   "area": "dialettica",
+   "titolo": "Dibattito 3: etica e scelte pubbliche"
+  },
+  {
+   "id": "s24g7",
+   "settimana": 24,
+   "giorno": 7,
+   "data": "2027-05-30",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 24"
+  },
+  {
+   "id": "s25g1",
+   "settimana": 25,
+   "giorno": 1,
+   "data": "2027-05-31",
+   "area": "filosofia",
+   "titolo": "Hannah Arendt: la banalità del male"
+  },
+  {
+   "id": "s25g2",
+   "settimana": 25,
+   "giorno": 2,
+   "data": "2027-06-01",
+   "area": "storia-italia",
+   "titolo": "I partiti di oggi 2: la sinistra, il centro e il M5S"
+  },
+  {
+   "id": "s25g3",
+   "settimana": 25,
+   "giorno": 3,
+   "data": "2027-06-02",
+   "area": "letteratura",
+   "titolo": "García Márquez: Cent'anni di solitudine"
+  },
+  {
+   "id": "s25g4",
+   "settimana": 25,
+   "giorno": 4,
+   "data": "2027-06-03",
+   "area": "mitologia",
+   "titolo": "La mitologia nella lingua di oggi"
+  },
+  {
+   "id": "s25g5",
+   "settimana": 25,
+   "giorno": 5,
+   "data": "2027-06-04",
+   "area": "geopolitica",
+   "titolo": "Russia, Ucraina e l'ordine mondiale di oggi"
+  },
+  {
+   "id": "s25g6",
+   "settimana": 25,
+   "giorno": 6,
+   "data": "2027-06-05",
+   "area": "dialettica",
+   "titolo": "Usare citazioni e aneddoti"
+  },
+  {
+   "id": "s25g7",
+   "settimana": 25,
+   "giorno": 7,
+   "data": "2027-06-06",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 25"
+  },
+  {
+   "id": "s26g1",
+   "settimana": 26,
+   "giorno": 1,
+   "data": "2027-06-07",
+   "area": "filosofia",
+   "titolo": "La filosofia di oggi: Rawls, Singer, Byung-Chul Han"
+  },
+  {
+   "id": "s26g2",
+   "settimana": 26,
+   "giorno": 2,
+   "data": "2027-06-08",
+   "area": "storia-italia",
+   "titolo": "L'Italia nell'UE e i temi di oggi (debito, PNRR, demografia)"
+  },
+  {
+   "id": "s26g3",
+   "settimana": 26,
+   "giorno": 3,
+   "data": "2027-06-09",
+   "area": "letteratura",
+   "titolo": "Calvino ed Eco: Le città invisibili e Il nome della rosa"
+  },
+  {
+   "id": "s26g4",
+   "settimana": 26,
+   "giorno": 4,
+   "data": "2027-06-10",
+   "area": "arte",
+   "titolo": "Come leggere un quadro al museo"
+  },
+  {
+   "id": "s26g5",
+   "settimana": 26,
+   "giorno": 5,
+   "data": "2027-06-11",
+   "area": "psicologia",
+   "titolo": "Il potere delle abitudini"
+  },
+  {
+   "id": "s26g6",
+   "settimana": 26,
+   "giorno": 6,
+   "data": "2027-06-12",
+   "area": "dialettica",
+   "titolo": "Il discorso finale: 5 minuti su un tema del ciclo"
+  },
+  {
+   "id": "s26g7",
+   "settimana": 26,
+   "giorno": 7,
+   "data": "2027-06-13",
+   "area": "ripasso",
+   "titolo": "Quiz della settimana 26"
+  }
+ ]
+}

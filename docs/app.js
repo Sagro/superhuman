@@ -1,0 +1,259 @@
+/* Superhuman: dashboard statica. Legge dati/*.json generati da scripts/build_site.py */
+"use strict";
+
+const S = { lezioni: [], aree: {}, prog: {}, cards: [], ricerca: null, filtro: "tutte", cerca: "" };
+const GIORNI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+const INTERVALLI = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+const $app = document.getElementById("app");
+
+// ---------- utilità ----------
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const OGGI = new URLSearchParams(location.search).get("oggi") || iso(new Date());
+const aggiungiGiorni = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+const dataIt = s => new Date(s + "T12:00:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const colore = a => `var(--a-${a})`;
+const chipArea = a => `<span class="chip"><i class="dot" style="background:${colore(a)}"></i>${esc(S.aree[a] || a)}</span>`;
+
+function stato(l) {
+  if (S.prog[l.id]) return "ok";
+  if (l.data < OGGI) return "miss";
+  if (l.data === OGGI) return "today";
+  return "future";
+}
+function etichettaStato(l) {
+  const p = S.prog[l.id];
+  if (p) return `<span class="state ok">✓${p.voto ? " " + p.voto + "/5" : ""}</span>`;
+  if (!l.file) return `<span class="state">da generare</span>`;
+  if (l.data < OGGI) return `<span class="state miss">saltata</span>`;
+  if (l.data === OGGI) return `<span class="state">oggi</span>`;
+  return `<span class="state">${l.data.slice(8)}/${l.data.slice(5, 7)}</span>`;
+}
+const voceLista = l => `<a class="item" href="#/lezione/${l.id}">
+  <i class="dot" style="background:${colore(l.area)}"></i>
+  <span class="t">${esc(l.titolo)}<small>${GIORNI[l.giorno - 1]} · ${esc(S.aree[l.area])}</small></span>
+  ${etichettaStato(l)}</a>`;
+
+function serie() {
+  const giorni = new Set(Object.values(S.prog).map(p => p.fatta));
+  let d = giorni.has(OGGI) ? OGGI : aggiungiGiorni(OGGI, -1), n = 0;
+  while (giorni.has(d)) { n++; d = aggiungiGiorni(d, -1); }
+  return n;
+}
+
+// ---------- markdown minimale ----------
+function inline(t) {
+  return esc(t)
+    .replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" tabindex="0">$1</span>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>")
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?![\w*])/g, "$1<i>$2</i>");
+}
+function markdown(src) {
+  src = src.replace(/^---[\s\S]*?\n---\s*\n/, "");
+  const out = []; let lista = null, sezione = "", par = [];
+  const chiudiPar = () => { if (par.length) { out.push(`<p>${inline(par.join(" "))}</p>`); par = []; } };
+  const chiudiLista = () => { if (lista) { out.push(lista === "ol" ? "</ol>" : "</ul>"); lista = null; } };
+  for (const riga of src.split(/\r?\n/)) {
+    let m;
+    if (!riga.trim()) { chiudiPar(); chiudiLista(); continue; }
+    if ((m = riga.match(/^(#{1,3}) (.*)/))) {
+      chiudiPar(); chiudiLista();
+      if (m[1].length === 2) sezione = m[2];
+      out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); continue;
+    }
+    if ((m = riga.match(/^\s*[-*] (.*)/))) {
+      chiudiPar();
+      const fc = sezione.includes("Flashcard") && m[1].includes(" :: ");
+      const tipo = fc ? "fc" : "ul";
+      if (lista !== tipo) { chiudiLista(); out.push(fc ? '<ul class="fc">' : "<ul>"); lista = tipo; }
+      if (fc) { const [d, r] = m[1].split(" :: "); out.push(`<li>${inline(d)}<br><span class="spoiler" tabindex="0">${inline(r)}</span></li>`); }
+      else out.push(`<li>${inline(m[1])}</li>`);
+      continue;
+    }
+    if ((m = riga.match(/^\s*\d+\. (.*)/))) {
+      chiudiPar();
+      if (lista !== "ol") { chiudiLista(); out.push("<ol>"); lista = "ol"; }
+      out.push(`<li>${inline(m[1])}</li>`); continue;
+    }
+    if (lista && /^\s{2,}/.test(riga)) { out[out.length - 1] = out.at(-1).replace(/<\/li>$/, ` ${inline(riga.trim())}</li>`); continue; }
+    chiudiLista(); par.push(riga.trim());
+  }
+  chiudiPar(); chiudiLista();
+  return out.join("\n");
+}
+
+// ---------- viste ----------
+function vistaOggi() {
+  const inizio = S.lezioni[0].data;
+  const oggi = S.lezioni.find(l => l.data === OGGI);
+  let hero;
+  if (OGGI < inizio) {
+    hero = `<div class="card hero"><div class="when">Il percorso inizia ${dataIt(inizio)}</div>
+      <h1>Pronto a partire</h1><p class="muted">Ogni mattina alle 7 la lezione arriva su Telegram. Intanto puoi leggere in anteprima la prima.</p>
+      <a class="btn" href="#/lezione/${S.lezioni[0].id}">Leggi la prima lezione</a></div>`;
+  } else if (!oggi) {
+    hero = `<div class="card hero"><h1>Ciclo completato 🎉</h1><p>Hai finito le 26 settimane. È il momento di scegliere i temi del secondo ciclo.</p></div>`;
+  } else {
+    const fatta = S.prog[oggi.id];
+    hero = `<div class="card hero"><div class="when">${dataIt(OGGI)} · settimana ${oggi.settimana}</div>
+      ${chipArea(oggi.area)}<h1>${esc(oggi.titolo)}</h1>
+      ${oggi.file ? `<div class="row"><a class="btn" href="#/lezione/${oggi.id}">${fatta ? "Rileggi" : "Leggi la lezione"}</a>
+      ${fatta ? `<span class="state ok">✓ fatta${fatta.voto ? " · voto " + fatta.voto + "/5" : ""}</span>` : ""}</div>`
+        : `<p class="muted">Questa lezione non è ancora stata generata.</p>`}</div>`;
+  }
+  const sett = oggi ? oggi.settimana : 1;
+  const daRipassare = carteInScadenza().length;
+  return `${hero}
+    <a class="card row" href="#/ripasso" style="text-decoration:none;color:inherit;justify-content:space-between">
+      <span>🃏 <b>${daRipassare}</b> flashcard da ripassare</span><span class="muted">Ripassa →</span></a>
+    <h2 class="sec">Settimana ${sett}</h2>
+    <div class="card list">${S.lezioni.filter(l => l.settimana === sett).map(voceLista).join("")}</div>`;
+}
+
+async function vistaLezione(id) {
+  const i = S.lezioni.findIndex(l => l.id === id);
+  const l = S.lezioni[i];
+  if (!l) return `<p>Lezione non trovata.</p>`;
+  const prev = S.lezioni[i - 1], next = S.lezioni[i + 1];
+  const nav = `<div class="lessonbar">
+    ${prev ? `<a class="btn ghost" href="#/lezione/${prev.id}">← Precedente</a>` : "<span></span>"}
+    ${next ? `<a class="btn ghost" href="#/lezione/${next.id}">Successiva →</a>` : "<span></span>"}</div>`;
+  const testa = `<div class="row" style="justify-content:space-between">${chipArea(l.area)}
+    <span class="muted" style="font-size:13px">Sett. ${l.settimana} · ${dataIt(l.data)}</span></div>`;
+  if (!l.file) return `${testa}<h1>${esc(l.titolo)}</h1><p class="muted">Questa lezione non è ancora stata generata.</p>${nav}`;
+  const r = await fetch(l.file, { cache: "no-cache" });
+  const p = S.prog[id];
+  const box = `<div class="card status-box">${p
+    ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>`
+    : `Per segnarla come fatta usa i pulsanti <b>✅ Fatta</b> e <b>1-5</b> sotto la lezione su Telegram.`}</div>`;
+  return `${testa}<article class="lesson">${markdown(await r.text())}</article>${box}${nav}`;
+}
+
+function vistaCalendario() {
+  const corrente = (S.lezioni.find(l => l.data === OGGI) || S.lezioni[0]).settimana;
+  let html = `<h1>Calendario</h1><p class="muted">26 settimane · ${S.lezioni.filter(l => l.file).length} lezioni pronte su ${S.lezioni.length}</p>`;
+  for (let s = 1; s <= 26; s++) {
+    const ls = S.lezioni.filter(l => l.settimana === s);
+    const dots = ls.map(l => `<i class="${stato(l)}${l.data === OGGI ? " today" : ""}" title="${esc(l.titolo)}"></i>`).join("");
+    html += `<details class="card week" ${s === corrente ? "open" : ""}><summary>
+      <span><b>Settimana ${s}</b> <span class="muted">· dal ${ls[0].data.slice(8)}/${ls[0].data.slice(5, 7)}</span></span>
+      <span class="dots">${dots}</span></summary><div class="list" style="margin-top:8px">${ls.map(voceLista).join("")}</div></details>`;
+  }
+  return html;
+}
+
+async function vistaArchivio() {
+  if (!S.ricerca) S.ricerca = await (await fetch("dati/ricerca.json")).json();
+  const aree = ["tutte", ...Object.keys(S.aree)];
+  const q = S.cerca.trim().toLowerCase();
+  const lista = S.lezioni.filter(l => l.file && (l.data <= OGGI || S.prog[l.id]))
+    .filter(l => S.filtro === "tutte" || l.area === S.filtro)
+    .filter(l => !q || l.titolo.toLowerCase().includes(q) || (S.ricerca[l.id] || "").includes(q))
+    .sort((a, b) => b.data.localeCompare(a.data));
+  return `<h1>Archivio</h1>
+    <input type="search" id="cerca" placeholder="Cerca (es. Annibale, contrappasso…)" value="${esc(S.cerca)}">
+    <div class="filters">${aree.map(a => `<button data-area="${a}" class="${S.filtro === a ? "on" : ""}">${a === "tutte" ? "Tutte" : esc(S.aree[a])}</button>`).join("")}</div>
+    <div class="card list" id="risultati">${lista.map(voceLista).join("") || `<p class="muted">Nessuna lezione trovata. Le lezioni compaiono qui dal loro giorno; quelle future sono nel Calendario.</p>`}</div>`;
+}
+
+function vistaProgressi() {
+  const dovute = S.lezioni.filter(l => l.data <= OGGI);
+  const fatte = Object.keys(S.prog).length;
+  const voti = Object.values(S.prog).filter(p => p.voto).map(p => p.voto);
+  const media = voti.length ? (voti.reduce((a, b) => a + b, 0) / voti.length).toFixed(1) : "–";
+  let righe = "";
+  const deboli = [];
+  for (const [a, nome] of Object.entries(S.aree)) {
+    const tot = S.lezioni.filter(l => l.area === a);
+    const ok = tot.filter(l => S.prog[l.id]);
+    const v = ok.map(l => S.prog[l.id].voto).filter(Boolean);
+    const m = v.length ? v.reduce((x, y) => x + y, 0) / v.length : null;
+    if (m !== null && m < 3.5) deboli.push(`${nome} (${m.toFixed(1)})`);
+    righe += `<div class="arearow"><span><i class="dot" style="background:${colore(a)}"></i> ${esc(nome)}</span>
+      <span class="muted">${ok.length}/${tot.length}${m !== null ? ` · ★ ${m.toFixed(1)}` : ""}</span>
+      <div class="bar"><div style="width:${(ok.length / tot.length) * 100}%;background:${colore(a)}"></div></div></div>`;
+  }
+  const saltate = dovute.filter(l => !S.prog[l.id] && l.data < OGGI && l.file);
+  const facili = Object.entries(S.prog).filter(([, p]) => p.voto && p.voto <= 2).map(([id]) => S.lezioni.find(l => l.id === id)).filter(Boolean);
+  return `<h1>Progressi</h1>
+    <div class="grid2">
+      <div class="card stat"><b>${fatte}</b><span>lezioni fatte su ${dovute.length} finora</span></div>
+      <div class="card stat"><b>🔥 ${serie()}</b><span>giorni di fila</span></div>
+      <div class="card stat"><b>${media}</b><span>voto medio di comprensione</span></div>
+      <div class="card stat"><b>${Math.round((fatte / S.lezioni.length) * 100)}%</b><span>del ciclo completato</span></div>
+    </div>
+    <h2 class="sec">Per area</h2><div class="card">${righe}</div>
+    ${deboli.length ? `<h2 class="sec">Aree da rinforzare</h2><div class="card">${deboli.map(esc).join(" · ")}</div>` : ""}
+    ${facili.length ? `<h2 class="sec">Da rileggere (voto basso)</h2><div class="card list">${facili.map(voceLista).join("")}</div>` : ""}
+    ${saltate.length ? `<h2 class="sec">Saltate</h2><div class="card list">${saltate.map(voceLista).join("")}</div>` : ""}`;
+}
+
+// ---------- ripasso (Leitner, salvato su questo dispositivo) ----------
+const memoria = () => JSON.parse(localStorage.getItem("sh-carte") || "{}");
+const carteInScadenza = () => {
+  const m = memoria();
+  return S.cards.filter(c => c.data <= OGGI && (!m[c.id] || m[c.id].due <= OGGI));
+};
+let coda = [], mostra = false;
+function vistaRipasso() {
+  if (!coda.length) coda = carteInScadenza().sort(() => Math.random() - 0.5);
+  const m = memoria();
+  const imparate = S.cards.filter(c => (m[c.id]?.box || 0) >= 4).length;
+  const intro = `<h1>Ripasso</h1><p class="muted">${coda.length} da ripassare · ${imparate} imparate su ${S.cards.filter(c => c.data <= OGGI).length} disponibili</p>`;
+  const anki = `<p class="muted center" style="font-size:13px">Preferisci Anki? <a href="dati/flashcard.csv" download>Scarica il CSV</a> (separatore ;). Il ripasso qui è salvato su questo dispositivo.</p>`;
+  if (!coda.length) return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Torna domani: le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni).</p></div>${anki}`;
+  const c = coda[0];
+  return `${intro}<div class="card flash"><small>${esc(S.aree[c.area])} · <a href="#/lezione/${c.lezione}">lezione</a></small>
+    <div class="q">${inline(c.d)}</div>${mostra ? `<div class="a">${inline(c.r)}</div>` : ""}</div>
+    ${mostra ? `<div class="answers"><button class="btn no" data-esito="0">Non la sapevo</button><button class="btn yes" data-esito="1">La sapevo</button></div>`
+      : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${anki}`;
+}
+function rispondi(sapevo) {
+  const c = coda.shift(), m = memoria();
+  const box = sapevo ? Math.min((m[c.id]?.box || 0) + 1, 5) : 1;
+  m[c.id] = { box, due: aggiungiGiorni(OGGI, INTERVALLI[box]) };
+  if (!sapevo) coda.push(c); // la ripeti in fondo alla sessione
+  localStorage.setItem("sh-carte", JSON.stringify(m));
+  mostra = false;
+}
+
+// ---------- router ----------
+async function render() {
+  const [, vista = "oggi", arg] = (location.hash || "#/oggi").split("/");
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista)));
+  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso };
+  try {
+    $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : await (viste[vista] || vistaOggi)();
+  } catch (e) {
+    $app.innerHTML = `<p class="muted">Errore nel caricamento: ${esc(e.message)}</p>`;
+  }
+  const n = serie();
+  document.getElementById("streak").textContent = n ? `🔥 ${n}` : "";
+}
+
+$app.addEventListener("click", e => {
+  const t = e.target;
+  if (t.classList.contains("spoiler")) { t.classList.toggle("open"); return; }
+  if (t.dataset.area) { S.filtro = t.dataset.area; render(); }
+  if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
+  if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
+});
+$app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("spoiler")) e.target.classList.toggle("open"); });
+$app.addEventListener("input", async e => {
+  if (e.target.id !== "cerca") return;
+  S.cerca = e.target.value;
+  const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
+  document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
+});
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+
+(async () => {
+  const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
+  const [indice, prog, cards] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"), get("dati/flashcard.json")]);
+  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards });
+  render();
+})();

@@ -1,0 +1,39 @@
+# Superhuman 🏛️
+
+Un percorso di 6 mesi di cultura generale e dialettica, con una lezione al giorno su Telegram e una dashboard web.
+Il programma è in [PIANO.md](PIANO.md), il calendario completo in [CALENDARIO.md](CALENDARIO.md).
+
+## Messa in funzione (una volta sola, circa 10 minuti)
+
+### 1. Crea il bot Telegram
+1. Su Telegram apri **@BotFather**, scrivi `/newbot`, scegli un nome (es. "Superhuman") e uno username che finisca in `bot`.
+2. BotFather ti dà un **token** (tipo `123456:ABC…`). Tienilo segreto.
+3. Apri il tuo nuovo bot e scrivigli `ciao`.
+4. Per trovare il tuo **chat id**, apri nel browser `https://api.telegram.org/bot<TOKEN>/getUpdates` (sostituisci `<TOKEN>`). Il numero che compare in `"chat":{"id": …}` è il tuo chat id.
+
+### 2. Crea il repository su GitHub
+1. Crea un account su github.com (se non ce l'hai) e un nuovo repository **pubblico** chiamato `superhuman`, vuoto.
+2. Carica questa cartella (Claude può farlo per te con `git push`).
+
+### 3. Inserisci i segreti
+Nel repository: **Settings → Secrets and variables → Actions → New repository secret**:
+- `TELEGRAM_TOKEN` = il token del bot
+- `TELEGRAM_CHAT_ID` = il tuo chat id
+
+### 4. Attiva la dashboard
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Poi **Actions → Superhuman → Run workflow**. La dashboard sarà su `https://<tuo-utente>.github.io/superhuman/`.
+Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Telegram avranno il link alla lezione.
+
+## Come funziona
+- Ogni ora GitHub Actions registra i pulsanti premuti su Telegram e, dopo le 07:00 (`config.json`), invia la lezione del giorno una sola volta.
+- Comandi del bot: `/oggi` (rimanda la lezione di oggi), `/stato` (progressi). Le risposte arrivano al controllo orario successivo.
+- Le lezioni sono file Markdown in `lezioni/`. Per aggiungerne: generale con Claude o con [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) e fai push.
+
+## Comandi utili in locale
+```
+python scripts/build_site.py                    # costruisce la dashboard in _site/
+python -m http.server 8000 --directory _site    # la apre su http://localhost:8000
+python scripts/invia_telegram.py --prova --id s01g1   # anteprima dei messaggi Telegram
+python scripts/genera_programma.py              # rigenera programma e calendario dopo modifiche
+```
