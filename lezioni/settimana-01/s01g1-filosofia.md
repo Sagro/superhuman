@@ -8,68 +8,114 @@ titolo: I Presocratici: la nascita della filosofia
 
 # I Presocratici: la nascita della filosofia
 
-## ⚡ In 30 secondi
-Intorno al 600 a.C., nelle colonie greche dell'attuale Turchia e del Sud Italia, alcuni pensatori smettono di spiegare il mondo con i miti e provano a spiegarlo con la **ragione**. Si chiedono qual è il "principio" di tutte le cose (*archè*). Talete dice l'acqua, Eraclito il cambiamento continuo, Parmenide l'essere immobile, Democrito gli atomi. Le risposte erano sbagliate, ma la domanda e il metodo sono quelli della scienza e della filosofia di oggi.
+## In breve
+Intorno al 600 a.C., in alcune città greche affacciate sul mare, un gruppo di uomini prova a spiegare il mondo senza chiamare in causa gli dèi. Si chiedono di che cosa sia fatto tutto quanto e danno risposte che oggi ci sembrano strane: l'acqua, l'aria, i numeri, il fuoco, gli atomi. Quasi tutte sbagliate, eppure il loro modo di ragionare è lo stesso che usiamo ancora oggi quando chiediamo: "sì, ma come fai a saperlo?"
 
-## 📖 La lezione
+## Una servetta che ride
+La storia della filosofia comincia con una caduta. Platone racconta che **Talete di Mileto**, una sera, camminava con gli occhi fissi al cielo per studiare le stelle e finì dritto in un pozzo. Una giovane serva, che passava di lì, scoppiò a ridere: quell'uomo voleva sapere che cosa succede lassù e non vedeva quello che aveva davanti ai piedi.
 
-### Dal mito al *logos*
-Prima della filosofia, se c'era un temporale era Zeus arrabbiato; se il raccolto andava male, Demetra era triste. Funzionava come racconto, ma non si poteva discutere: o ci credevi o no.
+È la prima barzelletta sul filosofo con la testa tra le nuvole, e ha avuto un successo enorme: la ripetiamo ancora, in altre forme, da duemilacinquecento anni. Ma è ingiusta, come vedremo, perché Talete i piedi per terra sapeva tenerli benissimo.
 
-I Presocratici fanno una cosa rivoluzionaria: cercano spiegazioni **naturali**, cioè che si possono discutere, criticare e migliorare. Il nome "presocratici" lo hanno dato gli studiosi moderni: significa "venuti prima di Socrate" (anche se alcuni erano suoi contemporanei).
+Prima di conoscerlo, però, bisogna capire una cosa: di questi pensatori **non ci è arrivato nessun libro intero**. Conosciamo le loro idee da citazioni sparse in autori venuti dopo, come Aristotele, o da biografie scritte secoli più tardi, piene di aneddoti gustosi e non sempre affidabili. Ricostruire il loro pensiero è un po' come capire la trama di un film guardando solo i trailer. Il nome con cui li chiamiamo, "Presocratici", lo hanno inventato gli studiosi moderni: vuol dire semplicemente "quelli venuti prima di Socrate".
 
-Dove nasce tutto? A **Mileto**, una ricca città portuale della Ionia (oggi costa turca), crocevia di commerci con Egitto e Babilonia. Il commercio porta idee, e chi viaggia vede che ogni popolo ha dei diversi: viene spontaneo chiedersi quale sia la verità *al di sotto* dei miti.
+## Perché proprio lì, perché proprio allora
+**Mileto** era una città ricchissima sulla costa dell'attuale Turchia, in una regione che i Greci chiamavano Ionia. Aveva un porto pieno di navi che andavano e venivano dall'Egitto, dalla Fenicia, dal Mar Nero. Con le merci viaggiavano le idee: la geometria che gli Egizi usavano per ridisegnare i campi dopo le piene del Nilo, l'astronomia dei Babilonesi, che da secoli registravano i movimenti del cielo.
 
-### I Milesi: di che cosa è fatto il mondo?
-- **Talete** (VI sec. a.C.), considerato il primo filosofo, dice che il principio di tutto è l'**acqua**. Sembra ingenuo, ma ragioniamo come lui: l'acqua è ovunque, può essere solida, liquida o gassosa, senza acqua non c'è vita. È la prima ipotesi che spiega la molteplicità con **un solo elemento**. La tradizione racconta anche che predisse un'eclissi e che, guardando le stelle, cadde in un pozzo: la prima barzelletta sul filosofo con la testa tra le nuvole.
-- **Anassimandro**, suo allievo, va oltre: il principio non può essere un elemento visibile, deve essere l'***apeiron***, "l'illimitato", qualcosa di indefinito da cui tutto nasce e in cui tutto ritorna.
-- **Anassimene** propone l'**aria**, che rarefacendosi diventa fuoco e condensandosi diventa acqua e terra. Interessante: un tentativo di spiegare le trasformazioni con un meccanismo fisico.
+C'è poi un dettaglio importante. Chi viaggia scopre presto che ogni popolo racconta la nascita del mondo a modo suo, con i suoi dèi e i suoi mostri. Se i racconti sono tanti e diversi, viene spontaneo chiedersi se sotto ci sia qualcosa di vero che non dipende dal racconto. È lì che nasce la domanda dei Presocratici: qual è l'**archè**, il principio, la sostanza di cui è fatta ogni cosa?
 
-### Pitagora: tutto è numero
-**Pitagora** (nato a Samo, attivo a **Crotone**, in Calabria) fonda una specie di comunità filosofico-religiosa. La sua idea: la realtà ha una struttura **matematica**. Scopre (o la sua scuola scopre) che le note musicali armoniche corrispondono a rapporti numerici semplici tra le lunghezze delle corde. Se perfino la musica è numero, forse lo è tutto. Il teorema che porta il suo nome era noto in pratica anche ai babilonesi, ma l'idea che **il mondo si descrive con la matematica** è la base della fisica moderna.
+## Talete, l'uomo che misurava le piramidi
+Torniamo a Talete, perché le altre storie che lo riguardano raccontano un uomo tutt'altro che distratto.
 
-### Eraclito contro Parmenide: il grande scontro
-Qui nasce uno dei dibattiti più importanti della storia del pensiero.
+Secondo la tradizione, in Egitto riuscì a misurare l'altezza delle piramidi senza salirci sopra. Aspettò l'ora del giorno in cui la sua ombra era lunga esattamente quanto lui: in quel momento, ragionò, anche l'ombra della piramide doveva essere lunga quanto la piramide. Bastava misurarla per terra.
 
-**Eraclito di Efeso**, detto "l'Oscuro" perché scriveva per enigmi, sostiene che **tutto scorre** (*panta rhei*, formula riassuntiva dei suoi seguaci). Il suo esempio famoso: non puoi bagnarti due volte nello stesso fiume, perché l'acqua è sempre nuova e anche tu sei cambiato. La realtà è **divenire**, lotta tra opposti (giorno-notte, caldo-freddo), e "la guerra è madre di tutte le cose". Sotto il cambiamento però c'è un ordine razionale: il *logos*.
+Aristotele racconta un altro episodio. I concittadini lo prendevano in giro perché era povero: a che serve la filosofia, se non ti fa nemmeno guadagnare? Talete, studiando il cielo, capì in pieno inverno che l'anno seguente ci sarebbe stato un raccolto di olive eccezionale. Con i pochi soldi che aveva prenotò a basso prezzo tutti i frantoi di Mileto e dell'isola di Chio. Quando arrivò la stagione e tutti ne ebbero bisogno, li subaffittò al prezzo che voleva lui. Fece una fortuna, solo per dimostrare che i filosofi potrebbero arricchirsi facilmente, ma hanno altro per la testa. È, tra l'altro, la più antica storia di monopolio commerciale che conosciamo.
 
-**Parmenide di Elea** (oggi Velia, in Campania) dice l'esatto contrario: il cambiamento è un'**illusione**. Il suo ragionamento: l'essere è, il non essere non è. Cambiare significa passare da ciò che non si era a ciò che si è, cioè far nascere qualcosa dal nulla: impossibile. Quindi la vera realtà è **unica, eterna, immobile**; i sensi ci ingannano, solo la ragione vede il vero.
+E poi c'è l'eclissi. Lo storico Erodoto racconta che Lidi e Medi si combattevano da cinque anni quando, nel mezzo di una battaglia, il giorno all'improvviso diventò notte. Spaventati, i due eserciti smisero di combattere e fecero la pace. Talete, dice Erodoto, aveva previsto quell'eclissi. Gli astronomi moderni l'hanno datata: **28 maggio 585 a.C.** È una delle date più antiche della storia greca che conosciamo con precisione, e la dobbiamo a un filosofo.
 
-Il suo allievo **Zenone** lo difende con paradossi famosissimi: il velocissimo **Achille non raggiungerà mai la tartaruga**, perché quando arriva dove era lei, lei si è già spostata un po' più avanti, e così all'infinito. (Il paradosso si risolve solo con la matematica delle serie infinite, quasi 2000 anni dopo.)
+Che cosa rispose Talete alla grande domanda? Che il principio di tutto è **l'acqua**. Detto così sembra ingenuo, ma proviamo a ragionare con lui: l'acqua può essere ghiaccio, liquido e vapore; senza acqua non c'è vita; i semi sono umidi, il cibo è umido. Il punto, però, è il metodo. Talete prova a spiegare la varietà del mondo partendo da **una sola cosa naturale**, che si può osservare e su cui si può discutere. Chi non è d'accordo può portare argomenti contrari. Con un mito non si poteva fare.
 
-### I "pacificatori": Empedocle e Democrito
-Come conciliare Eraclito e Parmenide? Con un'idea geniale: le cose *sembrano* cambiare, ma i loro **componenti** sono eterni.
-- **Empedocle di Agrigento** parla di **quattro elementi** (terra, acqua, aria, fuoco) che si uniscono e si separano grazie a due forze: **Amore** e **Odio**. Questa teoria resterà valida per circa duemila anni (in medicina, alchimia e astrologia).
-- **Democrito di Abdera** (con il maestro Leucippo) dice che tutto è fatto di **atomi** (*átomos* = "indivisibile"), particelle piccolissime che si muovono nel **vuoto** e si combinano in modi diversi. Niente dèi, niente scopo: solo atomi e caso. È l'intuizione più vicina alla scienza moderna, anche se nata senza esperimenti.
+## Anassimandro e Anassimene: i primi a correggere il maestro
+I suoi successori a Mileto fecero esattamente questo: lo contraddissero.
 
-## 🌍 Perché conta oggi
-- **Il metodo scientifico** comincia qui: cercare cause naturali, proporre un'ipotesi, criticarla. Ogni volta che chiedi "sì, ma qual è la prova?" sei un erede dei Presocratici.
-- **La fisica** cerca ancora "l'archè": dagli atomi alle particelle elementari, fino alla "teoria del tutto".
-- **Eraclito contro Parmenide** è ancora vivo: siamo sempre noi stessi o cambiamo continuamente? Esiste qualcosa di stabile (verità, valori) o tutto è relativo e in movimento?
-- Parole come *atomo*, *logos* (da cui "logica", "biologia"), *cosmo* (= ordine) vengono da qui.
+**Anassimandro** osservò che se tutto fosse acqua, il fuoco, che è il suo contrario, non potrebbe esistere. Il principio deve essere qualcosa di più profondo e indefinito, che chiamò ***apeiron***, "l'illimitato". Fu anche il primo, secondo gli antichi, a disegnare una mappa del mondo conosciuto, e sostenne un'idea audace: la Terra sta sospesa nello spazio senza appoggiarsi su niente.
 
-## 🔗 Collegamenti
-- **Mitologia** (giovedì): i Presocratici nascono proprio *contro* il racconto mitico dell'origine del mondo che vedremo con Esiodo.
-- **Platone** (settimana 3): prenderà da Parmenide l'idea di una realtà vera e immutabile (le Idee) e da Eraclito l'idea che il mondo sensibile scorre.
-- **Scienza** (venerdì, settimana 3): Galileo scriverà che il libro della natura è scritto in lingua matematica, un'idea pitagorica.
+**Anassimene** propose l'**aria**, e aggiunse un meccanismo: l'aria che si dirada diventa fuoco, quella che si condensa diventa vento, poi acqua, poi terra e pietra. È un primo tentativo di spiegare le trasformazioni con un processo fisico. In tre generazioni di pensatori, a Mileto, nasce un'abitudine che non abbiamo più perso: l'allievo che dice al maestro "secondo me ti sbagli, ed ecco perché".
 
-## 💬 Da usare in conversazione
-- Davanti a un cambiamento inevitabile: *"Panta rhei, diceva Eraclito: tutto scorre. Non ci si bagna due volte nello stesso fiume."*
-- Quando qualcuno rimanda all'infinito: *"Sembri Achille con la tartaruga: ti avvicini sempre, ma non arrivi mai."*
-- Per spiegare perché la scienza è nata in Grecia: *"Il punto non è che Talete avesse ragione sull'acqua: è che per la prima volta qualcuno ha dato una spiegazione che si poteva discutere."*
+## Pitagora: numeri, fave e anime che migrano
+**Pitagora** nacque sull'isola di Samo, ma fece la sua carriera in Italia, a **Crotone**, in Calabria. Lì fondò qualcosa a metà tra una scuola e una setta: i seguaci vivevano in comunità, mettevano in comune i beni, osservavano regole misteriose. Una delle più famose era il divieto di mangiare le **fave**. Secondo una leggenda, Pitagora morì proprio per questo: inseguito dai nemici, si fermò davanti a un campo di fave e preferì farsi raggiungere piuttosto che calpestarle.
 
-## 🃏 Flashcard
-- Che cosa cercavano i primi filosofi con il termine "archè"? :: Il principio originario da cui derivano tutte le cose
-- Chi è considerato il primo filosofo e quale principio indicava? :: Talete di Mileto, l'acqua
-- Che cosa significa "panta rhei" e a chi si attribuisce? :: "Tutto scorre": Eraclito, la realtà è continuo divenire
-- Qual è la tesi di Parmenide? :: L'essere è e il non essere non è: il cambiamento è un'illusione, la realtà vera è unica e immobile
-- Chi sostenne che tutto è fatto di atomi e vuoto? :: Democrito (con Leucippo)
+Credeva che l'anima, alla morte, migrasse in un altro corpo, anche di animale. Il poeta Senofane lo prendeva in giro raccontando che una volta, vedendo bastonare un cagnolino, Pitagora gridò di smettere: in quei guaiti aveva riconosciuto la voce di un amico morto.
 
-## 🎙️ Esercizio Feynman
-Spiega a voce, in 2 minuti, **perché i Presocratici sono importanti anche se le loro risposte erano sbagliate**. Punti guida:
-1. Il passaggio dal mito alla spiegazione razionale (esempio di Talete).
-2. Lo scontro Eraclito (tutto cambia) contro Parmenide (nulla cambia).
-3. La soluzione di Democrito con gli atomi e il legame con la scienza di oggi.
+Eppure da questo personaggio eccentrico viene un'idea potentissima. La leggenda dice che, passando davanti alla bottega di un fabbro, notò che martelli di peso diverso producevano suoni diversi, alcuni armoniosi insieme e altri no. La storia è falsa nei dettagli, ma la scoperta della sua scuola è vera: le note che suonano bene insieme corrispondono a **rapporti numerici semplici** tra le lunghezze delle corde. Se perfino la musica è fatta di numeri, forse lo è tutto. "Tutto è numero" è l'idea alla base della fisica moderna, che descrive il mondo con equazioni.
 
-## ➕ Per approfondire (facoltativo)
-Matteo Saudino (BarbaSophia) ha brevi video su YouTube per ogni presocratico: cerca "Saudino Eraclito" o "Saudino Parmenide".
+Per i suoi seguaci la parola del maestro era indiscutibile. Quando qualcuno chiedeva il perché di una regola, rispondevano: "Lo ha detto lui". In latino diventò ***ipse dixit***, l'espressione che usiamo ancora per chi cita un'autorità invece di dare un argomento. Si racconta che quando uno di loro, Ippaso, scoprì che certe grandezze non si possono esprimere come rapporto tra numeri interi e lo rivelò fuori dalla scuola, morì annegato in un naufragio. Punizione divina, dissero i pitagorici.
+
+## Eraclito, l'Oscuro
+Se Pitagora era eccentrico, **Eraclito di Efeso** era insopportabile. Discendeva da una famiglia reale e avrebbe avuto diritto a una carica importante, ma la lasciò al fratello. Disprezzava i suoi concittadini. Un giorno lo trovarono nel tempio di Artemide a giocare a dadi con i bambini e, a chi lo guardava stupito, rispose che era meglio fare quello che occuparsi di politica con loro. Scriveva per enigmi, tanto che lo chiamavano "l'Oscuro". Il suo libro lo depositò proprio nel tempio di Artemide. Più tardi Socrate, dopo averlo letto, disse che quello che aveva capito era eccellente, e probabilmente anche il resto: però ci voleva un tuffatore esperto per arrivare in fondo.
+
+La sua idea centrale è facile da dire e difficile da digerire: **tutto cambia**. Non ci si può bagnare due volte nello stesso fiume, perché l'acqua che scorre è sempre nuova, e anche noi nel frattempo siamo cambiati. I suoi seguaci riassunsero il concetto in due parole, ***panta rhei***, "tutto scorre". Il mondo, per Eraclito, è una tensione continua tra opposti: giorno e notte, caldo e freddo, vita e morte. Il suo simbolo è il fuoco, che esiste solo finché consuma qualcosa. Sotto questo movimento però c'è un ordine, una legge razionale che chiamò **logos**.
+
+Di lui ci resta anche una frase che vale la pena tenere a mente: "**Il carattere di un uomo è il suo destino.**"
+
+![Donato Bramante, *Eraclito e Democrito*, fine del Quattrocento, Pinacoteca di Brera, Milano. Eraclito (a sinistra) piange sul mondo, Democrito (a destra) ne ride: la tradizione li ha sempre messi in coppia.](https://upload.wikimedia.org/wikipedia/commons/9/96/Donato_Bramante_-_Heraclitus_and_Democritus_-_WGA3054.jpg)
+
+La tradizione lo ha ricordato come il filosofo che piange per la follia del mondo. La sua fine, se crediamo ai biografi antichi, fu piuttosto triste: malato di idropisia, provò a curarsi coprendosi di letame e restando al sole, senza successo.
+
+## Parmenide: la logica come un'arma
+A Elea, una città greca sulla costa del Cilento (oggi ci sono gli scavi di Velia), **Parmenide** scrisse un poema in cui si immagina trasportato su un carro, guidato dalle figlie del Sole, fino al cospetto di una dea che gli rivela la verità. Ma la verità che la dea gli rivela è un ragionamento di una freddezza assoluta.
+
+Eccolo, in parole semplici. Ciò che esiste, esiste. Ciò che non esiste, non esiste, e non se ne può nemmeno parlare. Ora: cambiare vuol dire diventare qualcosa che prima non si era, cioè far nascere qualcosa dal nulla. Ma dal nulla non nasce niente. Quindi **il cambiamento è impossibile**: la realtà vera è unica, eterna, immobile. Il movimento e la trasformazione che vediamo ogni giorno sono illusioni dei sensi. Se i sensi e la ragione si contraddicono, bisogna credere alla ragione.
+
+È l'esatto contrario di Eraclito, ed è la prima volta nella storia che qualcuno segue un ragionamento fino in fondo anche quando porta a una conclusione assurda per il senso comune.
+
+Il suo allievo **Zenone** lo difese con paradossi rimasti celebri. Il più famoso: il velocissimo Achille non riuscirà mai a raggiungere una tartaruga partita con un po' di vantaggio. Quando arriva dove si trovava la tartaruga, lei si è spostata un po' più avanti; quando arriva lì, lei è avanzata ancora un pochino, e così all'infinito. Sappiamo tutti che Achille la supera. Ma dimostrare **dove** sbaglia il ragionamento è difficilissimo: serve la matematica delle serie infinite, arrivata quasi duemila anni dopo. Di Zenone si racconta anche che, arrestato per una congiura contro un tiranno e torturato perché rivelasse i complici, si tagliò la lingua con i denti e gliela sputò in faccia.
+
+## La via d'uscita: Empedocle e Democrito
+A questo punto la filosofia è in un vicolo cieco. Eraclito dice che tutto cambia, Parmenide dimostra che niente può cambiare. Chi ha ragione?
+
+La soluzione arriva con un'idea geniale: hanno ragione tutti e due. I **mattoni** di cui è fatto il mondo sono eterni e non cambiano, come vuole Parmenide. Ma si combinano e si separano di continuo, e da questo nasce il cambiamento che vediamo, come vuole Eraclito.
+
+**Empedocle di Agrigento** parlò di quattro elementi, terra, acqua, aria e fuoco, mescolati da due forze, l'Amore che unisce e l'Odio che divide. La sua teoria rimase in piedi per duemila anni: ci sono ancora i quattro segni zodiacali di terra, aria, acqua e fuoco. Empedocle era anche medico, poeta e un po' mago, e si considerava quasi un dio. La leggenda vuole che si sia gettato nel cratere dell'Etna per sparire senza lasciare traccia e far credere di essere stato assunto in cielo. Il vulcano però lo tradì: restituì uno dei suoi sandali di bronzo.
+
+![Illustrazione del Seicento: Empedocle si getta nel cratere dell'Etna.](https://upload.wikimedia.org/wikipedia/commons/b/b4/Empedocles_Leaping_Into_Etna.jpg)
+
+**Democrito**, di Abdera in Tracia, andò ancora più in là. Tutto, disse, è fatto di particelle piccolissime e indivisibili, gli **atomi** (in greco *átomos* significa proprio "che non si può tagliare"), che si muovono nel **vuoto** e si aggregano in forme diverse. Il ferro è duro perché i suoi atomi sono uncinati e si agganciano tra loro; l'acqua scorre perché i suoi sono lisci e tondi. Niente dèi, niente scopi: solo atomi, vuoto e necessità.
+
+Era il filosofo che rideva di tutto, e i suoi concittadini lo credevano matto. Una tradizione racconta che chiamarono addirittura il grande medico Ippocrate per curarlo; Ippocrate, dopo averci parlato, concluse che il più sano di mente, ad Abdera, era proprio lui. Di Democrito ci resta una frase che riassume lo spirito di tutta questa avventura: preferirebbe trovare una sola vera spiegazione delle cose piuttosto che diventare re di Persia.
+
+L'atomo di Democrito era un'intuizione senza esperimenti. Ma l'idea sopravvisse, passò ai Romani con il poeta Lucrezio e fu ripresa dagli scienziati moderni: nel 1808 il chimico inglese John Dalton costruì la teoria atomica della chimica e, in omaggio, usò la parola greca.
+
+![Raffaello, *La Scuola di Atene* (1509-1511), Musei Vaticani. In primo piano, seduto e pensieroso, Eraclito con il volto di Michelangelo; in basso a sinistra, chino su un libro, Pitagora. Al centro Platone e Aristotele.](https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/1280px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg)
+
+## Riepilogo visivo
+![I Presocratici in un colpo d'occhio: chi, dove, quando e il grande scontro tra Eraclito e Parmenide.](img/s01g1-presocratici.svg)
+
+## Perché ci riguarda ancora
+Ogni volta che qualcuno chiede una prova invece di accontentarsi di una storia, sta facendo quello che fece Talete. La fisica cerca ancora il suo *archè*: dagli atomi alle particelle elementari, fino al sogno di una "teoria del tutto". E la sfida tra Eraclito e Parmenide è ancora aperta in mille forme quotidiane: siamo la stessa persona di dieci anni fa o un'altra? Esistono verità che non cambiano, o tutto dipende dal momento?
+
+Anche la lingua porta le loro tracce: *atomo*, *cosmo* (che in greco significa "ordine"), *logica* e tutte le parole in *-logia*, che vengono da *logos*.
+
+## Collegamenti
+Giovedì, con la mitologia, vedrai il racconto dell'origine del mondo da cui i Presocratici volevano liberarsi: Caos, Titani e dèi che si divorano. Fra due settimane Platone prenderà da Parmenide l'idea di una realtà vera e immutabile, le Idee, e lascerà a Eraclito il mondo dei sensi che scorre. E quando, nella settimana 3, leggerai di Galileo che scrive che il libro della natura è scritto in lingua matematica, riconoscerai Pitagora.
+
+## Da usare in conversazione
+Davanti a un cambiamento inevitabile, al lavoro o nella vita: *"Eraclito lo diceva già: non ci si bagna due volte nello stesso fiume."*
+
+Quando qualcuno chiude una discussione citando un'autorità: *"Ipse dixit, come i pitagorici. Ma l'argomento qual è?"*
+
+Se qualcuno deride chi studia cose "inutili", racconta la storia dei frantoi di Talete: il filosofo che si arricchì in una stagione solo per dimostrare che, volendo, avrebbe potuto.
+
+## Flashcard
+- Che cosa cercavano i Presocratici con la parola "archè"? :: Il principio da cui derivano tutte le cose, la sostanza di cui è fatto il mondo
+- Quale principio indicava Talete e perché la sua idea è importante? :: L'acqua; perché per la prima volta spiega il mondo con un elemento naturale, discutibile, e non con un mito
+- Come misurò Talete l'altezza delle piramidi? :: Con l'ombra, nel momento in cui la propria ombra era lunga quanto lui
+- Da dove viene l'espressione "ipse dixit"? :: Dai pitagorici, che rispondevano "lo ha detto lui" (Pitagora) per giustificare le regole
+- Che cosa significa "panta rhei" e a chi si attribuisce? :: "Tutto scorre": l'idea di Eraclito che la realtà è continuo cambiamento
+- Qual è il ragionamento di Parmenide contro il cambiamento? :: Cambiare vuol dire far nascere qualcosa dal nulla, ma dal nulla non nasce niente: quindi il cambiamento è un'illusione
+- Come risolvono Empedocle e Democrito lo scontro Eraclito-Parmenide? :: I mattoni del mondo (quattro elementi o atomi) sono eterni, ma si combinano in modi sempre diversi
+
+## Esercizio
+Racconta a voce, in due minuti, la storia dei Presocratici come se la stessi raccontando a cena. Parti da un aneddoto (Talete nel pozzo, i frantoi o l'eclissi), poi spiega lo scontro tra Eraclito e Parmenide e chiudi con la soluzione degli atomi. Se riesci a farlo senza guardare il testo, la lezione è tua.
+
+## Per approfondire
+Su YouTube, Matteo Saudino (BarbaSophia) ha brevi lezioni su ciascun presocratico: cerca "Saudino Eraclito" o "Saudino Parmenide". Per chi ama leggere, la *Storia della filosofia greca. I presocratici* di Luciano De Crescenzo racconta questi personaggi con lo stesso gusto per l'aneddoto.

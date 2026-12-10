@@ -7,6 +7,7 @@ import csv
 import json
 import re
 import shutil
+import subprocess
 
 from comune import (ROOT, carica_config, carica_programma, carica_progressi,
                     estrai_flashcard, leggi_lezione, mappa_lezioni)
@@ -19,11 +20,26 @@ def testo_semplice(md):
     return re.sub(r"\s+", " ", md).lower()
 
 
+def converti_svg():
+    """Crea un PNG accanto a ogni SVG (Telegram non mostra gli SVG). Serve rsvg-convert."""
+    svgs = list((SITE / "lezioni").glob("**/*.svg"))
+    if not svgs:
+        return
+    if not shutil.which("rsvg-convert"):
+        print("Avviso: rsvg-convert non trovato, PNG non generati (normale in locale)")
+        return
+    for svg in svgs:
+        subprocess.run(["rsvg-convert", "-w", "1080", "-o", str(svg.with_suffix(".png")), str(svg)], check=True)
+    print(f"{len(svgs)} immagini SVG convertite in PNG")
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     shutil.copytree(ROOT / "docs", SITE)
+    shutil.copytree(ROOT / "lezioni", SITE / "lezioni")  # lezioni e immagini
     (SITE / "dati").mkdir(exist_ok=True)
+    converti_svg()
 
     programma = carica_programma()
     file_lezioni = mappa_lezioni()
@@ -35,9 +51,6 @@ def main():
         if path:
             meta, corpo = leggi_lezione(path)
             rel = path.relative_to(ROOT).as_posix()
-            dest = SITE / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, dest)
             voce["file"] = rel
             voce["titolo"] = meta.get("titolo", l["titolo"])
             ricerca[l["id"]] = testo_semplice(corpo)

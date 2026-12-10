@@ -52,7 +52,7 @@ function inline(t) {
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?![\w*])/g, "$1<i>$2</i>");
 }
-function markdown(src) {
+function markdown(src, base = "") {
   src = src.replace(/^---[\s\S]*?\n---\s*\n/, "");
   const out = []; let lista = null, sezione = "", par = [];
   const chiudiPar = () => { if (par.length) { out.push(`<p>${inline(par.join(" "))}</p>`); par = []; } };
@@ -60,6 +60,12 @@ function markdown(src) {
   for (const riga of src.split(/\r?\n/)) {
     let m;
     if (!riga.trim()) { chiudiPar(); chiudiLista(); continue; }
+    if ((m = riga.match(/^!\[(.*)\]\((\S+)\)\s*$/))) {
+      chiudiPar(); chiudiLista();
+      const url = /^https?:/.test(m[2]) ? m[2] : base + m[2];
+      out.push(`<figure><a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="" loading="lazy"></a><figcaption>${inline(m[1])}</figcaption></figure>`);
+      continue;
+    }
     if ((m = riga.match(/^(#{1,3}) (.*)/))) {
       chiudiPar(); chiudiLista();
       if (m[1].length === 2) sezione = m[2];
@@ -130,7 +136,7 @@ async function vistaLezione(id) {
   const box = `<div class="card status-box">${p
     ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>`
     : `Per segnarla come fatta usa i pulsanti <b>✅ Fatta</b> e <b>1-5</b> sotto la lezione su Telegram.`}</div>`;
-  return `${testa}<article class="lesson">${markdown(await r.text())}</article>${box}${nav}`;
+  return `${testa}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${box}${nav}`;
 }
 
 function vistaCalendario() {

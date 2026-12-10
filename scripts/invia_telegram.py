@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 
-from comune import (carica_config, carica_programma, carica_progressi, id_del_giorno,
+from comune import (ROOT, carica_config, carica_programma, carica_progressi, id_del_giorno,
                     leggi_lezione, mappa_lezioni, ora_locale, salva_progressi)
 
 LIMITE = 3800  # Telegram accetta 4096 caratteri per messaggio: teniamo margine
@@ -36,10 +36,18 @@ def inline(testo):
     return t
 
 
-def md_a_telegram(corpo):
-    """Converte il markdown della lezione in paragrafi HTML per Telegram."""
+def md_a_telegram(corpo, base_url=""):
+    """Converte il markdown in paragrafi HTML per Telegram; le immagini diventano ("foto", url, didascalia)."""
     paragrafi, sezione = [], ""
+    corpo = re.sub(r"^(!\[.*\]\(\S+\))[ \t]*$", r"\n\1\n", corpo, flags=re.M)  # immagini sempre isolate
     for blocco in re.split(r"\n\s*\n", corpo):
+        img = re.fullmatch(r"!\[(.*)\]\((\S+)\)", blocco.strip())
+        if img:
+            url = img.group(2)
+            if not url.startswith("http"):
+                url = base_url + re.sub(r"\.svg$", ".png", url)
+            paragrafi.append(("foto", url, inline(img.group(1))))
+            continue
         righe_out = []
         for riga in blocco.splitlines():
             r = riga.rstrip()
@@ -64,6 +72,12 @@ def md_a_telegram(corpo):
 def dividi(paragrafi):
     messaggi, corrente = [], ""
     for p in paragrafi:
+        if isinstance(p, tuple):  # foto: chiude il messaggio di testo in corso
+            if corrente:
+                messaggi.append(corrente)
+                corrente = ""
+            messaggi.append(p)
+            continue
         while len(p) > LIMITE:  # paragrafo enorme: taglia su riga
             taglio = p.rfind("\n", 0, LIMITE)
             taglio = taglio if taglio > 0 else LIMITE
@@ -97,6 +111,8 @@ class Telegram:
 
     def chiama(self, metodo, **params):
         if self.prova:
+            if metodo == "sendPhoto":
+                print("=" * 60, f"\n[FOTO] {params['photo']}\n{params['caption']}")
             if metodo == "sendMessage":
                 print("=" * 60, f"\n[{len(params['text'])} caratteri]\n{params['text']}")
                 if params.get("reply_markup"):
@@ -115,6 +131,14 @@ class Telegram:
                 return {"ok": False, "description": f"HTTP {e.code}"}
         except (urllib.error.URLError, OSError, ValueError) as e:  # rete lenta, timeout, risposta strana
             return {"ok": False, "description": f"{type(e).__name__}: {e}".replace(self.token, "***")}
+
+    def foto(self, url, didascalia):
+        if len(didascalia) > 1000:
+            didascalia = didascalia[:990] + "…"
+        r = self.chiama("sendPhoto", chat_id=self.chat_id, photo=url, caption=didascalia, parse_mode="HTML")
+        if not r.get("ok"):  # immagine non raggiungibile: manda almeno il link
+            ERRORI.append(f"sendPhoto {url[:80]}: {r.get('description')}")
+            self.invia(f'🖼️ <a href="{html.escape(url)}">Immagine</a>: {didascalia}')
 
     def invia(self, testo, markup=None):
         params = {"chat_id": self.chat_id, "text": testo, "parse_mode": "HTML",
@@ -147,10 +171,14 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
     _, corpo = leggi_lezione(path)
     intestazione = (f"🗓️ <b>Settimana {info['settimana']} · {GIORNI[info['giorno'] - 1]}</b> · "
                     f"{html.escape(programma['aree'][info['area']])}")
-    messaggi = dividi([intestazione] + md_a_telegram(corpo))
-    for m in messaggi:
-        tg.invia(m)
     url = config.get("url_dashboard", "").rstrip("/")
+    cartella = path.parent.relative_to(ROOT).as_posix()
+    messaggi = dividi([intestazione] + md_a_telegram(corpo, f"{url}/{cartella}/"))
+    for m in messaggi:
+        if isinstance(m, tuple):
+            tg.foto(m[1], m[2])
+        else:
+            tg.invia(m)
     link = f'\n📊 <a href="{url}/#/lezione/{id_lezione}">Apri nella dashboard</a>' if url else ""
     tg.invia(f"Finito? Segna la lezione e dai un voto da 1 a 5 a quanto l'hai capita.{link}",
              markup=tastiera(id_lezione))

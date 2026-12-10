@@ -87,6 +87,10 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .lesson p, .lesson li { hyphens: auto; }
 .lesson ul, .lesson ol { padding-left: 22px; }
 .lesson li { margin: 4px 0; }
+.lesson figure { margin: 22px -16px; }
+.lesson figure img { width: 100%; height: auto; display: block; background: var(--soft); }
+.lesson figcaption { font: 13.5px/1.45 var(--sans); color: var(--muted); padding: 8px 16px 0; }
+@media (min-width: 700px) { .lesson figure { margin: 26px 0; } .lesson figure img { border-radius: 10px; } .lesson figcaption { padding: 8px 0 0; } }
 .spoiler { background: var(--ink); color: transparent; border-radius: 4px; cursor: pointer; transition: .2s; padding: 0 3px; }
 .spoiler.open { background: var(--soft); color: var(--ink); }
 .fc { list-style: none; padding: 0 !important; }
