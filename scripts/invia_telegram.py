@@ -92,7 +92,8 @@ def tastiera(id_lezione):
 # ---------- API Telegram ----------
 class Telegram:
     def __init__(self, token, chat_id, prova=False):
-        self.token, self.chat_id, self.prova = token, str(chat_id), prova
+        self.token, self.chat_id, self.prova = (token or "").strip(), str(chat_id).strip(), prova
+        self.ignorati = 0
 
     def chiama(self, metodo, **params):
         if self.prova:
@@ -108,7 +109,12 @@ class Telegram:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            return json.loads(e.read() or b'{"ok": false}')
+            try:
+                return json.loads(e.read())
+            except ValueError:
+                return {"ok": False, "description": f"HTTP {e.code}"}
+        except (urllib.error.URLError, OSError, ValueError) as e:  # rete lenta, timeout, risposta strana
+            return {"ok": False, "description": f"{type(e).__name__}: {e}".replace(self.token, "***")}
 
     def invia(self, testo, markup=None):
         params = {"chat_id": self.chat_id, "text": testo, "parse_mode": "HTML",
@@ -127,6 +133,8 @@ class Telegram:
 
 
 # ---------- Logica ----------
+ERRORI = []  # finiscono in progressi.json -> "diagnostica", visibile nel repository
+
 def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
     info = next((l for l in programma["lezioni"] if l["id"] == id_lezione), None)
     path = file_lezioni.get(id_lezione)
@@ -162,20 +170,29 @@ def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, atte
     r = tg.chiama("getUpdates", offset=offset + 1 if offset else 0,
                   timeout=attesa, allowed_updates=["message", "callback_query"])
     if not r.get("ok"):
-        print("Avviso: getUpdates fallito:", r, file=sys.stderr)
+        ERRORI.append(f"getUpdates: {r.get('description')}")
         return False
     cambiato = False
     for u in r.get("result", []):
         progressi["telegram_offset"] = u["update_id"]
         cambiato = True
+        try:
+            gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi)
+        except Exception as e:  # un messaggio problematico non deve bloccare tutto
+            ERRORI.append(f"update {u.get('update_id')}: {type(e).__name__}: {e}")
+    return cambiato
+
+
+def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
         if "callback_query" in u:
             cq = u["callback_query"]
             if str(cq.get("message", {}).get("chat", {}).get("id")) != tg.chat_id:
-                continue
+                tg.ignorati += 1
+                return
             tg.chiama("answerCallbackQuery", callback_query_id=cq["id"], text="Registrato ✅")
             parti = cq.get("data", "").split(":")
             if len(parti) < 2:
-                continue
+                return
             voce = progressi["lezioni"].setdefault(parti[1], {})
             voce.setdefault("fatta", oggi.isoformat())
             if parti[0] == "v":
@@ -185,7 +202,8 @@ def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, atte
         elif "message" in u:
             m = u["message"]
             if str(m.get("chat", {}).get("id")) != tg.chat_id:
-                continue
+                tg.ignorati += 1
+                return
             testo = (m.get("text") or "").strip().lower()
             if testo.startswith("/oggi"):
                 id_oggi = id_del_giorno(oggi, config["data_inizio"])
@@ -207,7 +225,6 @@ def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, atte
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
                          "/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
-    return cambiato
 
 
 def main():
@@ -222,13 +239,37 @@ def main():
     file_lezioni = mappa_lezioni()
     progressi = carica_progressi()
     adesso = ora_locale(config.get("fuso_orario", "Europe/Rome"))
-    oggi = adesso.date()
 
     token, chat_id = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not args.prova and not (token and chat_id):
         sys.exit("Mancano TELEGRAM_TOKEN e/o TELEGRAM_CHAT_ID (vanno nei Secrets del repository).")
     tg = Telegram(token, chat_id or "0", prova=args.prova)
 
+    cambiato = False
+    try:
+        cambiato = esegui(args, tg, progressi, config, programma, file_lezioni, adesso)
+    except Exception as e:
+        ERRORI.append(f"{type(e).__name__}: {e}")
+        raise
+    finally:
+        if not args.prova and (ERRORI or tg.ignorati):
+            progressi["diagnostica"] = {
+                "quando": adesso.strftime("%Y-%m-%d %H:%M"),
+                "errori": [x.replace(tg.token, "***") for x in ERRORI][-5:] if tg.token else ERRORI[-5:],
+                "messaggi_da_altre_chat": tg.ignorati,
+            }
+            cambiato = True
+        if cambiato:
+            salva_progressi(progressi)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"changed={'true' if cambiato else 'false'}\n")
+        for x in ERRORI:
+            print("ERRORE:", x, file=sys.stderr)
+
+
+def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
+    oggi = adesso.date()
     cambiato = False if args.prova else elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi)
 
     id_oggi = args.id or id_del_giorno(oggi, config["data_inizio"])
@@ -248,11 +289,7 @@ def main():
     if args.ascolta and not args.prova:
         cambiato |= elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, args.ascolta)
 
-    if cambiato:
-        salva_progressi(progressi)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"changed={'true' if cambiato else 'false'}\n")
+    return cambiato
 
 
 if __name__ == "__main__":
