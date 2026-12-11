@@ -106,3 +106,14 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .answers .btn { width: 100%; }
 .btn.no { background: var(--warn); } .btn.yes { background: var(--ok); }
+
+/* parola del giorno */
+.parola { border-left: 4px solid var(--accent); }
+.parola .lbl { display: block; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 4px; }
+.parola .w { font-size: 24px; font-weight: bold; }
+.parola .def { display: block; margin-top: 6px; }
+.parola p { margin: 10px 0 0; line-height: 1.55; }
+.parola summary { cursor: pointer; list-style: none; }
+.parola summary::-webkit-details-marker { display: none; }
+.parola[open] .def { display: none; }
+#risultati > .parola { margin-bottom: 10px; }

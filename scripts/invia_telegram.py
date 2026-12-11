@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 
-from comune import (ROOT, carica_config, carica_programma, carica_progressi, id_del_giorno,
+from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi, id_del_giorno,
                     leggi_lezione, mappa_lezioni, ora_locale, salva_progressi)
 
 LIMITE = 3800  # Telegram accetta 4096 caratteri per messaggio: teniamo margine
@@ -156,6 +156,25 @@ class Telegram:
         return r
 
 
+def testo_parola(p):
+    righe = [f"🔤 <b>La parola del giorno</b>\n\n<b>{html.escape(p['accento'])}</b> <i>({html.escape(p['tipo'])})</i>",
+             inline(p["significato"]),
+             f"<b>Da dove viene.</b> {inline(p['etimologia'])}",
+             f"<b>Esempio.</b> <i>{inline(p['esempio'])}</i>"]
+    if p.get("curiosita"):
+        righe.append(f"<b>Curiosità.</b> {inline(p['curiosita'])}")
+    if p.get("sinonimi"):
+        righe.append(f"<b>Simili:</b> {inline(p['sinonimi'])}")
+    return "\n\n".join(righe)
+
+
+def invia_parola(tg, id_giorno):
+    p = carica_parole().get(id_giorno)
+    if p:
+        tg.invia(testo_parola(p))
+    return bool(p)
+
+
 # ---------- Logica ----------
 ERRORI = []  # finiscono in progressi.json -> "diagnostica", visibile nel repository
 
@@ -236,6 +255,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             if testo.startswith("/oggi"):
                 id_oggi = id_del_giorno(oggi, config["data_inizio"])
                 if id_oggi:
+                    invia_parola(tg, id_oggi)
                     invia_lezione(tg, id_oggi, config, programma, file_lezioni)
                 else:
                     tg.invia(f"Il percorso inizia il {config['data_inizio']}.")
@@ -245,6 +265,11 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                     invia_lezione(tg, parti[1], config, programma, file_lezioni)
                 else:
                     tg.invia("Scrivi ad esempio: /lezione s01g1 (settimana 01, giorno 1 = lunedì)")
+            elif testo.startswith("/parola"):
+                parti = testo.split()
+                id_p = parti[1] if len(parti) == 2 else id_del_giorno(oggi, config["data_inizio"])
+                if not (id_p and invia_parola(tg, id_p)):
+                    tg.invia("Nessuna parola per quel giorno. Prova con /parola oppure /parola s01g1.")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
                 voti = [v["voto"] for v in fatte.values() if "voto" in v]
@@ -252,7 +277,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>")
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
-                         "/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
+                         "/parola – la parola del giorno (o /parola s01g1)\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
 
 
 def main():
@@ -306,6 +331,7 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
     gia_inviata = progressi.get("ultimo_invio") == oggi.isoformat()
 
     if id_oggi and (args.forza or args.id or (orario_passato and not gia_inviata)):
+        invia_parola(tg, id_oggi)
         invia_lezione(tg, id_oggi, config, programma, file_lezioni)
         if not args.id and not args.prova:
             progressi["ultimo_invio"] = oggi.isoformat()

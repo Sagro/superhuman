@@ -10,7 +10,8 @@ Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e roma
 
 ## Il metodo
 1. **Poco ma ogni giorno**: una lezione da 10-15 minuti di lettura, su un solo tema.
-2. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard, 5-10 minuti al giorno. Il CSV per Anki è in `dati/flashcard.csv`.
+2. **La parola del giorno**: ogni mattina, prima della lezione, una parola poco comune dell'italiano con significato, origine, esempio e curiosità. Le parole stanno in `dati/parole.json` e diventano anche flashcard.
+3. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard, 5-10 minuti al giorno. Il CSV per Anki è in `dati/flashcard.csv`.
 3. **Tecnica di Feynman**: a fine lezione spiega l'argomento **a voce in 2 minuti**, come a un amico. È anche allenamento alla dialettica.
 4. **Collegamenti**: ogni lezione rimanda ad altre. Le cose collegate si ricordano.
 5. **Frasi spendibili**: ogni lezione chiude con 2-3 idee o citazioni da usare in conversazione.

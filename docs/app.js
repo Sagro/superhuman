@@ -1,7 +1,7 @@
 /* Superhuman: dashboard statica. Legge dati/*.json generati da scripts/build_site.py */
 "use strict";
 
-const S = { lezioni: [], aree: {}, prog: {}, cards: [], ricerca: null, filtro: "tutte", cerca: "" };
+const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, filtro: "tutte", cerca: "" };
 const GIORNI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
 const INTERVALLI = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
 const $app = document.getElementById("app");
@@ -92,6 +92,18 @@ function markdown(src, base = "") {
   return out.join("\n");
 }
 
+// ---------- parola del giorno ----------
+function boxParola(p, aperta = true) {
+  const corpo = `<p>${inline(p.significato)}</p>
+    <p><b>Da dove viene.</b> ${inline(p.etimologia)}</p>
+    <p><b>Esempio.</b> <i>${inline(p.esempio)}</i></p>
+    ${p.curiosita ? `<p><b>Curiosità.</b> ${inline(p.curiosita)}</p>` : ""}
+    ${p.sinonimi ? `<p class="muted"><b>Simili:</b> ${inline(p.sinonimi)}</p>` : ""}`;
+  const testa = `<span class="lbl">🔤 Parola del giorno</span><span class="w">${esc(p.accento)}</span> <span class="muted">${esc(p.tipo)}</span>`;
+  return aperta ? `<div class="card parola">${testa}${corpo}</div>`
+    : `<details class="card parola"><summary>${testa}<span class="def">${inline(p.significato)}</span></summary>${corpo}</details>`;
+}
+
 // ---------- viste ----------
 function vistaOggi() {
   const inizio = S.lezioni[0].data;
@@ -113,7 +125,8 @@ function vistaOggi() {
   }
   const sett = oggi ? oggi.settimana : 1;
   const daRipassare = carteInScadenza().length;
-  return `${hero}
+  const parola = oggi && S.parole[oggi.id];
+  return `${hero}${parola ? boxParola(parola, false) : ""}
     <a class="card row" href="#/ripasso" style="text-decoration:none;color:inherit;justify-content:space-between">
       <span>🃏 <b>${daRipassare}</b> flashcard da ripassare</span><span class="muted">Ripassa →</span></a>
     <h2 class="sec">Settimana ${sett}</h2>
@@ -136,7 +149,8 @@ async function vistaLezione(id) {
   const box = `<div class="card status-box">${p
     ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>`
     : `Per segnarla come fatta usa i pulsanti <b>✅ Fatta</b> e <b>1-5</b> sotto la lezione su Telegram.`}</div>`;
-  return `${testa}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${box}${nav}`;
+  const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
+  return `${testa}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${nav}`;
 }
 
 function vistaCalendario() {
@@ -154,15 +168,24 @@ function vistaCalendario() {
 
 async function vistaArchivio() {
   if (!S.ricerca) S.ricerca = await (await fetch("dati/ricerca.json")).json();
-  const aree = ["tutte", ...Object.keys(S.aree)];
+  const aree = ["tutte", ...Object.keys(S.aree), "parole"];
   const q = S.cerca.trim().toLowerCase();
+  const filtri = `<div class="filters">${aree.map(a => `<button data-area="${a}" class="${S.filtro === a ? "on" : ""}">${a === "tutte" ? "Tutte" : a === "parole" ? "🔤 Parole" : esc(S.aree[a])}</button>`).join("")}</div>`;
+  if (S.filtro === "parole") {
+    const parole = Object.values(S.parole).filter(p => p.data <= OGGI)
+      .filter(p => !q || (p.parola + " " + p.significato).toLowerCase().includes(q))
+      .sort((a, b) => b.data.localeCompare(a.data));
+    return `<h1>Archivio</h1>
+      <input type="search" id="cerca" placeholder="Cerca una parola…" value="${esc(S.cerca)}">${filtri}
+      <div id="risultati">${parole.map(p => boxParola(p, false)).join("") || `<p class="muted">Nessuna parola ancora: compaiono qui dal loro giorno.</p>`}</div>`;
+  }
   const lista = S.lezioni.filter(l => l.file && (l.data <= OGGI || S.prog[l.id]))
     .filter(l => S.filtro === "tutte" || l.area === S.filtro)
     .filter(l => !q || l.titolo.toLowerCase().includes(q) || (S.ricerca[l.id] || "").includes(q))
     .sort((a, b) => b.data.localeCompare(a.data));
   return `<h1>Archivio</h1>
     <input type="search" id="cerca" placeholder="Cerca (es. Annibale, contrappasso…)" value="${esc(S.cerca)}">
-    <div class="filters">${aree.map(a => `<button data-area="${a}" class="${S.filtro === a ? "on" : ""}">${a === "tutte" ? "Tutte" : esc(S.aree[a])}</button>`).join("")}</div>
+    ${filtri}
     <div class="card list" id="risultati">${lista.map(voceLista).join("") || `<p class="muted">Nessuna lezione trovata. Le lezioni compaiono qui dal loro giorno; quelle future sono nel Calendario.</p>`}</div>`;
 }
 
@@ -213,7 +236,7 @@ function vistaRipasso() {
   const anki = `<p class="muted center" style="font-size:13px">Preferisci Anki? <a href="dati/flashcard.csv" download>Scarica il CSV</a> (separatore ;). Il ripasso qui è salvato su questo dispositivo.</p>`;
   if (!coda.length) return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Torna domani: le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni).</p></div>${anki}`;
   const c = coda[0];
-  return `${intro}<div class="card flash"><small>${esc(S.aree[c.area])} · <a href="#/lezione/${c.lezione}">lezione</a></small>
+  return `${intro}<div class="card flash"><small>${esc(S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
     <div class="q">${inline(c.d)}</div>${mostra ? `<div class="a">${inline(c.r)}</div>` : ""}</div>
     ${mostra ? `<div class="answers"><button class="btn no" data-esito="0">Non la sapevo</button><button class="btn yes" data-esito="1">La sapevo</button></div>`
       : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${anki}`;
@@ -259,7 +282,8 @@ window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); }
 
 (async () => {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-  const [indice, prog, cards] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"), get("dati/flashcard.json")]);
-  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards });
+  const [indice, prog, cards, parole] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
+    get("dati/flashcard.json"), get("dati/parole.json").catch(() => [])]);
+  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, parole: Object.fromEntries(parole.map(p => [p.id, p])) });
   render();
 })();

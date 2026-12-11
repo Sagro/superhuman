@@ -60,4 +60,6 @@ titolo: <titolo>
 
 Dopo aver salvato il file, controlla le immagini: sostituisci ogni `[IMMAGINE: …]` con un'immagine trovata su commons.wikimedia.org (usa il link "Original file" o una miniatura da 1280 px) oppure cancellalo. Il riepilogo visivo in SVG è facoltativo quando generi le lezioni senza Claude Code.
 
+**Per le parole del giorno** chiedi: "Proponi 7 parole italiane poco comuni ma utili in una conversazione colta, diverse da queste: <elenco delle parole già in dati/parole.json>. Per ciascuna scrivi un oggetto JSON con i campi id (sSSgG, da <primo id> a <ultimo id>), parola, accento (con l'accento tonico segnato), tipo, significato, etimologia (verificata), esempio, curiosita, sinonimi. Usa le virgolette « » dentro i testi." Poi aggiungi gli oggetti in fondo alla lista di `dati/parole.json`.
+
 **Per il quiz della domenica** chiedi invece: "Scrivi 15 domande sulle lezioni di questa settimana (<titoli>) e 5 domande di collegamento o di ripasso delle settimane precedenti. Le domande devono richiamare le storie raccontate, non solo le definizioni. Metti la risposta nascosta tra `||` e `||` (es. `||Talete||`). Usa la stessa intestazione, titoli senza emoji, e chiudi con 'La sfida della domenica' e una breve 'Riflessione'."

@@ -17,6 +17,14 @@ def carica_programma():
     return json.loads((ROOT / "dati" / "programma.json").read_text(encoding="utf-8"))
 
 
+def carica_parole():
+    """Le parole del giorno, indicizzate per id del giorno (sSSgG)."""
+    path = ROOT / "dati" / "parole.json"
+    if not path.exists():
+        return {}
+    return {p["id"]: p for p in json.loads(path.read_text(encoding="utf-8"))}
+
+
 def ora_locale(fuso="Europe/Rome"):
     """Ora attuale nel fuso indicato (con ripiego manuale per Europe/Rome se manca tzdata)."""
     try:

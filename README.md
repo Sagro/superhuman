@@ -27,7 +27,7 @@ Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Te
 
 ## Come funziona
 - Ogni 5 minuti GitHub Actions resta in ascolto per 2 minuti e mezzo: risponde a pulsanti e comandi e, dopo le 07:00 (`config.json`), invia la lezione del giorno una sola volta.
-- Comandi del bot: `/oggi` (lezione di oggi), `/lezione s01g1` (lezione a scelta), `/stato` (progressi). Di solito risponde in pochi secondi, al massimo in qualche minuto.
+- Comandi del bot: `/oggi` (lezione di oggi), `/lezione s01g1` (lezione a scelta), `/parola` (parola del giorno, o `/parola s01g1`), `/stato` (progressi). Di solito risponde in pochi secondi, al massimo in qualche minuto.
 - Le lezioni sono file Markdown in `lezioni/`. Per aggiungerne: generale con Claude o con [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) e fai push.
 
 ## Comandi utili in locale

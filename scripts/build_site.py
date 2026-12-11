@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 
-from comune import (ROOT, carica_config, carica_programma, carica_progressi,
+from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi,
                     estrai_flashcard, leggi_lezione, mappa_lezioni)
 
 SITE = ROOT / "_site"
@@ -61,12 +61,20 @@ def main():
             voce["file"] = None
         indice.append(voce)
 
+    # parole del giorno: un file per la dashboard e una flashcard ciascuna
+    date = {l["id"]: l["data"] for l in programma["lezioni"]}
+    parole = [dict(p, data=date[p["id"]]) for p in carica_parole().values() if p["id"] in date]
+    for p in parole:
+        flashcard.append({"id": f"parola-{p['id']}", "lezione": p["id"], "data": p["data"], "area": "parole",
+                          "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"]})
+
     def scrivi(nome, dati):
         (SITE / "dati" / nome).write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
 
     scrivi("indice.json", {"aree": programma["aree"], "lezioni": indice})
     scrivi("flashcard.json", flashcard)
     scrivi("ricerca.json", ricerca)
+    scrivi("parole.json", parole)
     scrivi("progressi.json", carica_progressi()["lezioni"])
     scrivi("config.json", carica_config())
 
@@ -76,7 +84,7 @@ def main():
             w.writerow([c["d"], c["r"], f"superhuman {c['area']} {c['lezione']}"])
 
     disponibili = sum(1 for v in indice if v["file"])
-    print(f"Sito in {SITE}: {disponibili}/{len(indice)} lezioni, {len(flashcard)} flashcard")
+    print(f"Sito in {SITE}: {disponibili}/{len(indice)} lezioni, {len(flashcard)} flashcard, {len(parole)} parole")
 
 
 if __name__ == "__main__":
