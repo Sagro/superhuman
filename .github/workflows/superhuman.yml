@@ -69,8 +69,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Strumento per convertire gli SVG in PNG
-        run: sudo apt-get install -y -q librsvg2-bin fonts-dejavu-core
+      - name: Strumenti per immagini (SVG in PNG) e audio (sintesi vocale)
+        run: |
+          sudo apt-get install -y -q librsvg2-bin fonts-dejavu-core
+          pip install -q edge-tts
+      - name: Data di oggi (per la cache degli audio)
+        id: oggi
+        run: echo "giorno=$(date +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: .cache/audio
+          key: audio-${{ steps.oggi.outputs.giorno }}-${{ hashFiles('lezioni/**/*.md') }}
+          restore-keys: audio-
       - run: python scripts/build_site.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

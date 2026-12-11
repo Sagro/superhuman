@@ -11,13 +11,14 @@ import argparse
 import html
 import json
 import os
+import random
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
 
-from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi, id_del_giorno,
+from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi, carica_quiz, id_del_giorno,
                     leggi_lezione, mappa_lezioni, ora_locale, salva_progressi)
 
 LIMITE = 3800  # Telegram accetta 4096 caratteri per messaggio: teniamo margine
@@ -113,6 +114,11 @@ class Telegram:
         if self.prova:
             if metodo == "sendPhoto":
                 print("=" * 60, f"\n[FOTO] {params['photo']}\n{params['caption']}")
+            if metodo == "sendPoll":
+                print("=" * 60, f"\n[QUIZ] {params['question']}")
+                for i, o in enumerate(params["options"]):
+                    print(("  ✔ " if i == params["correct_option_id"] else "    ") + o["text"])
+                print("  ℹ", params.get("explanation", ""))
             if metodo == "sendMessage":
                 print("=" * 60, f"\n[{len(params['text'])} caratteri]\n{params['text']}")
                 if params.get("reply_markup"):
@@ -139,6 +145,22 @@ class Telegram:
         if not r.get("ok"):  # immagine non raggiungibile: manda almeno il link
             ERRORI.append(f"sendPhoto {url[:80]}: {r.get('description')}")
             self.invia(f'🖼️ <a href="{html.escape(url)}">Immagine</a>: {didascalia}')
+
+    def audio(self, url, titolo):
+        """Manda la versione audio se è già pubblicata sul sito; altrimenti la salta in silenzio."""
+        if self.prova:
+            print("=" * 60, f"\n[AUDIO] {url}")
+            return
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+                if r.status != 200:
+                    return
+        except (urllib.error.URLError, OSError, ValueError):
+            return
+        r = self.chiama("sendAudio", chat_id=self.chat_id, audio=url, title=titolo, performer="Superhuman",
+                        caption="🎧 La lezione da ascoltare")
+        if not r.get("ok"):
+            ERRORI.append(f"sendAudio {url[-30:]}: {r.get('description')}")
 
     def invia(self, testo, markup=None):
         params = {"chat_id": self.chat_id, "text": testo, "parse_mode": "HTML",
@@ -175,6 +197,61 @@ def invia_parola(tg, id_giorno):
     return bool(p)
 
 
+# ---------- Quiz serale ----------
+def scegli_domande(progressi, programma, oggi, n):
+    """Domande delle lezioni già arrivate: prima quelle mai fatte, poi quelle sbagliate, poi le più vecchie."""
+    date = {l["id"]: l["data"] for l in programma["lezioni"]}
+    stat = progressi.get("quiz", {})
+    pronte = [q for q in carica_quiz() if date.get(q["lezione"], "9999") <= oggi.isoformat()]
+    random.shuffle(pronte)
+
+    def priorita(q):
+        s = stat.get(q["id"])
+        if not s:
+            return (0, "")
+        return (1 if s.get("ultimo_esito") is False else 2, s.get("ultima", ""))
+    return sorted(pronte, key=priorita)[:n]
+
+
+def invia_quiz(tg, progressi, programma, oggi, n=3):
+    domande = scegli_domande(progressi, programma, oggi, n)
+    if not domande:
+        return False
+    tg.invia(f"🧠 <b>Ripasso della sera</b>: {len(domande)} domande sulle lezioni passate. "
+             "Tocca la risposta: Telegram ti dice subito se è giusta.")
+    aperti = progressi.setdefault("quiz_aperti", {})
+    for q in domande:
+        opzioni = [q["giusta"]] + q["sbagliate"]
+        random.shuffle(opzioni)
+        giusta = opzioni.index(q["giusta"])
+        r = tg.chiama("sendPoll", chat_id=tg.chat_id, question=q["domanda"][:300],
+                      options=[{"text": o[:100]} for o in opzioni], type="quiz", is_anonymous=False,
+                      correct_option_id=giusta, explanation=q.get("spiegazione", "")[:200])
+        if not r.get("ok"):
+            ERRORI.append(f"sendPoll {q['id']}: {r.get('description')}")
+            continue
+        poll = (r.get("result") or {}).get("poll", {}) if isinstance(r.get("result"), dict) else {}
+        if poll.get("id"):
+            aperti[poll["id"]] = {"q": q["id"], "giusta": giusta}
+        progressi.setdefault("quiz", {}).setdefault(q["id"], {})["ultima"] = oggi.isoformat()
+    for vecchio in list(aperti)[:-40]:  # tiene solo i quiz recenti
+        del aperti[vecchio]
+    return True
+
+
+def registra_risposta(tg, pa, progressi):
+    if str(pa.get("user", {}).get("id")) != tg.chat_id:
+        tg.ignorati += 1
+        return
+    info = progressi.get("quiz_aperti", {}).pop(pa.get("poll_id"), None)
+    if not info or not pa.get("option_ids"):
+        return
+    esatta = pa["option_ids"][0] == info["giusta"]
+    s = progressi.setdefault("quiz", {}).setdefault(info["q"], {})
+    s["giuste" if esatta else "sbagliate"] = s.get("giuste" if esatta else "sbagliate", 0) + 1
+    s["ultimo_esito"] = esatta
+
+
 # ---------- Logica ----------
 ERRORI = []  # finiscono in progressi.json -> "diagnostica", visibile nel repository
 
@@ -193,6 +270,8 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
     url = config.get("url_dashboard", "").rstrip("/")
     cartella = path.parent.relative_to(ROOT).as_posix()
     messaggi = dividi([intestazione] + md_a_telegram(corpo, f"{url}/{cartella}/"))
+    if url and info["area"] != "ripasso":
+        tg.audio(f"{url}/audio/{id_lezione}.mp3", info["titolo"])
     for m in messaggi:
         if isinstance(m, tuple):
             tg.foto(m[1], m[2])
@@ -215,7 +294,7 @@ def elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, 
 def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, attesa):
     offset = progressi.get("telegram_offset") or 0
     r = tg.chiama("getUpdates", offset=offset + 1 if offset else 0,
-                  timeout=attesa, allowed_updates=["message", "callback_query"])
+                  timeout=attesa, allowed_updates=["message", "callback_query", "poll_answer"])
     if not r.get("ok"):
         ERRORI.append(f"getUpdates: {r.get('description')}")
         return False
@@ -231,7 +310,9 @@ def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, atte
 
 
 def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
-        if "callback_query" in u:
+        if "poll_answer" in u:
+            registra_risposta(tg, u["poll_answer"], progressi)
+        elif "callback_query" in u:
             cq = u["callback_query"]
             if str(cq.get("message", {}).get("chat", {}).get("id")) != tg.chat_id:
                 tg.ignorati += 1
@@ -270,14 +351,20 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 id_p = parti[1] if len(parti) == 2 else id_del_giorno(oggi, config["data_inizio"])
                 if not (id_p and invia_parola(tg, id_p)):
                     tg.invia("Nessuna parola per quel giorno. Prova con /parola oppure /parola s01g1.")
+            elif testo.startswith("/quiz"):
+                if not invia_quiz(tg, progressi, programma, oggi):
+                    tg.invia("Ancora nessuna domanda: il quiz usa le lezioni già arrivate.")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
                 voti = [v["voto"] for v in fatte.values() if "voto" in v]
                 media = f"{sum(voti) / len(voti):.1f}" if voti else "-"
-                tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>")
+                stat = progressi.get("quiz", {}).values()
+                giuste, sbagliate = sum(s.get("giuste", 0) for s in stat), sum(s.get("sbagliate", 0) for s in stat)
+                quiz = f"\nQuiz: <b>{giuste}</b> giuste su {giuste + sbagliate}" if giuste + sbagliate else ""
+                tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>{quiz}")
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
-                         "/parola – la parola del giorno (o /parola s01g1)\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
+                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
 
 
 def main():
@@ -339,6 +426,14 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
         print(f"Inviata la lezione {id_oggi}")
     else:
         print(f"Nessun invio (oggi={oggi}, lezione={id_oggi}, già inviata={gia_inviata}, orario passato={orario_passato})")
+
+    # quiz serale, una volta al giorno dopo l'orario
+    hq, mq = map(int, config.get("ora_quiz", "20:30").split(":"))
+    if not args.id and (adesso.hour, adesso.minute) >= (hq, mq) and progressi.get("ultimo_quiz") != oggi.isoformat():
+        invia_quiz(tg, progressi, programma, oggi, config.get("domande_quiz", 3))
+        if not args.prova:
+            progressi["ultimo_quiz"] = oggi.isoformat()
+            cambiato = True
 
     if args.ascolta and not args.prova:
         cambiato |= elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, args.ascolta)

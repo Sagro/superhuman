@@ -1,7 +1,7 @@
 /* Superhuman: dashboard statica. Legge dati/*.json generati da scripts/build_site.py */
 "use strict";
 
-const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, filtro: "tutte", cerca: "" };
+const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, tempo: null, filtroTempo: "tutte", filtro: "tutte", cerca: "" };
 const GIORNI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
 const INTERVALLI = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
 const $app = document.getElementById("app");
@@ -150,7 +150,8 @@ async function vistaLezione(id) {
     ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>`
     : `Per segnarla come fatta usa i pulsanti <b>✅ Fatta</b> e <b>1-5</b> sotto la lezione su Telegram.`}</div>`;
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
-  return `${testa}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${nav}`;
+  const player = l.audio ? `<div class="card audio">🎧 <b>Ascolta la lezione</b><audio controls preload="none" src="${esc(l.audio)}"></audio></div>` : "";
+  return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${nav}`;
 }
 
 function vistaCalendario() {
@@ -187,6 +188,31 @@ async function vistaArchivio() {
     <input type="search" id="cerca" placeholder="Cerca (es. Annibale, contrappasso…)" value="${esc(S.cerca)}">
     ${filtri}
     <div class="card list" id="risultati">${lista.map(voceLista).join("") || `<p class="muted">Nessuna lezione trovata. Le lezioni compaiono qui dal loro giorno; quelle future sono nel Calendario.</p>`}</div>`;
+}
+
+// ---------- linea del tempo ----------
+const ROMANI = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+const romano = n => ROMANI.reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+const secolo = a => a < 0 ? `${romano(Math.ceil(-a / 100))} secolo a.C.` : `${romano(Math.ceil(a / 100))} secolo`;
+const anno = e => `${e.circa ? "c. " : ""}${Math.abs(e.anno)}${e.anno < 0 ? " a.C." : ""}`;
+async function vistaTempo() {
+  if (!S.tempo) S.tempo = await (await fetch("dati/linea-tempo.json", { cache: "no-cache" })).json();
+  const lez = Object.fromEntries(S.lezioni.map(l => [l.id, l]));
+  const visti = S.tempo.filter(e => lez[e.lezione] && (lez[e.lezione].data <= OGGI || S.prog[e.lezione]))
+    .filter(e => S.filtroTempo === "tutte" || lez[e.lezione].area === S.filtroTempo)
+    .sort((a, b) => a.anno - b.anno);
+  const aree = ["tutte", ...new Set(S.tempo.map(e => lez[e.lezione]?.area).filter(Boolean))];
+  let html = `<h1>Linea del tempo</h1><p class="muted">Persone ed eventi delle lezioni che hai incontrato, tutti su un'unica linea: si riempie man mano che vai avanti.</p>
+    <div class="filters">${aree.map(a => `<button data-tempo="${a}" class="${S.filtroTempo === a ? "on" : ""}">${a === "tutte" ? "Tutte" : esc(S.aree[a])}</button>`).join("")}</div>`;
+  if (!visti.length) return html + `<div class="card"><p class="muted">Ancora vuota: le date compaiono dal giorno della lezione. Ci sono già ${S.tempo.length} eventi pronti ad aspettarti.</p></div>`;
+  let sec = "";
+  html += `<div class="card timeline">`;
+  for (const e of visti) {
+    const s = secolo(e.anno), l = lez[e.lezione];
+    if (s !== sec) { html += `<h3>${s}</h3>`; sec = s; }
+    html += `<a class="ev" href="#/lezione/${e.lezione}"><span class="y">${anno(e)}</span><i class="dot" style="background:${colore(l.area)}"></i><span>${esc(e.testo)}</span></a>`;
+  }
+  return html + `</div>`;
 }
 
 function vistaProgressi() {
@@ -254,7 +280,7 @@ function rispondi(sapevo) {
 async function render() {
   const [, vista = "oggi", arg] = (location.hash || "#/oggi").split("/");
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista)));
-  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso };
+  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, tempo: vistaTempo };
   try {
     $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : await (viste[vista] || vistaOggi)();
   } catch (e) {
@@ -268,6 +294,7 @@ $app.addEventListener("click", e => {
   const t = e.target;
   if (t.classList.contains("spoiler")) { t.classList.toggle("open"); return; }
   if (t.dataset.area) { S.filtro = t.dataset.area; render(); }
+  if (t.dataset.tempo) { S.filtroTempo = t.dataset.tempo; render(); }
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
 });

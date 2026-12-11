@@ -1,6 +1,8 @@
 {
   "data_inizio": "2026-12-14",
   "ora_invio": "07:00",
+  "ora_quiz": "20:30",
+  "domande_quiz": 3,
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman"
 }

@@ -25,6 +25,29 @@ def carica_parole():
     return {p["id"]: p for p in json.loads(path.read_text(encoding="utf-8"))}
 
 
+def accorcia(testo, n):
+    return testo if len(testo) <= n else testo[:n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def carica_quiz():
+    """Domande a scelta multipla: quelle scritte per le lezioni (dati/quiz.json) più una per
+    ogni parola del giorno, con le definizioni di altre parole come risposte sbagliate."""
+    import random
+    path = ROOT / "dati" / "quiz.json"
+    domande = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    parole = list(carica_parole().values())
+    brevi = [p for p in parole if len(p["significato"]) <= 100]
+    for p in brevi:
+        altre = [x["significato"] for x in brevi if x["id"] != p["id"]]
+        if len(altre) < 3:
+            break
+        domande.append({"id": f"parola-{p['id']}", "lezione": p["id"],
+                        "domanda": f"Parola del giorno: che cosa significa «{p['parola']}»?",
+                        "giusta": p["significato"], "sbagliate": random.Random(p["id"]).sample(altre, 3),
+                        "spiegazione": accorcia(p["etimologia"].replace("*", ""), 200)})
+    return domande
+
+
 def ora_locale(fuso="Europe/Rome"):
     """Ora attuale nel fuso indicato (con ripiego manuale per Europe/Rome se manca tzdata)."""
     try:

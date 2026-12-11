@@ -9,6 +9,8 @@ import re
 import shutil
 import subprocess
 
+import audio
+
 from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi,
                     estrai_flashcard, leggi_lezione, mappa_lezioni)
 
@@ -43,6 +45,7 @@ def main():
 
     programma = carica_programma()
     file_lezioni = mappa_lezioni()
+    audio_pronti = audio.genera(SITE / "audio")
     indice, flashcard, ricerca = [], [], {}
 
     for l in programma["lezioni"]:
@@ -53,6 +56,7 @@ def main():
             rel = path.relative_to(ROOT).as_posix()
             voce["file"] = rel
             voce["titolo"] = meta.get("titolo", l["titolo"])
+            voce["audio"] = audio_pronti.get(l["id"])
             ricerca[l["id"]] = testo_semplice(corpo)
             for d, r in estrai_flashcard(corpo):
                 flashcard.append({"id": f"{l['id']}-{len([f for f in flashcard if f['lezione'] == l['id']]) + 1}",
@@ -75,6 +79,8 @@ def main():
     scrivi("flashcard.json", flashcard)
     scrivi("ricerca.json", ricerca)
     scrivi("parole.json", parole)
+    tempo = ROOT / "dati" / "linea-tempo.json"
+    scrivi("linea-tempo.json", json.loads(tempo.read_text(encoding="utf-8")) if tempo.exists() else [])
     scrivi("progressi.json", carica_progressi()["lezioni"])
     scrivi("config.json", carica_config())
 
