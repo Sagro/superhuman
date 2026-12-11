@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">L'Inferno di Dante</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Un imbuto di nove cerchi: più scendi, più il peccato è grave</text>
+
+  <!-- Porta -->
+  <text x="540" y="190" font-size="23" font-style="italic" fill="#9a3b1b" text-anchor="middle">"Lasciate ogne speranza, voi ch'intrate"</text>
+
+  <!-- Imbuto: fasce sempre più strette e scure -->
+  <g>
+    <polygon points="60,215 1020,215 990,295 90,295" fill="#efe4cf"/>
+    <polygon points="90,300 990,300 960,375 120,375" fill="#ead9bd"/>
+    <polygon points="120,380 960,380 930,455 150,455" fill="#e6cfae"/>
+    <polygon points="150,460 930,460 900,535 180,535" fill="#e1c59f"/>
+    <polygon points="180,540 900,540 870,615 210,615" fill="#dbb98f"/>
+    <polygon points="210,620 870,620 840,695 240,695" fill="#d4a97c"/>
+    <polygon points="240,700 840,700 810,775 270,775" fill="#c99467"/>
+    <polygon points="270,780 810,780 780,855 300,855" fill="#b97a50"/>
+    <polygon points="300,860 780,860 750,965 330,965" fill="#a35f3a"/>
+    <polygon points="330,970 750,970 680,1075 400,1075" fill="#7c3f24"/>
+    <polygon points="400,1080 680,1080 540,1160" fill="#2e5f9a"/>
+  </g>
+
+  <g font-size="22" fill="#1f1b16" text-anchor="middle">
+    <text x="540" y="247" font-weight="bold">Antinferno: gli ignavi</text>
+    <text x="540" y="278" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">corrono dietro a un'insegna vuota · "guarda e passa"</text>
+    <text x="540" y="333" font-weight="bold">I · Limbo</text>
+    <text x="540" y="362" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">i grandi senza battesimo: Omero, Aristotele</text>
+    <text x="540" y="413" font-weight="bold">II · Lussuriosi</text>
+    <text x="540" y="442" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">la bufera · Paolo e Francesca (canto V)</text>
+    <text x="540" y="493" font-weight="bold">III · Golosi</text>
+    <text x="540" y="522" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">sotto la pioggia sporca, con Cerbero</text>
+    <text x="540" y="573" font-weight="bold">IV · Avari e prodighi</text>
+    <text x="540" y="602" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">spingono massi e si insultano</text>
+    <text x="540" y="653" font-weight="bold">V · Iracondi e accidiosi</text>
+    <text x="540" y="682" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#4a4238">nel fango dello Stige · Filippo Argenti</text>
+    <g fill="#ffffff">
+      <text x="540" y="733" font-weight="bold">VI · Eretici</text>
+      <text x="540" y="762" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">in tombe di fuoco</text>
+      <text x="540" y="813" font-weight="bold">VII · Violenti</text>
+      <text x="540" y="842" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">sangue bollente, alberi, sabbia rovente</text>
+      <text x="540" y="895" font-weight="bold">VIII · Fraudolenti (Malebolge)</text>
+      <text x="540" y="924" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">papi simoniaci a testa in giù · Ulisse</text>
+      <text x="540" y="950" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">nella fiamma (canto XXVI)</text>
+      <text x="540" y="1007" font-weight="bold">IX · Traditori (Cocito)</text>
+      <text x="540" y="1036" font-size="19" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">nel ghiaccio · Ugolino (canto XXXIII)</text>
+      <text x="540" y="1128" font-size="19" font-weight="bold" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Lucifero</text>
+    </g>
+  </g>
+
+  <!-- Box finale -->
+  <rect x="60" y="1185" width="960" height="130" rx="18" fill="#f1ead9"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="90" y="1225"><tspan font-weight="bold">Contrappasso:</tspan> la pena somiglia al peccato (o è il suo contrario)</text>
+    <text x="90" y="1260"><tspan font-weight="bold">Lucifero</tspan> maciulla Giuda, Bruto e Cassio, i traditori supremi</text>
+    <text x="90" y="1295"><tspan font-weight="bold">Ultimo verso:</tspan> <tspan font-style="italic">"E quindi uscimmo a riveder le stelle"</tspan></text>
+  </g>
+</svg>

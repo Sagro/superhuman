@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Roma: da Romolo ad Augusto</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Le date da ricordare e la macchina della Repubblica</text>
+
+  <!-- Fasce: monarchia, repubblica, impero -->
+  <rect x="60" y="180" width="14" height="96" rx="7" fill="#b8860b"/>
+  <rect x="60" y="286" width="14" height="618" rx="7" fill="#2e5f9a"/>
+  <rect x="60" y="914" width="14" height="44" rx="7" fill="#9a3b1b"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" font-weight="bold">
+    <text x="90" y="194" fill="#b8860b">MONARCHIA · 7 re</text>
+    <text x="90" y="300" fill="#2e5f9a">REPUBBLICA</text>
+    <text x="90" y="928" fill="#9a3b1b">IMPERO</text>
+  </g>
+
+  <!-- Eventi -->
+  <g font-size="24" fill="#1f1b16">
+    <g font-weight="bold" text-anchor="end">
+      <text x="300" y="236">753 a.C.</text>
+      <text x="300" y="346">509</text>
+      <text x="300" y="398">494</text>
+      <text x="300" y="450">~450</text>
+      <text x="300" y="502">~390</text>
+      <text x="300" y="554">280</text>
+      <text x="300" y="606">264-146</text>
+      <text x="300" y="672">216</text>
+      <text x="300" y="724">133</text>
+      <text x="300" y="776">49</text>
+      <text x="300" y="828">44</text>
+      <text x="300" y="880">31</text>
+      <text x="300" y="950">27 a.C.</text>
+    </g>
+    <g>
+      <text x="330" y="236">Romolo fonda Roma (secondo la leggenda)</text>
+      <text x="330" y="346">Bruto caccia Tarquinio il Superbo</text>
+      <text x="330" y="398">I plebei se ne vanno: nascono i tribuni</text>
+      <text x="330" y="450">Leggi delle XII Tavole: il diritto scritto</text>
+      <text x="330" y="502">I Galli di Brenno: le oche, "vae victis"</text>
+      <text x="330" y="554">Pirro e gli elefanti: "vittoria di Pirro"</text>
+      <text x="330" y="606">Guerre puniche contro Cartagine</text>
+      <text x="330" y="672">Annibale stravince a Canne</text>
+      <text x="330" y="724">Tiberio Gracco ucciso: arriva la violenza</text>
+      <text x="330" y="776">Cesare passa il Rubicone</text>
+      <text x="330" y="828">Idi di marzo: Cesare pugnalato</text>
+      <text x="330" y="880">Azio: Ottaviano batte Antonio e Cleopatra</text>
+      <text x="330" y="950">Ottaviano diventa Augusto</text>
+    </g>
+    <g font-size="19" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+      <text x="330" y="262">I re successivi: Numa, Tullo, Anco, poi tre re etruschi</text>
+      <text x="330" y="632">Scipione batte Annibale a Zama (202), Cartagine distrutta (146)</text>
+    </g>
+  </g>
+
+  <!-- La macchina della Repubblica -->
+  <rect x="40" y="985" width="1000" height="325" rx="18" fill="#f1ead9"/>
+  <text x="70" y="1035" font-size="30" font-weight="bold" fill="#1f1b16">Come funzionava la Repubblica</text>
+  <text x="70" y="1068" font-size="20" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">L'idea di fondo: nessuno deve comandare troppo a lungo</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <rect x="70" y="1090" width="220" height="190" rx="14" fill="#2e5f9a"/>
+    <text x="180" y="1140" font-size="27" font-weight="bold" fill="#ffffff">2 consoli</text>
+    <text x="180" y="1180" font-size="19" fill="#ffffff">eletti per 1 anno,</text>
+    <text x="180" y="1206" font-size="19" fill="#ffffff">ognuno può bloccare</text>
+    <text x="180" y="1232" font-size="19" fill="#ffffff">l'altro</text>
+
+    <rect x="306" y="1090" width="220" height="190" rx="14" fill="#2f6f4f"/>
+    <text x="416" y="1140" font-size="27" font-weight="bold" fill="#ffffff">Senato</text>
+    <text x="416" y="1180" font-size="19" fill="#ffffff">ex magistrati e</text>
+    <text x="416" y="1206" font-size="19" fill="#ffffff">grandi famiglie:</text>
+    <text x="416" y="1232" font-size="19" fill="#ffffff">consiglia e indirizza</text>
+
+    <rect x="542" y="1090" width="220" height="190" rx="14" fill="#b8860b"/>
+    <text x="652" y="1140" font-size="27" font-weight="bold" fill="#ffffff">Assemblee</text>
+    <text x="652" y="1180" font-size="19" fill="#ffffff">il popolo elegge</text>
+    <text x="652" y="1206" font-size="19" fill="#ffffff">i magistrati e</text>
+    <text x="652" y="1232" font-size="19" fill="#ffffff">vota le leggi</text>
+
+    <rect x="778" y="1090" width="232" height="190" rx="14" fill="#9a3b1b"/>
+    <text x="894" y="1140" font-size="27" font-weight="bold" fill="#ffffff">Tribuni</text>
+    <text x="894" y="1180" font-size="19" fill="#ffffff">difendono la plebe:</text>
+    <text x="894" y="1206" font-size="19" fill="#ffffff">possono mettere</text>
+    <text x="894" y="1232" font-size="19" fill="#ffffff">il veto</text>
+  </g>
+</svg>

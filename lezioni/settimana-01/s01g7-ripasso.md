@@ -8,43 +8,45 @@ titolo: Quiz della settimana 1
 
 # Quiz della settimana 1
 
-## ⚡ Come funziona
-Rispondi **a voce o per iscritto** prima di guardare la soluzione: sforzarsi di ricordare è proprio ciò che fissa la memoria. La risposta è nascosta: tocca o clicca la parte oscurata per vederla. Conta quante ne hai indovinate su 20.
+## Come funziona
+Rispondi a voce o per iscritto **prima** di guardare la soluzione: lo sforzo di ricordare è proprio quello che fissa la memoria, anche quando sbagli. Le risposte sono nascoste: tocca la parte oscurata per vederle. Conta quante ne indovini su venti. Sopra le quindici sei in ottima forma; sotto le dieci, rileggi gli "In breve" delle lezioni e riprova tra qualche giorno.
 
-## 🏛️ Filosofia: i Presocratici
-1. Qual è la domanda fondamentale dei primi filosofi? ||Qual è il principio (archè) da cui derivano tutte le cose||
-2. Perché Talete è importante anche se l'acqua non è il principio di tutto? ||Perché per primo dà una spiegazione naturale e razionale, discutibile, invece di un mito||
-3. Che cosa intende Eraclito con l'esempio del fiume? ||Che tutto cambia continuamente: non ci si bagna due volte nella stessa acqua (panta rhei)||
-4. Che cosa dimostra il paradosso di Achille e la tartaruga, secondo Zenone? ||Che il movimento è contraddittorio e quindi illusorio, a sostegno della tesi di Parmenide||
+## I Presocratici
+1. Una servetta scoppia a ridere vedendo un filosofo cadere in un pozzo. Chi era, e perché la storia è ingiusta con lui? ||Talete di Mileto. Era tutt'altro che distratto: misurò le piramidi con l'ombra, si arricchì affittando i frantoi e, secondo Erodoto, previde l'eclissi del 585 a.C.||
+2. Perché Talete è importante anche se l'acqua non è il principio di tutto? ||Perché per primo spiega il mondo con un elemento naturale, su cui si può discutere, invece che con un mito||
+3. Da dove viene l'espressione "ipse dixit"? ||Dai pitagorici, che rispondevano "l'ha detto lui" (Pitagora) quando qualcuno chiedeva il perché di una regola||
+4. Eraclito e Parmenide: chi dice che tutto cambia e chi che il cambiamento è un'illusione? E chi mette d'accordo i due? ||Eraclito: tutto scorre. Parmenide: il cambiamento è impossibile. Empedocle e Democrito: i mattoni del mondo sono eterni, ma si combinano in modi sempre diversi||
 
-## 🏺 Storia: Roma dalla fondazione alla Repubblica
-5. Chi era l'ultimo re di Roma e in che anno fu cacciato? ||Tarquinio il Superbo, nel 509 a.C.||
-6. Che cosa significa SPQR? ||Senatus PopulusQue Romanus: il Senato e il popolo romano||
-7. Che cosa ottennero i plebei con la secessione del 494 a.C.? ||I tribuni della plebe, con diritto di veto||
-8. Che cos'è una "vittoria di Pirro"? ||Una vittoria ottenuta con perdite così gravi da equivalere a una sconfitta||
+## Roma, dalla fondazione alla Repubblica
+5. Perché Lucio Giunio Bruto si faceva chiamare "Bruto", e che cosa fece nel 509 a.C.? ||Fingeva di essere stupido (brutus) per non farsi uccidere dal re; dopo la morte di Lucrezia cacciò Tarquinio il Superbo e fondò la Repubblica||
+6. Perché i consoli erano due e duravano in carica un solo anno? ||Perché si controllassero a vicenda e nessuno accumulasse troppo potere||
+7. Che cosa raccontò Menenio Agrippa ai plebei ritirati fuori città, e che cosa ottennero? ||L'apologo delle membra che si ribellano allo stomaco; i plebei ottennero i tribuni della plebe, con il diritto di veto||
+8. Che cosa disse Maarbale ad Annibale dopo Canne? ||"Sai vincere, Annibale, ma non sai sfruttare la vittoria": Annibale non marciò su Roma||
 
-## 📜 Letteratura: Dante e l'Inferno
-9. Perché la Commedia si chiama così, e chi aggiunse "Divina"? ||Perché comincia male e finisce bene; l'aggettivo è di Boccaccio||
-10. Che cosa raccontano Paolo e Francesca? ||Che si innamorarono leggendo insieme la storia di Lancillotto e Ginevra: "galeotto fu il libro"||
-11. Qual è la parola con cui finiscono tutte e tre le cantiche? ||Stelle||
+## Dante e l'Inferno
+9. Perché Dante non tornò mai a Firenze? ||Nel 1302 i Neri lo condannarono, poi a morte; nel 1315 rifiutò il perdono perché prevedeva una multa e una penitenza pubblica umiliante||
+10. Come fa Dante a mettere all'Inferno papa Bonifacio VIII, che nel 1300 era ancora vivo? ||Tra i simoniaci, papa Niccolò III lo scambia per Bonifacio: il posto è già prenotato||
+11. Che cosa leggevano Paolo e Francesca quando si baciarono? ||Il romanzo di Lancillotto e Ginevra: "Galeotto fu il libro e chi lo scrisse"||
+12. Con quale parola finiscono tutte e tre le cantiche? ||Stelle||
 
-## ⚡ Mitologia: dal Caos a Zeus
-12. Con quale inganno Rea salva Zeus? ||Dà a Crono una pietra avvolta in fasce da ingoiare al posto del neonato||
-13. Quale punizione subisce il titano Atlante? ||Reggere per sempre il cielo sulle spalle||
+## Dal Caos agli dèi
+13. Che cos'era il Caos per i Greci? ||Non il disordine, ma una voragine, lo spazio vuoto da cui nascono Gea, il Tartaro ed Eros||
+14. Che cosa c'entra la Nascita di Venere di Botticelli con Crono? ||Afrodite nasce dalla spuma del mare dove Crono aveva gettato i genitali di Urano||
+15. Come riesce Zeus a non fare la fine di Urano e di Crono? ||Ingoia Metis, incinta, per evitare che un figlio lo spodesti; Atena nasce poi dalla sua testa||
 
-## 🌍 Geopolitica: le rivoluzioni
-14. Qual era la causa comune delle due rivoluzioni? ||I debiti degli Stati e le nuove tasse, insieme alle idee dell'Illuminismo||
-15. Qual è la differenza principale tra le due? ||Quella americana è una guerra d'indipendenza che crea una repubblica stabile; quella francese rovescia l'ordine sociale interno ed è più radicale e violenta||
+## Le rivoluzioni
+16. Che cosa annotò Luigi XVI nel diario il 14 luglio 1789, e perché? ||"Rien", niente: era il diario di caccia e quel giorno non aveva preso nulla||
+17. Da dove vengono le parole "destra" e "sinistra" in politica? ||Dai posti nell'Assemblea francese del 1789: a destra chi difendeva il potere del re, a sinistra chi voleva limitarlo||
 
-## 🔗 Domande di collegamento (per ragionare)
-16. Quale immagine mitologica collega la lezione di giovedì a quella di venerdì? ||Crono/Saturno che divora i figli: la Rivoluzione che "divora i suoi figli"||
-17. Perché nell'Inferno di Dante, Bruto e Cassio sono accanto a Giuda? ||Perché tradirono Cesare, simbolo dell'autorità imperiale voluta da Dio: per Dante il tradimento è il peccato più grave||
-18. Il discorso di Marco Antonio nel *Giulio Cesare* di Shakespeare vince soprattutto con quale leva retorica? ||Il pathos: emozioni, il corpo di Cesare, il testamento||
-19. Dichiarazione d'indipendenza: quale leva usa la frase "tutti gli uomini sono creati uguali"? ||Soprattutto logos e pathos insieme: un principio razionale che suscita un forte sentimento di giustizia||
-20. Un amico dice: "Non cambierò mai idea su niente". Rispondigli citando un filosofo di questa settimana. ||Ad esempio: "Eraclito direbbe che tutto scorre: anche tu non sei lo stesso di un anno fa"||
+## La retorica
+18. Quali sono le tre leve della persuasione secondo Aristotele? ||Ethos (credibilità), pathos (emozioni), logos (argomenti)||
 
-## 🗣️ La sfida della domenica
-Questa settimana, **racconta a qualcuno** (a cena, al telefono, a un collega) una delle storie che hai imparato: Crono che divora i figli, Annibale con gli elefanti, la falsa frase di Maria Antonietta. Raccontala in un minuto, come un aneddoto. Nota la reazione: le storie migliori diventeranno il tuo repertorio.
+## Collegamenti
+19. Quale immagine collega la lezione di giovedì a quella di venerdì? ||Saturno (Crono) che divora i figli: Vergniaud la usò per la Rivoluzione francese, poco prima di essere ghigliottinato||
+20. Bruto e Cassio compaiono in tre lezioni di questa settimana. Quali? ||Roma (uccidono Cesare), Dante (sono nelle bocche di Lucifero insieme a Giuda) e retorica (il discorso di Marco Antonio contro Bruto nel Giulio Cesare di Shakespeare)||
 
-## ✍️ Riflessione
-Scrivi due righe: **quale lezione ti è piaciuta di più e perché?** Quale ti è sembrata troppo difficile o troppo lunga? (Servirà al check dopo due settimane.)
+## La sfida della domenica
+Questa settimana racconta a qualcuno, a cena, al telefono o a un collega, una delle storie che hai imparato. Qualche idea: Talete e i frantoi, Cesare e i pirati, Dante che "prenota" un posto all'Inferno per il papa, la pietra in fasce inghiottita da Crono, la chiave della Bastiglia a casa di Washington. Raccontala in un minuto, come un aneddoto, e guarda la reazione. Le storie che funzionano meglio diventeranno il tuo repertorio.
+
+## Riflessione
+Scrivi due righe per te: quale lezione ti è piaciuta di più e perché? Quale ti è sembrata troppo difficile o troppo lunga? Ti serviranno al primo bilancio, alla fine della seconda settimana.

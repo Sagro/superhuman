@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Due rivoluzioni a confronto</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Stesse idee, stessi debiti, esiti molto diversi</text>
+
+  <!-- Intestazioni colonne -->
+  <rect x="250" y="165" width="380" height="70" rx="14" fill="#2e5f9a"/>
+  <text x="440" y="212" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">America</text>
+  <rect x="650" y="165" width="380" height="70" rx="14" fill="#9a3b1b"/>
+  <text x="840" y="212" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">Francia</text>
+
+  <!-- Righe -->
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <g font-size="21" font-weight="bold" fill="#6f665a">
+      <text x="60" y="290">CAUSA</text>
+      <text x="60" y="440">SCINTILLA</text>
+      <text x="60" y="590">DOCUMENTO</text>
+      <text x="60" y="740">ESITO</text>
+      <text x="60" y="890">SIMBOLO</text>
+    </g>
+
+    <g fill="#f1ead9">
+      <rect x="250" y="255" width="380" height="130" rx="12"/>
+      <rect x="650" y="255" width="380" height="130" rx="12"/>
+      <rect x="250" y="405" width="380" height="130" rx="12"/>
+      <rect x="650" y="405" width="380" height="130" rx="12"/>
+      <rect x="250" y="555" width="380" height="130" rx="12"/>
+      <rect x="650" y="555" width="380" height="130" rx="12"/>
+      <rect x="250" y="705" width="380" height="130" rx="12"/>
+      <rect x="650" y="705" width="380" height="130" rx="12"/>
+      <rect x="250" y="855" width="380" height="130" rx="12"/>
+      <rect x="650" y="855" width="380" height="130" rx="12"/>
+    </g>
+
+    <g font-size="21" fill="#1f1b16">
+      <text x="270" y="295">Londra ha debiti e tassa</text>
+      <text x="270" y="325">le colonie: "no taxation</text>
+      <text x="270" y="355">without representation"</text>
+      <text x="670" y="295">Stato in bancarotta, nobili</text>
+      <text x="670" y="325">e clero non pagano tasse,</text>
+      <text x="670" y="355">il Terzo Stato paga tutto</text>
+
+      <text x="270" y="445"><tspan font-weight="bold">1773</tspan> Boston Tea Party</text>
+      <text x="270" y="475"><tspan font-weight="bold">1775</tspan> primi spari a</text>
+      <text x="270" y="505">Lexington e Concord</text>
+      <text x="670" y="445"><tspan font-weight="bold">1789</tspan> Stati Generali,</text>
+      <text x="670" y="475">giuramento della Pallacorda,</text>
+      <text x="670" y="505"><tspan font-weight="bold">14 luglio</tspan>: la Bastiglia</text>
+
+      <text x="270" y="595"><tspan font-weight="bold">4 luglio 1776</tspan></text>
+      <text x="270" y="625">Dichiarazione d'indipendenza</text>
+      <text x="270" y="655">(Jefferson)</text>
+      <text x="670" y="595"><tspan font-weight="bold">agosto 1789</tspan> Dichiarazione</text>
+      <text x="670" y="625">dei diritti dell'uomo</text>
+      <text x="670" y="655">e del cittadino</text>
+
+      <text x="270" y="745">Vittoria a Yorktown (1781),</text>
+      <text x="270" y="775">Costituzione del 1787,</text>
+      <text x="270" y="805">ancora in vigore</text>
+      <text x="670" y="745">Re ghigliottinato (1793),</text>
+      <text x="670" y="775">Terrore (1793-94),</text>
+      <text x="670" y="805">Napoleone al potere (1799)</text>
+
+      <text x="270" y="895">Washington, che rinuncia</text>
+      <text x="270" y="925">al potere come Cincinnato</text>
+      <text x="670" y="895">La ghigliottina e la Rivoluzione</text>
+      <text x="670" y="925">che, come Saturno,</text>
+      <text x="670" y="955">divora i suoi figli</text>
+    </g>
+  </g>
+
+  <!-- Eredità comune -->
+  <rect x="40" y="1020" width="1000" height="290" rx="18" fill="#2f6f4f"/>
+  <text x="70" y="1070" font-size="30" font-weight="bold" fill="#ffffff">Che cosa ci hanno lasciato</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#ffffff">
+    <text x="70" y="1115">· Il potere viene dal popolo e va diviso (Locke, Montesquieu)</text>
+    <text x="70" y="1155">· Diritti che nessun governo può toccare → Dichiarazione ONU 1948</text>
+    <text x="70" y="1195">· Le parole destra e sinistra (Assemblea francese, 1789)</text>
+    <text x="70" y="1235">· Il sistema metrico decimale</text>
+    <text x="70" y="1275">· Il tricolore italiano: Reggio Emilia, 7 gennaio 1797</text>
+  </g>
+</svg>

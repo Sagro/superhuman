@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <defs>
+    <marker id="freccia" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a3b1b"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Dal Caos a Zeus</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Tre generazioni: ogni padre teme il figlio, ogni figlio rovescia il padre</text>
+
+  <!-- Caos -->
+  <rect x="340" y="170" width="400" height="90" rx="45" fill="#1f1b16"/>
+  <text x="540" y="210" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">CAOS</text>
+  <text x="540" y="240" font-size="19" fill="#d8cfbf" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">la voragine · da qui Gea, Tartaro, Eros</text>
+
+  <!-- Generazione 1 -->
+  <rect x="60" y="300" width="960" height="190" rx="18" fill="#f1ead9"/>
+  <text x="90" y="340" font-size="20" font-weight="bold" fill="#b8860b" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">1ª GENERAZIONE</text>
+  <text x="90" y="385" font-size="32" font-weight="bold" fill="#1f1b16">Urano (Cielo) + Gea (Terra)</text>
+  <g font-size="21" fill="#1f1b16" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <text x="90" y="425">Figli: 12 Titani · 3 Ciclopi · 3 Ecatonchiri (cento braccia)</text>
+    <text x="90" y="460">Urano li ricaccia sotto terra. Gea forgia un falcetto.</text>
+  </g>
+
+  <line x1="540" y1="492" x2="540" y2="548" stroke="#9a3b1b" stroke-width="4" marker-end="url(#freccia)"/>
+  <text x="560" y="528" font-size="19" font-style="italic" fill="#9a3b1b">Crono evira Urano → nasce Afrodite dalla spuma</text>
+
+  <!-- Generazione 2 -->
+  <rect x="60" y="560" width="960" height="190" rx="18" fill="#f1ead9"/>
+  <text x="90" y="600" font-size="20" font-weight="bold" fill="#b8860b" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">2ª GENERAZIONE</text>
+  <text x="90" y="645" font-size="32" font-weight="bold" fill="#1f1b16">Crono + Rea (Titani)</text>
+  <g font-size="21" fill="#1f1b16" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <text x="90" y="685">Ingoia i figli: Estia, Demetra, Era, Ade, Poseidone</text>
+    <text x="90" y="720">Rea gli dà una pietra in fasce e nasconde Zeus a Creta</text>
+  </g>
+
+  <line x1="540" y1="752" x2="540" y2="808" stroke="#9a3b1b" stroke-width="4" marker-end="url(#freccia)"/>
+  <text x="560" y="788" font-size="19" font-style="italic" fill="#9a3b1b">Titanomachia: 10 anni, i Titani nel Tartaro</text>
+
+  <!-- Generazione 3 -->
+  <rect x="60" y="820" width="960" height="150" rx="18" fill="#f1ead9"/>
+  <text x="90" y="860" font-size="20" font-weight="bold" fill="#b8860b" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">3ª GENERAZIONE</text>
+  <text x="90" y="905" font-size="32" font-weight="bold" fill="#1f1b16">Zeus e i fratelli liberati</text>
+  <text x="90" y="945" font-size="21" fill="#1f1b16" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Zeus ingoia Metis per spezzare il ciclo → Atena gli nasce dalla testa</text>
+
+  <!-- Spartizione -->
+  <text x="60" y="1030" font-size="30" font-weight="bold" fill="#1f1b16">La spartizione del mondo</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <rect x="60" y="1055" width="305" height="230" rx="16" fill="#b8860b"/>
+    <text x="212" y="1105" font-size="30" font-weight="bold" fill="#ffffff">Zeus</text>
+    <text x="212" y="1145" font-size="22" fill="#ffffff">il cielo</text>
+    <text x="212" y="1180" font-size="22" fill="#ffffff">arma: il fulmine</text>
+    <text x="212" y="1245" font-size="20" fill="#ffffff" font-style="italic">a Roma: Giove</text>
+
+    <rect x="387" y="1055" width="305" height="230" rx="16" fill="#2e5f9a"/>
+    <text x="540" y="1105" font-size="30" font-weight="bold" fill="#ffffff">Poseidone</text>
+    <text x="540" y="1145" font-size="22" fill="#ffffff">il mare</text>
+    <text x="540" y="1180" font-size="22" fill="#ffffff">arma: il tridente</text>
+    <text x="540" y="1245" font-size="20" fill="#ffffff" font-style="italic">a Roma: Nettuno</text>
+
+    <rect x="715" y="1055" width="305" height="230" rx="16" fill="#3b3631"/>
+    <text x="867" y="1105" font-size="30" font-weight="bold" fill="#ffffff">Ade</text>
+    <text x="867" y="1145" font-size="22" fill="#ffffff">l'oltretomba</text>
+    <text x="867" y="1180" font-size="22" fill="#ffffff">l'elmo invisibile</text>
+    <text x="867" y="1245" font-size="20" fill="#ffffff" font-style="italic">a Roma: Plutone</text>
+  </g>
+  <text x="60" y="1320" font-size="20" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Crono a Roma è Saturno: i Saturnali cominciavano il 17 dicembre.</text>
+</svg>

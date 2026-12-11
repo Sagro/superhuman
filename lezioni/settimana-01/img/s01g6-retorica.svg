@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Il triangolo della persuasione</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Le tre leve di Aristotele e la domanda che si fa chi ascolta</text>
+
+  <!-- Triangolo -->
+  <polygon points="540,250 220,780 860,780" fill="none" stroke="#cfc4b0" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Kairos al centro -->
+  <circle cx="540" cy="600" r="92" fill="#b8860b"/>
+  <text x="540" y="595" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">kairos</text>
+  <text x="540" y="628" font-size="19" fill="#ffffff" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">il momento giusto</text>
+
+  <!-- Ethos in alto -->
+  <circle cx="540" cy="250" r="78" fill="#2e5f9a"/>
+  <text x="540" y="262" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">ETHOS</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="650" y="215" font-weight="bold" fill="#2e5f9a">"Posso fidarmi di te?"</text>
+    <text x="650" y="248">competenza · integrità</text>
+    <text x="650" y="276">· benevolenza</text>
+    <text x="650" y="310" fill="#6f665a">ammettere un limite aiuta</text>
+  </g>
+
+  <!-- Pathos in basso a sinistra -->
+  <circle cx="220" cy="780" r="78" fill="#9a3b1b"/>
+  <text x="220" y="792" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle">PATHOS</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="60" y="900" font-weight="bold" fill="#9a3b1b">"Che cosa provo?"</text>
+    <text x="60" y="933">una storia concreta,</text>
+    <text x="60" y="961">un volto, un'immagine</text>
+    <text x="60" y="995" fill="#6f665a">da solo = manipolazione</text>
+  </g>
+
+  <!-- Logos in basso a destra -->
+  <circle cx="860" cy="780" r="78" fill="#2f6f4f"/>
+  <text x="860" y="792" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle">LOGOS</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16" text-anchor="end">
+    <text x="1020" y="900" font-weight="bold" fill="#2f6f4f">"Perché è vero?"</text>
+    <text x="1020" y="933">una tesi, 2-3 ragioni,</text>
+    <text x="1020" y="961">esempi ed entimemi</text>
+    <text x="1020" y="995" fill="#6f665a">da solo si dimentica</text>
+  </g>
+
+  <!-- Esempio -->
+  <rect x="40" y="1040" width="1000" height="270" rx="18" fill="#f1ead9"/>
+  <text x="70" y="1088" font-size="28" font-weight="bold" fill="#1f1b16">Convincere un amico a camminare</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="70" y="1135"><tspan font-weight="bold" fill="#2f6f4f">Logos</tspan>  "30 minuti al giorno riducono il rischio per il cuore"</text>
+    <text x="70" y="1178"><tspan font-weight="bold" fill="#2e5f9a">Ethos</tspan>  "Io ho cominciato sei mesi fa, ti dico com'è andata"</text>
+    <text x="70" y="1221"><tspan font-weight="bold" fill="#9a3b1b">Pathos</tspan>  "Ora è il mio momento preferito: niente telefono,</text>
+    <text x="155" y="1249">la testa si svuota. Immagina la sera senza stanchezza"</text>
+    <text x="70" y="1290" fill="#6f665a">Marco Antonio batte Bruto così: il logos convince, il pathos trascina.</text>
+  </g>
+</svg>
