@@ -13,6 +13,10 @@ on:
         description: "Oppure invia una lezione a scelta (es. s01g1); lascia vuoto per nessuna"
         type: string
         default: ""
+      automatico:
+        description: "Avvio periodico da cron-job.org: ripubblica il sito solo se qualcosa è cambiato"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -60,7 +64,7 @@ jobs:
 
   build:
     needs: telegram
-    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.telegram.outputs.changed == 'true') }}
+    if: ${{ !cancelled() && (needs.telegram.outputs.changed == 'true' || (github.event_name != 'schedule' && !inputs.automatico)) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
