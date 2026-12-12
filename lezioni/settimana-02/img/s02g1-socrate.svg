@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f665a"/></marker>
+  </defs>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Il metodo di Socrate</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Come si scopre di non sapere, in cinque passi</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="170" width="960" height="110" rx="16" fill="#2e5f9a"/>
+    <text x="90" y="215" font-size="27" font-weight="bold" fill="#fff">1 · La domanda: «che cos'è la pietà?»</text>
+    <text x="90" y="252" font-size="21" fill="#fff">Socrate finge di non sapere e chiede all'esperto (ironia)</text>
+    <line x1="540" y1="282" x2="540" y2="310" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+
+    <rect x="60" y="315" width="960" height="110" rx="16" fill="#f1ead9"/>
+    <text x="90" y="360" font-size="27" font-weight="bold" fill="#1f1b16">2 · La definizione</text>
+    <text x="90" y="397" font-size="21" fill="#1f1b16">Eutifrone: «pio è ciò che è caro agli dèi»</text>
+    <line x1="540" y1="427" x2="540" y2="455" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+
+    <rect x="60" y="460" width="960" height="110" rx="16" fill="#f1ead9"/>
+    <text x="90" y="505" font-size="27" font-weight="bold" fill="#1f1b16">3 · Il controesempio</text>
+    <text x="90" y="542" font-size="21" fill="#1f1b16">«Ma gli dèi litigano: ciò che piace a uno dispiace all'altro»</text>
+    <line x1="540" y1="572" x2="540" y2="600" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+
+    <rect x="60" y="605" width="960" height="110" rx="16" fill="#f1ead9"/>
+    <text x="90" y="650" font-size="27" font-weight="bold" fill="#1f1b16">4 · La contraddizione</text>
+    <text x="90" y="687" font-size="21" fill="#1f1b16">La stessa azione sarebbe pia ed empia: la definizione crolla</text>
+    <line x1="540" y1="717" x2="540" y2="745" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+
+    <rect x="60" y="750" width="960" height="110" rx="16" fill="#9a3b1b"/>
+    <text x="90" y="795" font-size="27" font-weight="bold" fill="#fff">5 · So di non sapere (aporia)</text>
+    <text x="90" y="832" font-size="21" fill="#fff">Si riparte da capo, con un'idea più vera: è la maieutica</text>
+  </g>
+
+  <!-- Vita -->
+  <text x="60" y="935" font-size="30" font-weight="bold" fill="#1f1b16">Una vita ad Atene</text>
+  <line x1="80" y1="1010" x2="1000" y2="1010" stroke="#cfc4b0" stroke-width="4"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#1f1b16" text-anchor="middle">
+    <circle cx="100" cy="1010" r="10" fill="#2e5f9a"/>
+    <text x="110" y="985" font-weight="bold">c. 470 a.C.</text><text x="110" y="1045">nasce</text>
+    <circle cx="420" cy="1010" r="10" fill="#b8860b"/>
+    <text x="420" y="985" font-weight="bold">423</text><text x="420" y="1045">le Nuvole</text><text x="420" y="1069">di Aristofane</text>
+    <circle cx="700" cy="1010" r="10" fill="#6f665a"/>
+    <text x="700" y="985" font-weight="bold">404</text><text x="700" y="1045">i Trenta</text><text x="700" y="1069">Tiranni</text>
+    <circle cx="960" cy="1010" r="10" fill="#9a3b1b"/>
+    <text x="950" y="985" font-weight="bold">399</text><text x="950" y="1045">processo</text><text x="950" y="1069">e cicuta</text>
+  </g>
+
+  <rect x="60" y="1110" width="960" height="195" rx="18" fill="#2f6f4f"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fff">
+    <text x="90" y="1155"><tspan font-weight="bold">Non scrisse nulla:</tspan> lo conosciamo da Platone, Senofonte</text>
+    <text x="90" y="1185">e (in caricatura) Aristofane</text>
+    <text x="90" y="1228"><tspan font-weight="bold">Idea chiave:</tspan> nessuno fa il male volontariamente</text>
+    <text x="90" y="1271"><tspan font-weight="bold">Motto:</tspan> «conosci te stesso» · <tspan font-style="italic">una vita senza ricerca</tspan></text>
+    <text x="90" y="1298" font-style="italic">non è degna di essere vissuta</text>
+  </g>
+</svg>

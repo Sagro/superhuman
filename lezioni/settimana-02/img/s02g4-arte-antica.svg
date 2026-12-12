@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">L'arte antica in quattro tempi</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Dalla statua rigida alla cupola del Pantheon</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="170" width="960" height="230" rx="18" fill="#f1ead9"/>
+    <rect x="60" y="170" width="18" height="230" rx="9" fill="#b8860b"/>
+    <text x="105" y="215" font-size="20" font-weight="bold" fill="#b8860b">ARCAICO · VII-VI secolo a.C.</text>
+    <text x="105" y="258" font-size="30" font-weight="bold" fill="#1f1b16" font-family="Georgia, 'DejaVu Serif', serif">Il kouros che sorride</text>
+    <text x="105" y="298" font-size="21" fill="#1f1b16">Giovani nudi rigidi, un piede avanti, braccia lungo i fianchi</text>
+    <text x="105" y="332" font-size="21" fill="#1f1b16">Il «sorriso arcaico» · modello: le statue egizie</text>
+    <text x="105" y="372" font-size="21" fill="#6f665a">Parola chiave: simmetria</text>
+
+    <rect x="60" y="420" width="960" height="230" rx="18" fill="#f1ead9"/>
+    <rect x="60" y="420" width="18" height="230" rx="9" fill="#2e5f9a"/>
+    <text x="105" y="465" font-size="20" font-weight="bold" fill="#2e5f9a">CLASSICO · V-IV secolo a.C.</text>
+    <text x="105" y="508" font-size="30" font-weight="bold" fill="#1f1b16" font-family="Georgia, 'DejaVu Serif', serif">Il corpo che respira</text>
+    <text x="105" y="548" font-size="21" fill="#1f1b16">Contrapposto · Policleto e il Canone · Bronzi di Riace</text>
+    <text x="105" y="582" font-size="21" fill="#1f1b16">Fidia e il Partenone (447-432) · Prassitele: Afrodite nuda</text>
+    <text x="105" y="622" font-size="21" fill="#6f665a">Parola chiave: armonia ideale</text>
+
+    <rect x="60" y="670" width="960" height="230" rx="18" fill="#f1ead9"/>
+    <rect x="60" y="670" width="18" height="230" rx="9" fill="#9a3b1b"/>
+    <text x="105" y="715" font-size="20" font-weight="bold" fill="#9a3b1b">ELLENISTICO · III-I secolo a.C.</text>
+    <text x="105" y="758" font-size="30" font-weight="bold" fill="#1f1b16" font-family="Georgia, 'DejaVu Serif', serif">Il marmo che grida</text>
+    <text x="105" y="798" font-size="21" fill="#1f1b16">Movimento, dolore, vecchi e sconfitti</text>
+    <text x="105" y="832" font-size="21" fill="#1f1b16">Il Laocoonte, ritrovato a Roma nel 1506</text>
+    <text x="105" y="872" font-size="21" fill="#6f665a">Parola chiave: emozione</text>
+
+    <rect x="60" y="920" width="960" height="230" rx="18" fill="#f1ead9"/>
+    <rect x="60" y="920" width="18" height="230" rx="9" fill="#2f6f4f"/>
+    <text x="105" y="965" font-size="20" font-weight="bold" fill="#2f6f4f">ROMANO · II secolo a.C. – IV d.C.</text>
+    <text x="105" y="1008" font-size="30" font-weight="bold" fill="#1f1b16" font-family="Georgia, 'DejaVu Serif', serif">Copie, ritratti e cupole</text>
+    <text x="105" y="1048" font-size="21" fill="#1f1b16">Copie dei capolavori greci · ritratti con rughe e verruche</text>
+    <text x="105" y="1082" font-size="21" fill="#1f1b16">Calcestruzzo, arco, acquedotti · Pantheon (c. 125 d.C.)</text>
+    <text x="105" y="1122" font-size="21" fill="#6f665a">Parola chiave: verità e ingegneria</text>
+  </g>
+
+  <rect x="60" y="1180" width="960" height="125" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1228">Da ricordare: le statue erano <tspan font-weight="bold">dipinte</tspan>, e quasi tutti</text>
+    <text x="90" y="1265">i bronzi greci sono stati fusi: li conosciamo da copie romane.</text>
+  </g>
+</svg>

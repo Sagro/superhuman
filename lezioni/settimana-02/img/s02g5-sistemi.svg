@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Due modi di pensare</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Daniel Kahneman, Pensieri lenti e veloci (2011)</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="170" width="465" height="520" rx="18" fill="#9a3b1b"/>
+    <text x="292" y="228" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Sistema 1</text>
+    <text x="292" y="264" font-size="21" fill="#fff" text-anchor="middle">il pilota automatico</text>
+    <g font-size="21" fill="#fff">
+      <text x="90" y="320">• veloce e senza sforzo</text>
+      <text x="90" y="356">• sempre acceso</text>
+      <text x="90" y="392">• lavora per associazioni</text>
+      <text x="90" y="428">• risponde anche se non sa</text>
+      <text x="90" y="482" font-weight="bold">Esempi</text>
+      <text x="90" y="518">2 + 2 · una faccia arrabbiata</text>
+      <text x="90" y="550">guidare su una strada vuota</text>
+      <text x="90" y="582">leggere un cartellone</text>
+      <text x="90" y="640" font-style="italic">Sbaglia in modo prevedibile:</text>
+      <text x="90" y="668" font-style="italic">i bias cognitivi</text>
+    </g>
+
+    <rect x="555" y="170" width="465" height="520" rx="18" fill="#2e5f9a"/>
+    <text x="787" y="228" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Sistema 2</text>
+    <text x="787" y="264" font-size="21" fill="#fff" text-anchor="middle">l'impiegato pigro</text>
+    <g font-size="21" fill="#fff">
+      <text x="585" y="320">• lento e faticoso</text>
+      <text x="585" y="356">• si attiva solo se serve</text>
+      <text x="585" y="392">• segue regole e calcoli</text>
+      <text x="585" y="428">• spesso firma senza leggere</text>
+      <text x="585" y="482" font-weight="bold">Esempi</text>
+      <text x="585" y="518">17 × 24 · parcheggio stretto</text>
+      <text x="585" y="550">la dichiarazione dei redditi</text>
+      <text x="585" y="582">scegliere un mutuo</text>
+      <text x="585" y="640" font-style="italic">Quando lavora, le pupille</text>
+      <text x="585" y="668" font-style="italic">si dilatano</text>
+    </g>
+  </g>
+
+  <rect x="60" y="720" width="960" height="250" rx="18" fill="#f1ead9"/>
+  <text x="90" y="768" font-size="28" font-weight="bold" fill="#1f1b16">La prova: mazza + palla = 1,10 €</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#1f1b16">
+    <text x="90" y="810">La mazza costa 1 € più della palla. Quanto costa la palla?</text>
+    <text x="90" y="858"><tspan fill="#9a3b1b" font-weight="bold">Sistema 1:</tspan> «10 centesimi!» (sbagliato: totale 1,20)</text>
+    <text x="90" y="902"><tspan fill="#2e5f9a" font-weight="bold">Sistema 2:</tspan> 5 centesimi (0,05 + 1,05 = 1,10)</text>
+    <text x="90" y="944" fill="#6f665a">Più di metà degli studenti di Harvard e del MIT sbaglia</text>
+  </g>
+
+  <rect x="60" y="1000" width="960" height="305" rx="18" fill="#2f6f4f"/>
+  <text x="90" y="1048" font-size="28" font-weight="bold" fill="#fff">Quando rallentare</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fff">
+    <text x="90" y="1092">· La decisione è importante, costosa o irreversibile</text>
+    <text x="90" y="1130">· La risposta ti sembra ovvia ma la domanda è difficile</text>
+    <text x="90" y="1168">· Qualcuno ti ha appena dato un numero (ancoraggio)</text>
+    <text x="90" y="1206">· Una descrizione «suona» giusta (il problema di Linda)</text>
+    <text x="90" y="1258" font-weight="bold">Cosa fare: scrivi pro e contro, dormici sopra,</text>
+    <text x="90" y="1290" font-weight="bold">chiedi a qualcuno che non è coinvolto.</text>
+  </g>
+</svg>

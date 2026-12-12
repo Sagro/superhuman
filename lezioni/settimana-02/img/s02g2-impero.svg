@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">L'Impero romano</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Da Augusto al 476: cinque fasi da ricordare</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="170" width="16" height="150" rx="8" fill="#2f6f4f"/>
+    <text x="100" y="200" font-size="20" font-weight="bold" fill="#2f6f4f">27 a.C. – 68 d.C. · LA PACE DI AUGUSTO</text>
+    <text x="100" y="235" font-size="22" fill="#1f1b16">Augusto finge la Repubblica · Teutoburgo (9 d.C.)</text>
+    <text x="100" y="268" font-size="22" fill="#1f1b16">Tiberio, Caligola e il cavallo, Claudio, Nerone</text>
+    <text x="100" y="301" font-size="22" fill="#1f1b16">Incendio di Roma (64)</text>
+
+    <rect x="60" y="345" width="16" height="150" rx="8" fill="#b8860b"/>
+    <text x="100" y="375" font-size="20" font-weight="bold" fill="#b8860b">69 – 192 · I FLAVI E IL SECOLO D'ORO</text>
+    <text x="100" y="410" font-size="22" fill="#1f1b16">Vespasiano: «pecunia non olet» · Pompei (79)</text>
+    <text x="100" y="443" font-size="22" fill="#1f1b16">Colosseo (80) · Traiano: massima estensione (117)</text>
+    <text x="100" y="476" font-size="22" fill="#1f1b16">Adriano e il Vallo · Marco Aurelio filosofo</text>
+
+    <rect x="60" y="520" width="16" height="120" rx="8" fill="#9a3b1b"/>
+    <text x="100" y="550" font-size="20" font-weight="bold" fill="#9a3b1b">235 – 284 · LA GRANDE CRISI</text>
+    <text x="100" y="585" font-size="22" fill="#1f1b16">Oltre 20 imperatori in 50 anni</text>
+    <text x="100" y="618" font-size="22" fill="#1f1b16">Valeriano prigioniero dei Persiani (260)</text>
+
+    <rect x="60" y="665" width="16" height="150" rx="8" fill="#2e5f9a"/>
+    <text x="100" y="695" font-size="20" font-weight="bold" fill="#2e5f9a">284 – 395 · RIFORME E CROCE</text>
+    <text x="100" y="730" font-size="22" fill="#1f1b16">Diocleziano: tetrarchia, poi i cavoli a Spalato</text>
+    <text x="100" y="763" font-size="22" fill="#1f1b16">Costantino: Ponte Milvio (312), editto (313)</text>
+    <text x="100" y="796" font-size="22" fill="#1f1b16">Costantinopoli (330) · divisione dell'Impero (395)</text>
+
+    <rect x="60" y="840" width="16" height="150" rx="8" fill="#3b3631"/>
+    <text x="100" y="870" font-size="20" font-weight="bold" fill="#3b3631">410 – 476 · LA FINE IN OCCIDENTE</text>
+    <text x="100" y="905" font-size="22" fill="#1f1b16">Sacco dei Visigoti di Alarico (410)</text>
+    <text x="100" y="938" font-size="22" fill="#1f1b16">Attila (452) · Vandali (455)</text>
+    <text x="100" y="971" font-size="22" fill="#1f1b16">Odoacre depone Romolo Augustolo (476)</text>
+  </g>
+
+  <rect x="40" y="1020" width="1000" height="290" rx="18" fill="#f1ead9"/>
+  <text x="70" y="1068" font-size="30" font-weight="bold" fill="#1f1b16">Perché cadde? (più di 200 risposte)</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="70" y="1112">· Un impero troppo grande e costoso da difendere</text>
+    <text x="70" y="1148">· Tasse, moneta svalutata, epidemie</text>
+    <text x="70" y="1184">· Guerre civili continue tra generali</text>
+    <text x="70" y="1220">· Popoli in movimento: Goti, Unni, Vandali</text>
+    <text x="70" y="1268" font-weight="bold" fill="#2e5f9a">Ma in Oriente l'Impero dura fino al 1453: altri mille anni</text>
+  </g>
+</svg>

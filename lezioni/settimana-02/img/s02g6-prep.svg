@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Il metodo PREP</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">«Spostiamo il lancio a marzo?» Risposta in 15 secondi</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <circle cx="125" cy="225" r="48" fill="#2e5f9a"/><text x="125" y="243" font-size="48" font-weight="bold" fill="#fff" text-anchor="middle">P</text>
+    <text x="200" y="210" font-size="27" font-weight="bold" fill="#1f1b16">Punto: dì subito che cosa pensi</text>
+    <text x="200" y="248" font-size="21" fill="#6f665a" font-style="italic">«Sono favorevole a spostarlo a marzo.»</text>
+
+    <circle cx="125" cy="375" r="48" fill="#2f6f4f"/><text x="125" y="393" font-size="48" font-weight="bold" fill="#fff" text-anchor="middle">R</text>
+    <text x="200" y="360" font-size="27" font-weight="bold" fill="#1f1b16">Ragione: una sola, la più forte</text>
+    <text x="200" y="398" font-size="21" fill="#6f665a" font-style="italic">«L'app non è stabile: un lancio con difetti</text>
+    <text x="200" y="426" font-size="21" fill="#6f665a" font-style="italic">costa più di un mese di ritardo.»</text>
+
+    <circle cx="125" cy="535" r="48" fill="#b8860b"/><text x="125" y="553" font-size="48" font-weight="bold" fill="#fff" text-anchor="middle">E</text>
+    <text x="200" y="520" font-size="27" font-weight="bold" fill="#1f1b16">Esempio: un fatto, un numero, una storia</text>
+    <text x="200" y="558" font-size="21" fill="#6f665a" font-style="italic">«Il concorrente ha lanciato a gennaio con</text>
+    <text x="200" y="586" font-size="21" fill="#6f665a" font-style="italic">un'app piena di errori: sei mesi di recensioni negative.»</text>
+
+    <circle cx="125" cy="695" r="48" fill="#2e5f9a"/><text x="125" y="713" font-size="48" font-weight="bold" fill="#fff" text-anchor="middle">P</text>
+    <text x="200" y="680" font-size="27" font-weight="bold" fill="#1f1b16">Punto: ripeti e proponi</text>
+    <text x="200" y="718" font-size="21" fill="#6f665a" font-style="italic">«Quindi marzo, con una verifica a metà febbraio.»</text>
+  </g>
+
+  <rect x="60" y="790" width="465" height="300" rx="18" fill="#9a3b1b"/>
+  <text x="90" y="838" font-size="26" font-weight="bold" fill="#fff">Da evitare</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#fff">
+    <text x="90" y="882">· Il preambolo</text>
+    <text x="90" y="918">  «Prima vorrei premettere…»</text>
+    <text x="90" y="958">· La cronologia invece</text>
+    <text x="90" y="986">  dell'importanza</text>
+    <text x="90" y="1026">· Dieci ragioni deboli</text>
+    <text x="90" y="1066">· La chiusa che sfuma</text>
+  </g>
+
+  <rect x="555" y="790" width="465" height="300" rx="18" fill="#f1ead9"/>
+  <text x="585" y="838" font-size="26" font-weight="bold" fill="#1f1b16">Lo stesso principio</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="585" y="882">· BLUF dei militari:</text>
+    <text x="585" y="910">  la conclusione in cima</text>
+    <text x="585" y="950">· Piramide rovesciata</text>
+    <text x="585" y="978">  dei giornalisti</text>
+    <text x="585" y="1018">· Churchill, 1940:</text>
+    <text x="585" y="1046">  il promemoria «Brevità»</text>
+  </g>
+
+  <rect x="60" y="1120" width="960" height="185" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="23" fill="#fbf7ef">
+    <text x="90" y="1170"><tspan font-weight="bold">Gettysburg, 1863:</tspan> Everett parla 2 ore, Lincoln 2 minuti.</text>
+    <text x="90" y="1210">Ricordiamo solo Lincoln.</text>
+    <text x="90" y="1262" font-style="italic">«Ho fatto questa lettera più lunga perché non ho avuto</text>
+    <text x="90" y="1292" font-style="italic">il tempo di farla più corta.» Pascal, 1656</text>
+  </g>
+</svg>

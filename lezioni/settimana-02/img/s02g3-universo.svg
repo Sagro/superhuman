@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">L'universo di Dante</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Tre regni, tre guide, un solo viaggio (Pasqua 1300)</text>
+
+  <!-- Paradiso: cieli concentrici -->
+  <g fill="none" stroke-width="3">
+    <circle cx="300" cy="470" r="250" stroke="#b8860b"/>
+    <circle cx="300" cy="470" r="215" stroke="#c9a23a"/>
+    <circle cx="300" cy="470" r="180" stroke="#d6b65e"/>
+    <circle cx="300" cy="470" r="145" stroke="#e0c681"/>
+  </g>
+  <circle cx="300" cy="470" r="105" fill="#2e5f9a"/>
+  <text x="300" y="462" font-size="26" font-weight="bold" fill="#fff" text-anchor="middle">Terra</text>
+  <text x="300" y="492" font-size="19" fill="#fff" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">immobile al centro</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#1f1b16">
+    <text x="600" y="215" font-size="28" font-weight="bold" font-family="Georgia, 'DejaVu Serif', serif" fill="#b8860b">PARADISO</text>
+    <text x="600" y="250" font-size="20">9 cieli che girano intorno alla Terra:</text>
+    <text x="600" y="282" font-size="20">Luna · Mercurio · Venere · Sole</text>
+    <text x="600" y="314" font-size="20">Marte · Giove · Saturno</text>
+    <text x="600" y="346" font-size="20">Stelle fisse · Primo Mobile</text>
+    <text x="600" y="378" font-size="20" font-weight="bold">Oltre: l'Empireo e la candida rosa</text>
+    <text x="600" y="430" font-size="20">Luna: Piccarda «nella sua volontà</text>
+    <text x="600" y="458" font-size="20">è nostra pace»</text>
+    <text x="600" y="492" font-size="20">Marte: Cacciaguida e la profezia</text>
+    <text x="600" y="520" font-size="20">dell'esilio</text>
+    <text x="600" y="554" font-size="20">Empireo: la visione di Dio</text>
+  </g>
+
+  <!-- Purgatorio: montagna -->
+  <polygon points="90,1050 300,760 510,1050" fill="#2f6f4f"/>
+  <g stroke="#fbf7ef" stroke-width="2">
+    <line x1="140" y1="981" x2="460" y2="981"/>
+    <line x1="168" y1="942" x2="432" y2="942"/>
+    <line x1="196" y1="903" x2="404" y2="903"/>
+    <line x1="224" y1="864" x2="376" y2="864"/>
+    <line x1="252" y1="825" x2="348" y2="825"/>
+  </g>
+  <circle cx="300" cy="752" r="14" fill="#b8860b"/>
+  <rect x="60" y="1050" width="480" height="26" fill="#9cc3d5"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" fill="#1f1b16">
+    <text x="600" y="745" font-size="28" font-weight="bold" font-family="Georgia, 'DejaVu Serif', serif" fill="#2f6f4f">PURGATORIO</text>
+    <text x="600" y="780" font-size="20">Una montagna nell'oceano australe</text>
+    <text x="600" y="814" font-size="20">In cima: il Paradiso terrestre</text>
+    <text x="600" y="848" font-size="20">7 cornici = 7 vizi capitali</text>
+    <text x="600" y="876" font-size="20">(superbia, invidia, ira, accidia,</text>
+    <text x="600" y="904" font-size="20">avarizia, gola, lussuria)</text>
+    <text x="600" y="938" font-size="20">7 P sulla fronte, una per cornice</text>
+    <text x="600" y="972" font-size="20">Custode: Catone · Casella, Manfredi,</text>
+    <text x="600" y="1000" font-size="20">la Pia, Sordello: «Ahi serva Italia»</text>
+  </g>
+
+  <!-- Guide -->
+  <rect x="40" y="1110" width="1000" height="200" rx="18" fill="#f1ead9"/>
+  <text x="70" y="1155" font-size="28" font-weight="bold" fill="#1f1b16">Le tre guide</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <rect x="70" y="1180" width="290" height="100" rx="14" fill="#2e5f9a"/>
+    <text x="215" y="1222" font-size="25" font-weight="bold" fill="#fff">Virgilio</text>
+    <text x="215" y="1254" font-size="19" fill="#fff">la ragione</text>
+    <rect x="395" y="1180" width="290" height="100" rx="14" fill="#9a3b1b"/>
+    <text x="540" y="1222" font-size="25" font-weight="bold" fill="#fff">Beatrice</text>
+    <text x="540" y="1254" font-size="19" fill="#fff">la fede e l'amore</text>
+    <rect x="720" y="1180" width="290" height="100" rx="14" fill="#b8860b"/>
+    <text x="865" y="1222" font-size="25" font-weight="bold" fill="#fff">san Bernardo</text>
+    <text x="865" y="1254" font-size="19" fill="#fff">la contemplazione</text>
+  </g>
+</svg>
