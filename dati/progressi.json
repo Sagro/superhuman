@@ -8,5 +8,6 @@
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
   "messaggi_da_altre_chat": 0
- }
+ },
+ "ultimo_quiz": "2026-12-12"
 }
