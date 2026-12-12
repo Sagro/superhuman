@@ -136,3 +136,12 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .seg a.on { background: var(--ink); color: var(--bg); }
 #mappa { height: 62vh; min-height: 320px; padding: 0; overflow: hidden; }
 .leaflet-popup-content { font-family: var(--sans); font-size: 13.5px; line-height: 1.45; }
+
+/* segnare le lezioni dal sito */
+.voti { display: flex; gap: 8px; }
+.voti .voto { flex: 1; padding: 10px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 17px; font-weight: 600; cursor: pointer; }
+.voti .voto.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.avviso { margin: 12px 0 0; font-size: 14px; }
+.token-form { margin-top: 12px; }
+.token-form p { font-size: 14px; margin: 0 0 8px; }
+.token-form input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 8px; font-size: 15px; }

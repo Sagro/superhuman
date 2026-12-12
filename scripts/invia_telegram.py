@@ -5,6 +5,7 @@ Opzioni:
   --forza      invia la lezione di oggi anche se già inviata o prima dell'orario
   --id s01g1   invia una lezione specifica (implica --forza)
   --prova      non contatta Telegram: stampa i messaggi a video
+  --segna s01g1:4  segna una lezione come fatta dal sito (voto facoltativo) e lo conferma su Telegram
 Scrive changed=true in $GITHUB_OUTPUT se progressi.json è cambiato.
 """
 import argparse
@@ -396,6 +397,7 @@ def main():
     ap.add_argument("--forza", action="store_true")
     ap.add_argument("--id")
     ap.add_argument("--prova", action="store_true")
+    ap.add_argument("--segna", help="lezione segnata dal sito, es. s01g1 o s01g1:4")
     ap.add_argument("--ascolta", type=int, default=0, help="secondi di ascolto dei messaggi")
     args = ap.parse_args()
 
@@ -423,7 +425,7 @@ def main():
                 "messaggi_da_altre_chat": tg.ignorati,
             }
             cambiato = True
-        if cambiato:
+        if cambiato and not args.prova:
             salva_progressi(progressi)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -435,6 +437,15 @@ def main():
 def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
     oggi = adesso.date()
     cambiato = False if args.prova else elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi)
+
+    if args.segna and re.fullmatch(r"s\d\dg[1-7](:[1-5])?", args.segna):
+        id_s, _, voto = args.segna.partition(":")
+        voce = progressi["lezioni"].setdefault(id_s, {})
+        voce.setdefault("fatta", oggi.isoformat())
+        if voto:
+            voce["voto"] = int(voto)
+        tg.invia(f"🌐 Dal sito: <b>{id_s}</b> segnata come fatta" + (f", voto {voto}/5" if voto else "") + " ✅")
+        cambiato = True
 
     id_oggi = args.id or id_del_giorno(oggi, config["data_inizio"])
     h, m = map(int, config.get("ora_invio", "07:00").split(":"))

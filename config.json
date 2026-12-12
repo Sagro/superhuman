@@ -6,5 +6,6 @@
   "ora_promemoria": "21:00",
   "voce_audio": "it-IT-IsabellaNeural",
   "fuso_orario": "Europe/Rome",
-  "url_dashboard": "https://sagro.github.io/superhuman"
+  "url_dashboard": "https://sagro.github.io/superhuman",
+  "repository": "Sagro/superhuman"
 }

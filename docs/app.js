@@ -92,6 +92,72 @@ function markdown(src, base = "") {
   return out.join("\n");
 }
 
+// ---------- segnare le lezioni dal sito (stessi progressi di Telegram) ----------
+// Il sito avvia il workflow di GitHub con l'input "segna": il bot registra la lezione in
+// progressi.json, come quando si preme "Fatta" su Telegram, e manda una conferma in chat.
+// Serve il token GitHub dell'utente, salvato solo su questo dispositivo.
+const CHIAVE_TOKEN = "sh-token", CHIAVE_SEGNATE = "sh-segnate";
+const segnateLocali = () => JSON.parse(localStorage.getItem(CHIAVE_SEGNATE) || "{}");
+function unisciSegnate() {
+  const loc = segnateLocali();
+  for (const [id, v] of Object.entries(loc)) {
+    const srv = S.prog[id];
+    if (srv && (!v.voto || srv.voto === v.voto)) delete loc[id];       // il server è aggiornato
+    else S.prog[id] = { ...(srv || {}), fatta: (srv && srv.fatta) || v.fatta, ...(v.voto ? { voto: v.voto } : {}), inAttesa: true };
+  }
+  localStorage.setItem(CHIAVE_SEGNATE, JSON.stringify(loc));
+}
+let avviso = "";
+async function segna(id, voto) {
+  const token = localStorage.getItem(CHIAVE_TOKEN);
+  if (!token) { avviso = "token"; return render(); }
+  avviso = "invio";
+  render();
+  try {
+    const r = await fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: JSON.stringify({ ref: "main", inputs: { segna: voto ? `${id}:${voto}` : id } }),
+    });
+    if (r.status === 204) {
+      const loc = segnateLocali();
+      loc[id] = { fatta: OGGI, ...(voto ? { voto } : {}) };
+      localStorage.setItem(CHIAVE_SEGNATE, JSON.stringify(loc));
+      unisciSegnate();
+      avviso = "ok";
+    } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); avviso = "token-errato"; }
+    else { avviso = `errore:${r.status}`; }
+  } catch { avviso = "rete"; }
+  render();
+}
+function messaggioAvviso() {
+  const m = {
+    invio: "Invio in corso…",
+    ok: "✅ Registrato. Tra qualche minuto arriva la conferma anche su Telegram.",
+    "token-errato": "Il token non è valido o è scaduto. Collegalo di nuovo qui sotto.",
+    rete: "Non riesco a contattare GitHub: controlla la connessione e riprova.",
+  };
+  if (avviso.startsWith("errore:")) return `<p class="avviso">GitHub ha risposto con l'errore ${avviso.slice(7)}: il token deve avere il permesso Actions in lettura e scrittura sul repository.</p>`;
+  return m[avviso] ? `<p class="avviso">${m[avviso]}</p>` : "";
+}
+const formToken = () => `<div class="token-form">
+  <p>Per segnare le lezioni dal sito, collega questo dispositivo <b>una volta sola</b>: incolla il token GitHub
+  (lo stesso che hai messo su cron-job.org, quello che comincia con <code>github_pat_</code>). Resta salvato solo qui.</p>
+  <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+  <button class="btn" data-salva-token>Collega</button></div>`;
+function boxSegna(l) {
+  const p = S.prog[l.id];
+  const voti = [1, 2, 3, 4, 5].map(n => `<button class="voto${p && p.voto === n ? " on" : ""}" data-segna="${l.id}:${n}">${n}</button>`).join("");
+  const stato = p
+    ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>${p.inAttesa ? ` <span class="muted" style="font-size:13px">(in aggiornamento)</span>` : ""}
+       <p class="muted" style="margin:10px 0 6px;font-size:14px">Cambia il voto:</p>`
+    : `<p style="margin:0 0 8px">Finito? Segnala come fatta e dai un voto da 1 a 5 a quanto l'hai capita.</p>`;
+  return `<div class="card status-box">${stato}<div class="voti">${voti}</div>
+    ${p ? "" : `<button class="btn ghost" style="margin-top:10px" data-segna="${l.id}">✅ Fatta, senza voto</button>`}
+    ${messaggioAvviso()}${avviso === "token" || avviso === "token-errato" ? formToken() : ""}
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">Puoi segnarla qui o con i pulsanti su Telegram: è lo stesso registro.</p></div>`;
+}
+
 // ---------- parola del giorno ----------
 function boxParola(p, aperta = true) {
   const corpo = `<p>${inline(p.significato)}</p>
@@ -145,10 +211,7 @@ async function vistaLezione(id) {
     <span class="muted" style="font-size:13px">Sett. ${l.settimana} · ${dataIt(l.data)}</span></div>`;
   if (!l.file) return `${testa}<h1>${esc(l.titolo)}</h1><p class="muted">Questa lezione non è ancora stata generata.</p>${nav}`;
   const r = await fetch(l.file, { cache: "no-cache" });
-  const p = S.prog[id];
-  const box = `<div class="card status-box">${p
-    ? `<span class="state ok">✓ Fatta il ${p.fatta.split("-").reverse().join("/")}${p.voto ? ` · capita ${p.voto}/5` : ""}</span>`
-    : `Per segnarla come fatta usa i pulsanti <b>✅ Fatta</b> e <b>1-5</b> sotto la lezione su Telegram.`}</div>`;
+  const box = boxSegna(l);
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
   const player = l.audio ? `<div class="card audio">🎧 <b>Ascolta la lezione</b><audio controls preload="none" src="${esc(l.audio)}"></audio></div>` : "";
   return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${nav}`;
@@ -288,7 +351,10 @@ function vistaProgressi() {
     <h2 class="sec">Per area</h2><div class="card">${righe}</div>
     ${deboli.length ? `<h2 class="sec">Aree da rinforzare</h2><div class="card">${deboli.map(esc).join(" · ")}</div>` : ""}
     ${facili.length ? `<h2 class="sec">Da rileggere (voto basso)</h2><div class="card list">${facili.map(voceLista).join("")}</div>` : ""}
-    ${saltate.length ? `<h2 class="sec">Saltate</h2><div class="card list">${saltate.map(voceLista).join("")}</div>` : ""}`;
+    ${saltate.length ? `<h2 class="sec">Saltate</h2><div class="card list">${saltate.map(voceLista).join("")}</div>` : ""}
+    <h2 class="sec">Questo dispositivo</h2><div class="card">${localStorage.getItem(CHIAVE_TOKEN)
+      ? `Collegato: puoi segnare le lezioni anche da qui. <button class="btn ghost" data-scollega>Scollega</button>`
+      : `Non collegato: le lezioni si possono segnare su Telegram, oppure dal sito collegando il dispositivo.${formToken()}`}</div>`;
 }
 
 // ---------- ripasso (Leitner, salvato su questo dispositivo) ----------
@@ -340,6 +406,12 @@ $app.addEventListener("click", e => {
   if (t.classList.contains("spoiler")) { t.classList.toggle("open"); return; }
   if (t.dataset.area) { S.filtro = t.dataset.area; render(); }
   if (t.dataset.tempo) { S.filtroTempo = t.dataset.tempo; render(); }
+  if (t.dataset.segna) { const [id, v] = t.dataset.segna.split(":"); segna(id, v ? +v : 0); }
+  if (t.hasAttribute("data-salva-token")) {
+    const v = (document.getElementById("token")?.value || "").trim();
+    if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; render(); }
+  }
+  if (t.hasAttribute("data-scollega")) { localStorage.removeItem(CHIAVE_TOKEN); render(); }
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
 });
@@ -350,12 +422,13 @@ $app.addEventListener("input", async e => {
   const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
   document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
 });
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; render(); });
 
 (async () => {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-  const [indice, prog, cards, parole] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
-    get("dati/flashcard.json"), get("dati/parole.json").catch(() => [])]);
-  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, parole: Object.fromEntries(parole.map(p => [p.id, p])) });
+  const [indice, prog, cards, parole, config] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
+    get("dati/flashcard.json"), get("dati/parole.json").catch(() => []), get("dati/config.json").catch(() => ({}))]);
+  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, parole: Object.fromEntries(parole.map(p => [p.id, p])) });
+  unisciSegnate();
   render();
 })();
