@@ -101,6 +101,11 @@ E nel lavoro, un buon progetto presentato male perde contro uno mediocre present
 ## Collegamenti
 Martedì hai visto Cesare cadere sotto i pugnali di Bruto: oggi hai visto come Marco Antonio ha ribaltato la situazione con un discorso. Aristotele lo incontrerai come filosofo nella settimana 4, insieme alla sua logica. Le fallacie logiche, cioè i ragionamenti truccati che si nascondono spesso nel logos, le studierai in tre lezioni di dialettica più avanti. E nella settimana 19 leggerai i grandi discorsi di Pericle e Cicerone, maestri di tutte e tre le leve.
 
+## La domanda per la cena
+**Convincere qualcuno con le emozioni è sempre manipolazione?**
+
+Platone avrebbe detto quasi di sì: chi fa leva sulle emozioni non cerca la verità, cerca di vincere. Aristotele direbbe di no: siamo esseri che sentono, non solo che ragionano, e una causa giusta raccontata senza emozione rischia di non convincere nessuno. Pensa a una pubblicità, a un discorso politico o a una raccolta fondi che ti ha commosso: ti ha ingannato o ti ha aiutato a capire qualcosa di vero?
+
 ## Da usare in conversazione
 Quando un discorso ti emoziona ma non ti convince: *"Molto pathos, ma dov'è il logos?"*
 

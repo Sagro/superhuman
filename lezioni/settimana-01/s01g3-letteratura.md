@@ -94,6 +94,11 @@ Dal 2020, il **25 marzo** è il **Dantedì**, la giornata nazionale dedicata a l
 ## Collegamenti
 Ieri hai visto Bruto e Cassio uccidere Cesare: oggi li hai ritrovati nella bocca di Lucifero. Mercoledì prossimo saliremo con Dante sul Purgatorio fino al Paradiso, dove Beatrice prende il posto di Virgilio. L'Ulisse omerico, quello che torna a casa, lo incontrerai nella mitologia della settimana 17, e Primo Levi con il suo "canto di Ulisse" nella letteratura delle ultime settimane. L'universo ordinato di Dante, infine, è costruito sulla filosofia di Aristotele e di Tommaso d'Aquino (settimane 4 e 7).
 
+## La domanda per la cena
+**È giusto che Dante abbia messo i suoi nemici all'Inferno?**
+
+Da un lato è un abuso: usa un capolavoro per regolare conti personali, giudicando persone che non potevano difendersi, alcune ancora vive. Dall'altro è proprio questo che rende la *Commedia* viva e coraggiosa: un poeta esiliato che non ha più potere usa l'unica arma che gli resta, la parola, contro i potenti. Oggi, con i social, la domanda è attualissima: dove finisce la critica e dove comincia la vendetta?
+
 ## Da usare in conversazione
 Quando qualcuno non prende mai posizione: *"Dante gli ignavi non li voleva nemmeno all'Inferno: né col bene né col male."*
 

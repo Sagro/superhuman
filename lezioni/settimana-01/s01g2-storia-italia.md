@@ -96,6 +96,11 @@ E c'è una lezione politica che non invecchia. La Repubblica romana non è cadut
 ## Collegamenti
 Martedì prossimo vedrai la seconda metà della storia: l'Impero, il suo splendore e la sua caduta. Il mito di Enea, da cui discendevano Romolo e Remo, lo leggerai nella mitologia della settimana 23. Nella settimana 11, studiando il fascismo, incontrerai la "secessione dell'Aventino" del 1924, chiamata così in ricordo dei plebei di questa lezione. E sabato, nella lezione di dialettica, rivedrai Bruto e Marco Antonio parlare alla folla davanti al cadavere di Cesare, come li ha immaginati Shakespeare.
 
+## La domanda per la cena
+**Bruto ha fatto bene a uccidere Cesare?**
+
+Per alcuni sì: Cesare stava distruggendo la Repubblica, e i congiurati difendevano la libertà e la legge, come il loro antenato che aveva cacciato i re. Per altri no: l'assassinio non salvò niente, scatenò tredici anni di guerre civili e portò a un potere ancora più assoluto, quello di Augusto. La domanda vera, sotto, è un'altra, ed è sempre attuale: è giusto violare le regole per difenderle?
+
 ## Da usare in conversazione
 Per una vittoria che costa troppo: *"È una vittoria di Pirro: hai vinto la discussione ma hai perso l'amico."*
 

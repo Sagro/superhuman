@@ -91,6 +91,11 @@ Parliamo questa mitologia tutti i giorni: *caos*, *titanico*, *atlante*, *cornuc
 ## Collegamenti
 Lunedì i Presocratici cercavano di spiegare l'origine del mondo con un elemento naturale invece che con questa saga: ora sai da che cosa volevano liberarsi. Domani, nella lezione sulle rivoluzioni, sentirai di nuovo parlare di Saturno che divora i figli, in bocca a un rivoluzionario francese che sale al patibolo. Fra due settimane, con gli dèi dell'Olimpo, conoscerai i figli di Crono uno per uno. E nella settimana 8, con Botticelli, tornerai davanti alla *Nascita di Venere*.
 
+## La domanda per la cena
+**I figli devono superare i genitori?**
+
+Il mito greco dice di sì, e in modo brutale: ogni generazione rovescia la precedente, e il mondo migliora solo quando il figlio prende il posto del padre. Ma Zeus, appena salito al potere, fa di tutto per non essere a sua volta spodestato. Prova a portare la domanda nel presente: nelle aziende di famiglia, in politica, nel lavoro, i "vecchi" dovrebbero farsi da parte o i giovani devono conquistarsi il posto? E tu, da che parte stai oggi?
+
 ## Da usare in conversazione
 Quando un'organizzazione elimina chi l'ha costruita: *"Fa come Crono: divora i propri figli."*
 

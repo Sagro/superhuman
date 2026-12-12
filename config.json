@@ -3,6 +3,8 @@
   "ora_invio": "07:00",
   "ora_quiz": "20:30",
   "domande_quiz": 3,
+  "ora_promemoria": "21:00",
+  "voce_audio": "it-IT-IsabellaNeural",
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman"
 }

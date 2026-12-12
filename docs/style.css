@@ -129,3 +129,10 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .timeline .ev:last-child { border-bottom: 0; }
 .timeline .y { font-variant-numeric: tabular-nums; font-weight: bold; font-size: 14px; text-align: right; }
 .timeline .ev .dot { width: 10px; height: 10px; }
+
+/* esplora: schede e mappa */
+.seg { display: flex; gap: 6px; margin: 0 0 12px; }
+.seg a { flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: var(--soft); color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 14px; }
+.seg a.on { background: var(--ink); color: var(--bg); }
+#mappa { height: 62vh; min-height: 320px; padding: 0; overflow: hidden; }
+.leaflet-popup-content { font-family: var(--sans); font-size: 13.5px; line-height: 1.45; }

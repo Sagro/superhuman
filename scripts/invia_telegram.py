@@ -252,6 +252,30 @@ def registra_risposta(tg, pa, progressi):
     s["ultimo_esito"] = esatta
 
 
+# ---------- Promemoria ----------
+def serie(progressi, oggi):
+    """Giorni di fila con almeno una lezione segnata, contando fino a ieri."""
+    from datetime import timedelta
+    giorni = {v.get("fatta") for v in progressi["lezioni"].values()}
+    n, d = 0, oggi - timedelta(days=1)
+    while d.isoformat() in giorni:
+        n, d = n + 1, d - timedelta(days=1)
+    return n
+
+
+def invia_promemoria(tg, id_oggi, progressi, programma, config, oggi):
+    info = next((l for l in programma["lezioni"] if l["id"] == id_oggi), None)
+    n = serie(progressi, oggi)
+    if n >= 2:
+        incoraggiamento = f"Sei a <b>{n} giorni di fila</b>: se la segni oggi non spezzi la serie 🔥"
+    else:
+        incoraggiamento = "Bastano 15 minuti, anche solo per l'audio o per l'«In breve»."
+    url = config.get("url_dashboard", "").rstrip("/")
+    link = f'\n📊 <a href="{url}/#/lezione/{id_oggi}">Apri la lezione</a>' if url else ""
+    tg.invia(f"🔔 La lezione di oggi, <b>{html.escape(info['titolo'] if info else id_oggi, quote=False)}</b>, "
+             f"non è ancora segnata come fatta.\n{incoraggiamento}{link}", markup=tastiera(id_oggi))
+
+
 # ---------- Logica ----------
 ERRORI = []  # finiscono in progressi.json -> "diagnostica", visibile nel repository
 
@@ -433,6 +457,15 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
         invia_quiz(tg, progressi, programma, oggi, config.get("domande_quiz", 3))
         if not args.prova:
             progressi["ultimo_quiz"] = oggi.isoformat()
+            cambiato = True
+
+    # promemoria serale, se la lezione di oggi non è ancora segnata
+    hp, mp = map(int, config.get("ora_promemoria", "21:00").split(":"))
+    if (not args.id and id_oggi and id_oggi in file_lezioni and id_oggi not in progressi["lezioni"]
+            and (adesso.hour, adesso.minute) >= (hp, mp) and progressi.get("ultimo_promemoria") != oggi.isoformat()):
+        invia_promemoria(tg, id_oggi, progressi, programma, config, oggi)
+        if not args.prova:
+            progressi["ultimo_promemoria"] = oggi.isoformat()
             cambiato = True
 
     if args.ascolta and not args.prova:

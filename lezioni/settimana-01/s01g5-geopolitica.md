@@ -101,6 +101,11 @@ E c'è un pezzo di Italia: il **tricolore** nasce a **Reggio Emilia** il **7 gen
 ## Collegamenti
 Ieri Crono divorava i figli: oggi hai sentito Vergniaud usare la stessa immagine per la Rivoluzione, poco prima di finire lui stesso sotto la ghigliottina. Martedì hai conosciuto Cincinnato, il modello di Washington. Le idee di Locke, Montesquieu e Rousseau le studierai sul serio nelle lezioni di filosofia delle settimane 10 e 13. E *I miserabili* di Victor Hugo, nella settimana 12, ti porteranno nella Parigi delle barricate, quando la Rivoluzione era ormai un ricordo e una promessa non mantenuta.
 
+## La domanda per la cena
+**Una rivoluzione può essere giusta anche se diventa violenta?**
+
+I difensori della Rivoluzione francese ricordano che senza di lei non avremmo i diritti dell'uomo, l'uguaglianza davanti alla legge, la fine dei privilegi di nascita: il Terrore fu il prezzo, terribile, di un cambiamento enorme. I critici rispondono che gli americani ottennero libertà simili senza ghigliottine, e che un fine nobile non giustifica migliaia di teste tagliate. Prova a rispondere senza nasconderti dietro un "dipende": dove metti tu il confine?
+
 ## Da usare in conversazione
 Su chi decide per te senza ascoltarti: *"È il vecchio principio americano: no taxation without representation."*
 

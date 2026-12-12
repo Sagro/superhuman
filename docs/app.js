@@ -1,7 +1,7 @@
 /* Superhuman: dashboard statica. Legge dati/*.json generati da scripts/build_site.py */
 "use strict";
 
-const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, tempo: null, filtroTempo: "tutte", filtro: "tutte", cerca: "" };
+const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, tempo: null, luoghi: null, filtroTempo: "tutte", filtro: "tutte", cerca: "" };
 const GIORNI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
 const INTERVALLI = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
 const $app = document.getElementById("app");
@@ -202,7 +202,7 @@ async function vistaTempo() {
     .filter(e => S.filtroTempo === "tutte" || lez[e.lezione].area === S.filtroTempo)
     .sort((a, b) => a.anno - b.anno);
   const aree = ["tutte", ...new Set(S.tempo.map(e => lez[e.lezione]?.area).filter(Boolean))];
-  let html = `<h1>Linea del tempo</h1><p class="muted">Persone ed eventi delle lezioni che hai incontrato, tutti su un'unica linea: si riempie man mano che vai avanti.</p>
+  let html = `${schedeEsplora("tempo")}<p class="muted">Persone ed eventi delle lezioni che hai incontrato, tutti su un'unica linea: si riempie man mano che vai avanti.</p>
     <div class="filters">${aree.map(a => `<button data-tempo="${a}" class="${S.filtroTempo === a ? "on" : ""}">${a === "tutte" ? "Tutte" : esc(S.aree[a])}</button>`).join("")}</div>`;
   if (!visti.length) return html + `<div class="card"><p class="muted">Ancora vuota: le date compaiono dal giorno della lezione. Ci sono già ${S.tempo.length} eventi pronti ad aspettarti.</p></div>`;
   let sec = "";
@@ -213,6 +213,50 @@ async function vistaTempo() {
     html += `<a class="ev" href="#/lezione/${e.lezione}"><span class="y">${anno(e)}</span><i class="dot" style="background:${colore(l.area)}"></i><span>${esc(e.testo)}</span></a>`;
   }
   return html + `</div>`;
+}
+
+// ---------- mappa dei luoghi (Leaflet caricato solo quando serve) ----------
+const schedeEsplora = attiva => `<h1>Esplora</h1><div class="seg">
+  <a href="#/tempo" class="${attiva === "tempo" ? "on" : ""}">⏳ Linea del tempo</a>
+  <a href="#/mappa" class="${attiva === "mappa" ? "on" : ""}">🗺️ Mappa</a></div>`;
+function caricaLeaflet() {
+  if (window.L) return Promise.resolve();
+  const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", crossOrigin: "" });
+  document.head.append(css);
+  return new Promise((ok, ko) => document.head.append(Object.assign(document.createElement("script"), {
+    src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
+    crossOrigin: "", onload: ok, onerror: ko })));
+}
+function luoghiVisti() {
+  const lez = Object.fromEntries(S.lezioni.map(l => [l.id, l]));
+  const gruppi = {};
+  for (const p of S.luoghi.filter(p => lez[p.lezione] && (lez[p.lezione].data <= OGGI || S.prog[p.lezione]))) {
+    (gruppi[p.nome] ||= { ...p, voci: [] }).voci.push({ ...p, area: lez[p.lezione].area });
+  }
+  return Object.values(gruppi);
+}
+async function vistaMappa() {
+  if (!S.luoghi) S.luoghi = await (await fetch("dati/luoghi.json", { cache: "no-cache" })).json();
+  const n = luoghiVisti().length;
+  return `${schedeEsplora("mappa")}<p class="muted">${n ? `${n} luoghi delle lezioni che hai incontrato. Tocca un punto per leggere che cosa è successo lì.`
+    : `Ancora vuota: i luoghi compaiono dal giorno della lezione. Ce ne sono già ${S.luoghi.length} pronti ad aspettarti.`}</p>
+    <div id="mappa" class="card"></div>`;
+}
+async function disegnaMappa() {
+  try { await caricaLeaflet(); } catch { document.getElementById("mappa").innerHTML = `<p class="muted">Impossibile caricare la mappa: controlla la connessione.</p>`; return; }
+  const box = document.getElementById("mappa");
+  if (!box) return;
+  const mappa = L.map(box, { scrollWheelZoom: false }).setView([40, 15], 4);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mappa);
+  const stile = getComputedStyle(document.documentElement);
+  const punti = luoghiVisti().map(g => {
+    const c = stile.getPropertyValue(`--a-${g.voci.at(-1).area}`).trim() || "#9a3b1b";
+    const testo = `<b>${esc(g.nome)}</b>` + g.voci.map(v => `<br>${esc(v.testo)} · <a href="#/lezione/${v.lezione}">lezione</a>`).join("");
+    return L.circleMarker([g.lat, g.lon], { radius: 8, color: "#fff", weight: 2, fillColor: c, fillOpacity: .95 }).bindPopup(testo).addTo(mappa);
+  });
+  if (punti.length) mappa.fitBounds(L.featureGroup(punti).getBounds().pad(0.2), { maxZoom: 7 });
 }
 
 function vistaProgressi() {
@@ -279,10 +323,11 @@ function rispondi(sapevo) {
 // ---------- router ----------
 async function render() {
   const [, vista = "oggi", arg] = (location.hash || "#/oggi").split("/");
-  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista)));
-  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, tempo: vistaTempo };
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : vista)));
+  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, tempo: vistaTempo, mappa: vistaMappa };
   try {
     $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : await (viste[vista] || vistaOggi)();
+    if (vista === "mappa") disegnaMappa();
   } catch (e) {
     $app.innerHTML = `<p class="muted">Errore nel caricamento: ${esc(e.message)}</p>`;
   }

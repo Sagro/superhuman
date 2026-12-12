@@ -79,8 +79,9 @@ def main():
     scrivi("flashcard.json", flashcard)
     scrivi("ricerca.json", ricerca)
     scrivi("parole.json", parole)
-    tempo = ROOT / "dati" / "linea-tempo.json"
-    scrivi("linea-tempo.json", json.loads(tempo.read_text(encoding="utf-8")) if tempo.exists() else [])
+    for nome in ("linea-tempo.json", "luoghi.json"):
+        f = ROOT / "dati" / nome
+        scrivi(nome, json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])
     scrivi("progressi.json", carica_progressi()["lezioni"])
     scrivi("config.json", carica_config())
 

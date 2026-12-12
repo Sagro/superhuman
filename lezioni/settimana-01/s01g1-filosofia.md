@@ -98,6 +98,11 @@ Anche la lingua porta le loro tracce: *atomo*, *cosmo* (che in greco significa "
 ## Collegamenti
 Giovedì, con la mitologia, vedrai il racconto dell'origine del mondo da cui i Presocratici volevano liberarsi: Caos, Titani e dèi che si divorano. Fra due settimane Platone prenderà da Parmenide l'idea di una realtà vera e immutabile, le Idee, e lascerà a Eraclito il mondo dei sensi che scorre. E quando, nella settimana 3, leggerai di Galileo che scrive che il libro della natura è scritto in lingua matematica, riconoscerai Pitagora.
 
+## La domanda per la cena
+**Siamo la stessa persona di dieci anni fa?**
+
+Eraclito direbbe di no: il corpo ha cambiato quasi tutte le sue cellule, le idee sono cambiate, e anche i gusti. Parmenide direbbe di sì: qualcosa che resta, il nome, i ricordi, il carattere, c'è sempre. Prova a difendere una delle due posizioni con un esempio tuo, e poi prova a difendere l'altra. Chi ti ascolta probabilmente cambierà idea almeno una volta.
+
 ## Da usare in conversazione
 Davanti a un cambiamento inevitabile, al lavoro o nella vita: *"Eraclito lo diceva già: non ci si bagna due volte nello stesso fiume."*
 
