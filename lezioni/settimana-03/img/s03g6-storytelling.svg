@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Come si costruisce una storia</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Personaggio + desiderio + ostacolo + cambiamento</text>
+
+  <text x="60" y="195" font-size="28" font-weight="bold" fill="#1f1b16">La spina dorsale (story spine)</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21">
+    <rect x="60" y="215" width="960" height="62" rx="12" fill="#f1ead9"/>
+    <text x="85" y="255" fill="#1f1b16"><tspan font-weight="bold" fill="#2e5f9a">C'era una volta…</tspan>  un pesce pagliaccio apprensivo</text>
+    <rect x="60" y="287" width="960" height="62" rx="12" fill="#f1ead9"/>
+    <text x="85" y="327" fill="#1f1b16"><tspan font-weight="bold" fill="#2e5f9a">Ogni giorno…</tspan>  proteggeva il suo unico figlio</text>
+    <rect x="60" y="359" width="960" height="62" rx="12" fill="#9a3b1b"/>
+    <text x="85" y="399" fill="#fff"><tspan font-weight="bold">Finché un giorno…</tspan>  il figlio fu catturato da un sub</text>
+    <rect x="60" y="431" width="960" height="62" rx="12" fill="#f1ead9"/>
+    <text x="85" y="471" fill="#1f1b16"><tspan font-weight="bold" fill="#2e5f9a">Per questo…</tspan>  attraversò l'oceano per cercarlo</text>
+    <rect x="60" y="503" width="960" height="62" rx="12" fill="#f1ead9"/>
+    <text x="85" y="543" fill="#1f1b16"><tspan font-weight="bold" fill="#2e5f9a">Per questo…</tspan>  affrontò squali e meduse, e imparò a fidarsi</text>
+    <rect x="60" y="575" width="960" height="62" rx="12" fill="#2f6f4f"/>
+    <text x="85" y="615" fill="#fff"><tspan font-weight="bold">Finché alla fine…</tspan>  lo ritrovò, e capì che doveva lasciarlo crescere</text>
+  </g>
+
+  <text x="60" y="705" font-size="28" font-weight="bold" fill="#1f1b16">«L'uomo nel buco» (Vonnegut)</text>
+  <line x1="100" y1="900" x2="1000" y2="900" stroke="#cfc4b0" stroke-width="3"/>
+  <line x1="100" y1="730" x2="100" y2="900" stroke="#cfc4b0" stroke-width="3"/>
+  <path d="M110,810 C260,810 300,880 420,885 C560,890 620,860 720,800 C820,740 900,760 990,750" fill="none" stroke="#b8860b" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#1f1b16">
+    <text x="120" y="790">sta bene</text>
+    <text x="370" y="935">finisce nei guai</text>
+    <text x="840" y="730">ne esce migliore</text>
+    <text x="72" y="760" fill="#6f665a" transform="rotate(-90 72 760)">fortuna</text>
+    <text x="900" y="935" fill="#6f665a">tempo →</text>
+  </g>
+
+  <rect x="60" y="970" width="960" height="335" rx="18" fill="#2e5f9a"/>
+  <text x="90" y="1018" font-size="28" font-weight="bold" fill="#fff">I trucchi del mestiere</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#fff">
+    <text x="90" y="1062">· <tspan font-weight="bold">In medias res:</tspan> comincia nel mezzo dell'azione (Orazio)</text>
+    <text x="90" y="1100">· <tspan font-weight="bold">Mostra, non dire:</tspan> una scena invece di un'etichetta</text>
+    <text x="90" y="1138">· <tspan font-weight="bold">Un dettaglio concreto:</tspan> un nome, un oggetto, un numero</text>
+    <text x="90" y="1176">· <tspan font-weight="bold">Una battuta di dialogo</tspan> con le parole esatte</text>
+    <text x="90" y="1214">· <tspan font-weight="bold">Il punto:</tspan> dì perché l'hai raccontata (la E del PREP)</text>
+    <text x="90" y="1264" font-style="italic">Shahrazad: fermati sul più bello, e ti chiederanno il seguito.</text>
+  </g>
+</svg>

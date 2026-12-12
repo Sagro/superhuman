@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Petrarca e Boccaccio</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Due amici, la poesia e la prosa</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="165" width="465" height="760" rx="18" fill="#2e5f9a"/>
+    <text x="292" y="222" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Petrarca</text>
+    <text x="292" y="256" font-size="20" fill="#fff" text-anchor="middle">1304 – 1374</text>
+    <g font-size="20" fill="#fff">
+      <text x="90" y="310" font-weight="bold">Il poeta dell'anima</text>
+      <text x="90" y="350">· Avignone, 6 aprile 1327:</text>
+      <text x="90" y="376">  vede Laura</text>
+      <text x="90" y="410">· Laura muore di peste il</text>
+      <text x="90" y="436">  6 aprile 1348</text>
+      <text x="90" y="470">· 1336: sale sul Mont Ventoux</text>
+      <text x="90" y="504">· 1341: incoronato poeta</text>
+      <text x="90" y="530">  in Campidoglio</text>
+      <text x="90" y="564">· Cacciatore di codici antichi:</text>
+      <text x="90" y="590">  padre dell'Umanesimo</text>
+      <text x="90" y="650" font-weight="bold">Opera: il Canzoniere</text>
+      <text x="90" y="680">366 poesie, quasi tutte sonetti</text>
+      <text x="90" y="714" font-style="italic">«Solo et pensoso i più deserti</text>
+      <text x="90" y="740" font-style="italic">campi…»</text>
+      <text x="90" y="800" font-weight="bold">Eredità</text>
+      <text x="90" y="830">Il petrarchismo: la lingua</text>
+      <text x="90" y="856">dell'amore in tutta Europa</text>
+      <text x="90" y="882">(fino ai sonetti di Shakespeare)</text>
+    </g>
+
+    <rect x="555" y="165" width="465" height="760" rx="18" fill="#9a3b1b"/>
+    <text x="787" y="222" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Boccaccio</text>
+    <text x="787" y="256" font-size="20" fill="#fff" text-anchor="middle">1313 – 1375</text>
+    <g font-size="20" fill="#fff">
+      <text x="585" y="310" font-weight="bold">Il narratore del mondo</text>
+      <text x="585" y="350">· Figlio di un mercante,</text>
+      <text x="585" y="376">  apprendista banchiere a Napoli</text>
+      <text x="585" y="410">· Ama «Fiammetta»</text>
+      <text x="585" y="444">· 1348: vede la peste a Firenze</text>
+      <text x="585" y="478">· Primo grande lettore di Dante:</text>
+      <text x="585" y="504">  la biografia e le letture</text>
+      <text x="585" y="530">  pubbliche (1373)</text>
+      <text x="585" y="564">· Vuole bruciare i libri:</text>
+      <text x="585" y="590">  Petrarca lo ferma</text>
+      <text x="585" y="650" font-weight="bold">Opera: il Decameron</text>
+      <text x="585" y="680">10 ragazzi · 10 giorni · 100 novelle</text>
+      <text x="585" y="714" font-style="italic">Chichibio e la gru, Federigo</text>
+      <text x="585" y="740" font-style="italic">e il falcone, ser Ciappelletto</text>
+      <text x="585" y="800" font-weight="bold">Eredità</text>
+      <text x="585" y="830">La novella moderna: Chaucer,</text>
+      <text x="585" y="856">Shakespeare, Molière gli</text>
+      <text x="585" y="882">prendono trame e personaggi</text>
+    </g>
+  </g>
+
+  <rect x="60" y="955" width="960" height="200" rx="18" fill="#f1ead9"/>
+  <text x="90" y="1003" font-size="28" font-weight="bold" fill="#1f1b16">Le tre corone fiorentine</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#1f1b16">
+    <text x="90" y="1048"><tspan font-weight="bold" fill="#b8860b">Dante</tspan> · la Commedia · l'italiano nasce</text>
+    <text x="90" y="1086"><tspan font-weight="bold" fill="#2e5f9a">Petrarca</tspan> · il modello della poesia (Bembo, 1525)</text>
+    <text x="90" y="1124"><tspan font-weight="bold" fill="#9a3b1b">Boccaccio</tspan> · il modello della prosa</text>
+  </g>
+
+  <rect x="60" y="1180" width="960" height="125" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1228">1348, la peste nera: muore Laura, e nasce la cornice</text>
+    <text x="90" y="1265">del Decameron. Contro la morte, il racconto.</text>
+  </g>
+</svg>

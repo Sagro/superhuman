@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">La caverna di Platone</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Repubblica, libro VII · dall'ombra al sole in quattro tappe</text>
+
+  <!-- Scena -->
+  <rect x="60" y="165" width="960" height="330" rx="18" fill="#3b3631"/>
+  <path d="M760,165 L1020,165 L1020,495 L900,495 Q860,300 760,165 Z" fill="#e9d9a8"/>
+  <circle cx="960" cy="230" r="34" fill="#f2c14e"/>
+  <rect x="90" y="210" width="230" height="200" rx="6" fill="#4a443d"/>
+  <g fill="#1b1916">
+    <circle cx="150" cy="300" r="20"/><rect x="138" y="318" width="24" height="44"/>
+    <circle cx="230" cy="290" r="26"/><rect x="215" y="314" width="30" height="50"/>
+  </g>
+  <g fill="#6d655b"><circle cx="440" cy="420" r="14"/><circle cx="480" cy="420" r="14"/><circle cx="520" cy="420" r="14"/></g>
+  <rect x="400" y="380" width="220" height="10" fill="#7a7066"/>
+  <circle cx="680" cy="410" r="26" fill="#e0662e"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#fbf7ef">
+    <text x="105" y="440">parete con le ombre</text>
+    <text x="410" y="470">prigionieri incatenati</text>
+    <text x="410" y="365">muretto e statuette</text>
+    <text x="652" y="470">fuoco</text>
+    <text x="905" y="290" fill="#3b3631">sole</text>
+  </g>
+
+  <!-- Tappe -->
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="525" width="465" height="170" rx="16" fill="#f1ead9"/>
+    <text x="85" y="568" font-size="24" font-weight="bold" fill="#1f1b16">1 · Le ombre</text>
+    <text x="85" y="604" font-size="20" fill="#1f1b16">I prigionieri le scambiano</text>
+    <text x="85" y="632" font-size="20" fill="#1f1b16">per la realtà: sono le opinioni</text>
+    <text x="85" y="660" font-size="20" fill="#1f1b16">e le apparenze</text>
+
+    <rect x="555" y="525" width="465" height="170" rx="16" fill="#f1ead9"/>
+    <text x="580" y="568" font-size="24" font-weight="bold" fill="#1f1b16">2 · La liberazione</text>
+    <text x="580" y="604" font-size="20" fill="#1f1b16">Uno si volta: il fuoco abbaglia,</text>
+    <text x="580" y="632" font-size="20" fill="#1f1b16">la verità all'inizio fa male</text>
+
+    <rect x="60" y="715" width="465" height="170" rx="16" fill="#f1ead9"/>
+    <text x="85" y="758" font-size="24" font-weight="bold" fill="#1f1b16">3 · Il sole</text>
+    <text x="85" y="794" font-size="20" fill="#1f1b16">Fuori vede le cose vere</text>
+    <text x="85" y="822" font-size="20" fill="#1f1b16">(le Idee) e infine il sole:</text>
+    <text x="85" y="850" font-size="20" fill="#1f1b16">l'Idea del Bene</text>
+
+    <rect x="555" y="715" width="465" height="170" rx="16" fill="#9a3b1b"/>
+    <text x="580" y="758" font-size="24" font-weight="bold" fill="#fff">4 · Il ritorno</text>
+    <text x="580" y="794" font-size="20" fill="#fff">Torna giù a liberare gli altri:</text>
+    <text x="580" y="822" font-size="20" fill="#fff">lo deridono, e lo ucciderebbero.</text>
+    <text x="580" y="850" font-size="20" fill="#fff" font-weight="bold">È Socrate.</text>
+  </g>
+
+  <!-- Due mondi -->
+  <text x="60" y="945" font-size="30" font-weight="bold" fill="#1f1b16">I due mondi</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="970" width="465" height="200" rx="16" fill="#6f665a"/>
+    <text x="85" y="1012" font-size="24" font-weight="bold" fill="#fff">Mondo sensibile</text>
+    <text x="85" y="1048" font-size="20" fill="#fff">le cose che vediamo</text>
+    <text x="85" y="1076" font-size="20" fill="#fff">cambiano, sono imperfette</text>
+    <text x="85" y="1104" font-size="20" fill="#fff">si conoscono con i sensi</text>
+    <text x="85" y="1144" font-size="20" fill="#fff" font-style="italic">come Eraclito: tutto scorre</text>
+
+    <rect x="555" y="970" width="465" height="200" rx="16" fill="#2e5f9a"/>
+    <text x="580" y="1012" font-size="24" font-weight="bold" fill="#fff">Mondo delle Idee</text>
+    <text x="580" y="1048" font-size="20" fill="#fff">i modelli perfetti</text>
+    <text x="580" y="1076" font-size="20" fill="#fff">eterni, immutabili</text>
+    <text x="580" y="1104" font-size="20" fill="#fff">si conoscono con la ragione</text>
+    <text x="580" y="1144" font-size="20" fill="#fff" font-style="italic">come Parmenide: l'essere</text>
+  </g>
+
+  <rect x="60" y="1195" width="960" height="115" rx="16" fill="#f1ead9"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="85" y="1238"><tspan font-weight="bold">Platone</tspan> (c. 428 – c. 347 a.C.) · Accademia (c. 387) · Repubblica</text>
+    <text x="85" y="1276">filosofi al governo · Atlantide · amore platonico (Simposio)</text>
+  </g>
+</svg>

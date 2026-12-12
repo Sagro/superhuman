@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">I dodici dell'Olimpo</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Nome greco · nome romano · che cosa governa · simbolo</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <!-- colonna sinistra -->
+    <g>
+      <rect x="60" y="165" width="465" height="150" rx="14" fill="#b8860b"/>
+      <text x="85" y="207" font-size="27" font-weight="bold" fill="#fff">Zeus · Giove</text>
+      <text x="85" y="243" font-size="20" fill="#fff">re degli dèi, cielo, giustizia</text>
+      <text x="85" y="275" font-size="20" fill="#fff" font-style="italic">fulmine, aquila</text>
+
+      <rect x="60" y="330" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="85" y="372" font-size="27" font-weight="bold" fill="#1f1b16">Era · Giunone</text>
+      <text x="85" y="408" font-size="20" fill="#1f1b16">regina, matrimonio</text>
+      <text x="85" y="440" font-size="20" fill="#6f665a" font-style="italic">pavone (gli occhi di Argo)</text>
+
+      <rect x="60" y="495" width="465" height="150" rx="14" fill="#2e5f9a"/>
+      <text x="85" y="537" font-size="27" font-weight="bold" fill="#fff">Poseidone · Nettuno</text>
+      <text x="85" y="573" font-size="20" fill="#fff">mare, terremoti, cavalli</text>
+      <text x="85" y="605" font-size="20" fill="#fff" font-style="italic">tridente</text>
+
+      <rect x="60" y="660" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="85" y="702" font-size="27" font-weight="bold" fill="#1f1b16">Demetra · Cerere</text>
+      <text x="85" y="738" font-size="20" fill="#1f1b16">grano, raccolti</text>
+      <text x="85" y="770" font-size="20" fill="#6f665a" font-style="italic">spighe</text>
+
+      <rect x="60" y="825" width="465" height="150" rx="14" fill="#6f665a"/>
+      <text x="85" y="867" font-size="27" font-weight="bold" fill="#fff">Atena · Minerva</text>
+      <text x="85" y="903" font-size="20" fill="#fff">sapienza, strategia, arti</text>
+      <text x="85" y="935" font-size="20" fill="#fff" font-style="italic">civetta, ulivo</text>
+
+      <rect x="60" y="990" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="85" y="1032" font-size="27" font-weight="bold" fill="#1f1b16">Apollo · Apollo</text>
+      <text x="85" y="1068" font-size="20" fill="#1f1b16">luce, musica, profezia</text>
+      <text x="85" y="1100" font-size="20" fill="#6f665a" font-style="italic">lira, alloro (Dafne)</text>
+    </g>
+    <!-- colonna destra -->
+    <g>
+      <rect x="555" y="165" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="580" y="207" font-size="27" font-weight="bold" fill="#1f1b16">Artemide · Diana</text>
+      <text x="580" y="243" font-size="20" fill="#1f1b16">caccia, boschi, luna</text>
+      <text x="580" y="275" font-size="20" fill="#6f665a" font-style="italic">arco, cervo (Atteone)</text>
+
+      <rect x="555" y="330" width="465" height="150" rx="14" fill="#9a3b1b"/>
+      <text x="580" y="372" font-size="27" font-weight="bold" fill="#fff">Ares · Marte</text>
+      <text x="580" y="408" font-size="20" fill="#fff">la guerra brutale</text>
+      <text x="580" y="440" font-size="20" fill="#fff" font-style="italic">lancia, elmo</text>
+
+      <rect x="555" y="495" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="580" y="537" font-size="27" font-weight="bold" fill="#1f1b16">Afrodite · Venere</text>
+      <text x="580" y="573" font-size="20" fill="#1f1b16">amore, bellezza</text>
+      <text x="580" y="605" font-size="20" fill="#6f665a" font-style="italic">conchiglia, colomba</text>
+
+      <rect x="555" y="660" width="465" height="150" rx="14" fill="#3b3631"/>
+      <text x="580" y="702" font-size="27" font-weight="bold" fill="#fff">Efesto · Vulcano</text>
+      <text x="580" y="738" font-size="20" fill="#fff">fuoco, metalli, artigiani</text>
+      <text x="580" y="770" font-size="20" fill="#fff" font-style="italic">martello, incudine</text>
+
+      <rect x="555" y="825" width="465" height="150" rx="14" fill="#f1ead9"/>
+      <text x="580" y="867" font-size="27" font-weight="bold" fill="#1f1b16">Ermes · Mercurio</text>
+      <text x="580" y="903" font-size="20" fill="#1f1b16">messaggero, viaggi, commerci</text>
+      <text x="580" y="935" font-size="20" fill="#6f665a" font-style="italic">sandali alati, caduceo</text>
+
+      <rect x="555" y="990" width="465" height="150" rx="14" fill="#2f6f4f"/>
+      <text x="580" y="1032" font-size="27" font-weight="bold" fill="#fff">Dioniso · Bacco</text>
+      <text x="580" y="1068" font-size="20" fill="#fff">vino, festa, teatro</text>
+      <text x="580" y="1100" font-size="20" fill="#fff" font-style="italic">vite, edera (o Estia, il focolare)</text>
+    </g>
+  </g>
+
+  <rect x="60" y="1170" width="960" height="135" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1218">Nella settimana: <tspan font-weight="bold">mar</tspan>tedì (Marte), <tspan font-weight="bold">mercol</tspan>edì (Mercurio),</text>
+    <text x="90" y="1256"><tspan font-weight="bold">giov</tspan>edì (Giove), <tspan font-weight="bold">vener</tspan>dì (Venere), Saturday (Saturno)</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Mille anni d'Italia</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Dalla caduta di Roma alla pace di Lodi (476-1454)</text>
+
+  <line x1="200" y1="175" x2="200" y2="890" stroke="#cfc4b0" stroke-width="4"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <g text-anchor="end" font-weight="bold" font-size="22">
+      <text x="175" y="200">493</text><text x="175" y="262">568</text><text x="175" y="324">800</text>
+      <text x="175" y="386">c. 1000</text><text x="175" y="448">828-1500</text><text x="175" y="510">1162</text>
+      <text x="175" y="572">1176</text><text x="175" y="634">1252</text><text x="175" y="696">1338</text>
+      <text x="175" y="758">1348</text><text x="175" y="820">1300-1400</text><text x="175" y="882">1454</text>
+    </g>
+    <g fill="#2e5f9a"><circle cx="200" cy="193" r="9"/><circle cx="200" cy="255" r="9"/><circle cx="200" cy="317" r="9"/></g>
+    <g fill="#2f6f4f"><circle cx="200" cy="379" r="9"/><circle cx="200" cy="441" r="9"/><circle cx="200" cy="503" r="9"/><circle cx="200" cy="565" r="9"/><circle cx="200" cy="627" r="9"/><circle cx="200" cy="689" r="9"/><circle cx="200" cy="751" r="9"/></g>
+    <g fill="#9a3b1b"><circle cx="200" cy="813" r="9"/><circle cx="200" cy="875" r="9"/></g>
+    <text x="225" y="200">Teodorico e gli Ostrogoti governano da Ravenna</text>
+    <text x="225" y="262">Arrivano i Longobardi di Alboino (la coppa-cranio)</text>
+    <text x="225" y="324">Carlo Magno incoronato imperatore a Natale</text>
+    <text x="225" y="386">Nascono i Comuni: le città si governano da sole</text>
+    <text x="225" y="448">Repubbliche marinare: Amalfi, Pisa, Genova, Venezia</text>
+    <text x="225" y="510">Il Barbarossa rade al suolo Milano</text>
+    <text x="225" y="572">Legnano: la Lega Lombarda batte l'imperatore</text>
+    <text x="225" y="634">Firenze conia il fiorino d'oro</text>
+    <text x="225" y="696">Lorenzetti dipinge il Buon Governo a Siena</text>
+    <text x="225" y="758">La peste nera uccide un europeo su tre</text>
+    <text x="225" y="820">Dai Comuni alle Signorie: Visconti, Este, Medici…</text>
+    <text x="225" y="882">Pace di Lodi: equilibrio tra cinque Stati</text>
+  </g>
+
+  <text x="60" y="960" font-size="30" font-weight="bold" fill="#1f1b16">L'Italia nel 1454: cinque potenze</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <rect x="60" y="990" width="180" height="140" rx="14" fill="#2e5f9a"/>
+    <text x="150" y="1045" font-size="23" font-weight="bold" fill="#fff">Milano</text>
+    <text x="150" y="1080" font-size="19" fill="#fff">Sforza</text>
+    <rect x="255" y="990" width="180" height="140" rx="14" fill="#b8860b"/>
+    <text x="345" y="1045" font-size="23" font-weight="bold" fill="#fff">Venezia</text>
+    <text x="345" y="1080" font-size="19" fill="#fff">il doge</text>
+    <rect x="450" y="990" width="180" height="140" rx="14" fill="#9a3b1b"/>
+    <text x="540" y="1045" font-size="23" font-weight="bold" fill="#fff">Firenze</text>
+    <text x="540" y="1080" font-size="19" fill="#fff">i Medici</text>
+    <rect x="645" y="990" width="180" height="140" rx="14" fill="#6f665a"/>
+    <text x="735" y="1045" font-size="23" font-weight="bold" fill="#fff">Stato</text>
+    <text x="735" y="1073" font-size="23" font-weight="bold" fill="#fff">della Chiesa</text>
+    <text x="735" y="1105" font-size="19" fill="#fff">il Papa</text>
+    <rect x="840" y="990" width="180" height="140" rx="14" fill="#2f6f4f"/>
+    <text x="930" y="1045" font-size="23" font-weight="bold" fill="#fff">Napoli</text>
+    <text x="930" y="1080" font-size="19" fill="#fff">gli Aragonesi</text>
+  </g>
+
+  <rect x="60" y="1160" width="960" height="150" rx="18" fill="#f1ead9"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="90" y="1203"><tspan font-weight="bold">Ci hanno lasciato:</tspan> piazze e palazzi comunali, il campanilismo,</text>
+    <text x="90" y="1238">le parole banca e bancarotta, la Lombardia (dai Longobardi),</text>
+    <text x="90" y="1273">e un Paese di cento città che si unirà solo nel 1861.</text>
+  </g>
+</svg>
