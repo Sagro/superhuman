@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">L'ascolto attivo</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Capire, e far capire che hai capito (Carl Rogers)</text>
+
+  <text x="60" y="195" font-size="28" font-weight="bold" fill="#1f1b16">Sei tecniche</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="215" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="85" y="255" font-size="23" font-weight="bold" fill="#fff">1 · Esserci</text>
+    <text x="85" y="289" font-size="19" fill="#fff">telefono via, sguardo,</text>
+    <text x="85" y="315" font-size="19" fill="#fff">smetti di fare altro</text>
+    <rect x="555" y="215" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="580" y="255" font-size="23" font-weight="bold" fill="#fff">2 · Il silenzio</text>
+    <text x="580" y="289" font-size="19" fill="#fff">non interrompere, aspetta</text>
+    <text x="580" y="315" font-size="19" fill="#fff">due o tre secondi</text>
+    <rect x="60" y="350" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="85" y="390" font-size="23" font-weight="bold" fill="#fff">3 · Domande aperte</text>
+    <text x="85" y="424" font-size="19" fill="#fff">«Com'è andata?» invece di</text>
+    <text x="85" y="450" font-size="19" fill="#fff">«È andata bene?»</text>
+    <rect x="555" y="350" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="580" y="390" font-size="23" font-weight="bold" fill="#fff">4 · Parafrasi</text>
+    <text x="580" y="424" font-size="19" fill="#fff">«Se ho capito bene, il</text>
+    <text x="580" y="450" font-size="19" fill="#fff">problema è…»</text>
+    <rect x="60" y="485" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="85" y="525" font-size="23" font-weight="bold" fill="#fff">5 · Nomina l'emozione</text>
+    <text x="85" y="559" font-size="19" fill="#fff">«Mi sembra che questa</text>
+    <text x="85" y="585" font-size="19" fill="#fff">cosa ti preoccupi»</text>
+    <rect x="555" y="485" width="465" height="120" rx="14" fill="#2e5f9a"/>
+    <text x="580" y="525" font-size="23" font-weight="bold" fill="#fff">6 · Rispecchia e riassumi</text>
+    <text x="580" y="559" font-size="19" fill="#fff">«Un problema con le</text>
+    <text x="580" y="585" font-size="19" fill="#fff">consegne?» · «Quindi i punti…»</text>
+  </g>
+
+  <rect x="60" y="635" width="960" height="250" rx="18" fill="#f1ead9"/>
+  <text x="90" y="683" font-size="28" font-weight="bold" fill="#9a3b1b">Gli errori di tutti</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="90" y="725">· preparare la risposta mentre l'altro parla</text>
+    <text x="90" y="763">· la «risposta di spostamento»: «A chi lo dici, io…»</text>
+    <text x="90" y="801">· giudicare subito: giusto, sbagliato, stupido</text>
+    <text x="90" y="839">· dare consigli che nessuno ha chiesto</text>
+    <text x="90" y="871" fill="#6f665a" font-size="19">meglio la «risposta di sostegno»: «Davvero? Che cosa è successo?»</text>
+  </g>
+
+  <rect x="60" y="915" width="960" height="210" rx="18" fill="#2f6f4f"/>
+  <text x="90" y="963" font-size="28" font-weight="bold" fill="#fff">La regola di Rogers per le discussioni</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#fff">
+    <text x="90" y="1008">Prima di rispondere, riassumi il pensiero dell'altro</text>
+    <text x="90" y="1042">finché lui non dice: <tspan font-weight="bold">«Sì, è esattamente così».</tspan></text>
+    <text x="90" y="1092" font-style="italic">Solo allora puoi dire la tua.</text>
+  </g>
+
+  <rect x="60" y="1150" width="960" height="155" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#fbf7ef">
+    <text x="90" y="1195" font-style="italic">«Due orecchie e una bocca: per ascoltare di più»</text>
+    <text x="90" y="1225" font-size="18" fill="#d8cfbf">Zenone di Cizio</text>
+    <text x="90" y="1266" font-style="italic">«La mente non è un vaso da riempire, ma un fuoco da accendere»</text>
+    <text x="90" y="1294" font-size="18" fill="#d8cfbf">Plutarco, Sull'ascoltare</text>
+  </g>
+</svg>

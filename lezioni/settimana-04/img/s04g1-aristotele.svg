@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Aristotele, il Filosofo</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Stagira 384 – Calcide 322 a.C. · maestro di Alessandro Magno</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="165" width="465" height="190" rx="16" fill="#6f665a"/>
+    <text x="85" y="208" font-size="26" font-weight="bold" fill="#fff">Platone: in alto</text>
+    <text x="85" y="246" font-size="20" fill="#fff">le Idee stanno in un altro</text>
+    <text x="85" y="274" font-size="20" fill="#fff">mondo, lassù</text>
+    <text x="85" y="318" font-size="20" fill="#fff" font-style="italic">conosci allontanandoti dalle cose</text>
+
+    <rect x="555" y="165" width="465" height="190" rx="16" fill="#2e5f9a"/>
+    <text x="580" y="208" font-size="26" font-weight="bold" fill="#fff">Aristotele: in basso</text>
+    <text x="580" y="246" font-size="20" fill="#fff">la forma sta dentro le cose,</text>
+    <text x="580" y="274" font-size="20" fill="#fff">quaggiù</text>
+    <text x="580" y="318" font-size="20" fill="#fff" font-style="italic">conosci osservando le cose</text>
+  </g>
+
+  <rect x="60" y="380" width="960" height="190" rx="16" fill="#f1ead9"/>
+  <text x="85" y="425" font-size="27" font-weight="bold" fill="#1f1b16">La logica: il sillogismo</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="85" y="465">Tutti gli uomini sono mortali  →  Socrate è un uomo</text>
+    <text x="85" y="500" font-weight="bold">→ quindi Socrate è mortale</text>
+    <text x="85" y="545" fill="#6f665a">+ principio di non contraddizione · potenza e atto · quattro cause</text>
+  </g>
+
+  <text x="60" y="625" font-size="30" font-weight="bold" fill="#1f1b16">La virtù è il giusto mezzo</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" text-anchor="middle">
+    <text x="215" y="665" font-weight="bold" fill="#9a3b1b">difetto</text>
+    <text x="540" y="665" font-weight="bold" fill="#2f6f4f">VIRTÙ</text>
+    <text x="865" y="665" font-weight="bold" fill="#9a3b1b">eccesso</text>
+
+    <rect x="60" y="685" width="310" height="70" rx="12" fill="#f1ead9"/><text x="215" y="728" fill="#1f1b16">viltà</text>
+    <rect x="385" y="685" width="310" height="70" rx="12" fill="#2f6f4f"/><text x="540" y="728" fill="#fff" font-weight="bold">coraggio</text>
+    <rect x="710" y="685" width="310" height="70" rx="12" fill="#f1ead9"/><text x="865" y="728" fill="#1f1b16">temerarietà</text>
+
+    <rect x="60" y="770" width="310" height="70" rx="12" fill="#f1ead9"/><text x="215" y="813" fill="#1f1b16">avarizia</text>
+    <rect x="385" y="770" width="310" height="70" rx="12" fill="#2f6f4f"/><text x="540" y="813" fill="#fff" font-weight="bold">generosità</text>
+    <rect x="710" y="770" width="310" height="70" rx="12" fill="#f1ead9"/><text x="865" y="813" fill="#1f1b16">spreco</text>
+
+    <rect x="60" y="855" width="310" height="70" rx="12" fill="#f1ead9"/><text x="215" y="898" fill="#1f1b16">scontrosità</text>
+    <rect x="385" y="855" width="310" height="70" rx="12" fill="#2f6f4f"/><text x="540" y="898" fill="#fff" font-weight="bold">amabilità</text>
+    <rect x="710" y="855" width="310" height="70" rx="12" fill="#f1ead9"/><text x="865" y="898" fill="#1f1b16">adulazione</text>
+
+    <rect x="60" y="940" width="310" height="70" rx="12" fill="#f1ead9"/><text x="215" y="983" fill="#1f1b16">il musone</text>
+    <rect x="385" y="940" width="310" height="70" rx="12" fill="#2f6f4f"/><text x="540" y="983" fill="#fff" font-weight="bold">spirito</text>
+    <rect x="710" y="940" width="310" height="70" rx="12" fill="#f1ead9"/><text x="865" y="983" fill="#1f1b16">il buffone</text>
+  </g>
+
+  <rect x="60" y="1040" width="960" height="265" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1088"><tspan font-weight="bold">Felicità (eudaimonia):</tspan> una vita riuscita, non un'emozione</text>
+    <text x="90" y="1128"><tspan font-weight="bold">La virtù è un'abitudine:</tspan> si diventa giusti facendo</text>
+    <text x="90" y="1160">azioni giuste, come si diventa musicisti suonando</text>
+    <text x="90" y="1204"><tspan font-weight="bold">L'uomo è un animale politico</tspan> · Liceo e peripatetici</text>
+    <text x="90" y="1262" font-style="italic" fill="#e0c681">«Una rondine non fa primavera» (Etica Nicomachea)</text>
+  </g>
+</svg>

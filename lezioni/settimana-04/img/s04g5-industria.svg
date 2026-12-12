@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f665a"/></marker></defs>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">La Rivoluzione industriale</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">Inghilterra, 1760-1850: una catena di cause ed effetti</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="165" width="960" height="95" rx="14" fill="#3b3631"/>
+    <text x="90" y="205" font-size="26" font-weight="bold" fill="#fff">Carbone</text>
+    <text x="90" y="240" font-size="20" fill="#fff">abbondante, vicino al mare · energia a buon mercato, salari alti</text>
+    <line x1="540" y1="262" x2="540" y2="287" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+    <rect x="60" y="292" width="960" height="95" rx="14" fill="#9a3b1b"/>
+    <text x="90" y="332" font-size="26" font-weight="bold" fill="#fff">Macchina a vapore</text>
+    <text x="90" y="367" font-size="20" fill="#fff">Watt e il condensatore separato (1765-1776): un quarto del carbone</text>
+    <line x1="540" y1="389" x2="540" y2="414" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+    <rect x="60" y="419" width="960" height="95" rx="14" fill="#b8860b"/>
+    <text x="90" y="459" font-size="26" font-weight="bold" fill="#fff">Fabbrica</text>
+    <text x="90" y="494" font-size="20" fill="#fff">filande di cotone · Arkwright a Cromford (1771) · orologio e turni</text>
+    <line x1="540" y1="516" x2="540" y2="541" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+    <rect x="60" y="546" width="960" height="95" rx="14" fill="#2e5f9a"/>
+    <text x="90" y="586" font-size="26" font-weight="bold" fill="#fff">Ferrovia</text>
+    <text x="90" y="621" font-size="20" fill="#fff">la Rocket di Stephenson · Liverpool-Manchester (1830) · l'ora di Greenwich</text>
+    <line x1="540" y1="643" x2="540" y2="668" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+    <rect x="60" y="673" width="960" height="95" rx="14" fill="#2f6f4f"/>
+    <text x="90" y="713" font-size="26" font-weight="bold" fill="#fff">Città operaie</text>
+    <text x="90" y="748" font-size="20" fill="#fff">Manchester «Cottonopolis» · Engels (1845) · nasce la classe operaia</text>
+  </g>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="800" width="465" height="300" rx="18" fill="#f1ead9"/>
+    <text x="85" y="845" font-size="26" font-weight="bold" fill="#2f6f4f">Guadagni</text>
+    <g font-size="20" fill="#1f1b16">
+      <text x="85" y="885">· produzione moltiplicata</text>
+      <text x="85" y="921">· salari reali in crescita</text>
+      <text x="85" y="949">  (dopo decenni)</text>
+      <text x="85" y="985">· fine della «trappola»</text>
+      <text x="85" y="1013">  di Malthus</text>
+      <text x="85" y="1049">· treni, tempo e merci</text>
+      <text x="85" y="1077">  per tutti</text>
+    </g>
+    <rect x="555" y="800" width="465" height="300" rx="18" fill="#f1ead9"/>
+    <text x="580" y="845" font-size="26" font-weight="bold" fill="#9a3b1b">Costi</text>
+    <g font-size="20" fill="#1f1b16">
+      <text x="580" y="885">· bambini nelle filande</text>
+      <text x="580" y="921">· quartieri senza fogne,</text>
+      <text x="580" y="949">  colera</text>
+      <text x="580" y="985">· artigiani rovinati</text>
+      <text x="580" y="1013">  (i luddisti, 1811-16)</text>
+      <text x="580" y="1049">· fumo e CO₂: comincia</text>
+      <text x="580" y="1077">  il riscaldamento globale</text>
+    </g>
+  </g>
+
+  <rect x="60" y="1125" width="960" height="180" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1172"><tspan font-weight="bold">1833:</tspan> vietato il lavoro in filanda sotto i 9 anni</text>
+    <text x="90" y="1210"><tspan font-weight="bold">1839:</tspan> prima ferrovia italiana, Napoli-Portici</text>
+    <text x="90" y="1260" font-style="italic" fill="#e0c681">«Da questa fogna immonda sgorga l'oro puro»</text>
+    <text x="90" y="1290" font-size="19" fill="#d8cfbf">Tocqueville su Manchester, 1835</text>
+  </g>
+</svg>

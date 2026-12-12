@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Prima e dopo Giotto</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">«Rimutò l'arte del dipingere di greco in latino» (Cennini)</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="165" width="465" height="560" rx="18" fill="#b8860b"/>
+    <text x="292" y="220" font-size="30" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Maniera bizantina</text>
+    <text x="292" y="254" font-size="19" fill="#fff" text-anchor="middle">fino a Cimabue</text>
+    <g font-size="21" fill="#fff">
+      <text x="90" y="315">· fondo d'oro: la luce divina,</text>
+      <text x="90" y="343">  non un luogo</text>
+      <text x="90" y="391">· figure piatte, senza peso</text>
+      <text x="90" y="439">· volti fissi, occhi grandi</text>
+      <text x="90" y="487">· le dimensioni indicano</text>
+      <text x="90" y="515">  l'importanza, non la distanza</text>
+      <text x="90" y="563">· l'eterno, non la storia</text>
+      <text x="90" y="660" font-style="italic">un'icona da venerare</text>
+    </g>
+
+    <rect x="555" y="165" width="465" height="560" rx="18" fill="#2e5f9a"/>
+    <text x="787" y="220" font-size="30" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif">Giotto</text>
+    <text x="787" y="254" font-size="19" fill="#fff" text-anchor="middle">c. 1267 – 1337</text>
+    <g font-size="21" fill="#fff">
+      <text x="585" y="315">· spazio: stanze, rocce,</text>
+      <text x="585" y="343">  pavimenti, cielo</text>
+      <text x="585" y="391">· corpi con volume e peso</text>
+      <text x="585" y="439">· emozioni: pianto, rabbia,</text>
+      <text x="585" y="467">  stupore</text>
+      <text x="585" y="515">· figure di spalle: siamo</text>
+      <text x="585" y="543">  dentro la scena</text>
+      <text x="585" y="591">· un momento preciso di</text>
+      <text x="585" y="619">  una storia</text>
+      <text x="585" y="680" font-style="italic">un teatro della vita</text>
+    </g>
+  </g>
+
+  <rect x="60" y="755" width="960" height="330" rx="18" fill="#f1ead9"/>
+  <text x="90" y="803" font-size="28" font-weight="bold" fill="#1f1b16">Cappella degli Scrovegni, Padova (1303-1305)</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="90" y="848">· la paga Enrico Scrovegni, figlio di un usuraio</text>
+    <text x="90" y="876">  che Dante mette all'Inferno</text>
+    <text x="90" y="916">· volta blu stellata e storie di Maria e Gesù</text>
+    <text x="90" y="956">· il Bacio di Giuda · il Compianto con gli angeli</text>
+    <text x="90" y="996">· la cometa di Halley nell'Adorazione dei Magi</text>
+    <text x="90" y="1036">· Enrico offre la cappella nel Giudizio universale</text>
+  </g>
+
+  <rect x="60" y="1110" width="960" height="195" rx="18" fill="#1f1b16"/>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#fbf7ef">
+    <text x="90" y="1158"><tspan font-weight="bold">Leggende (Vasari):</tspan> la pecora disegnata sul sasso,</text>
+    <text x="90" y="1194">la mosca dipinta per Cimabue, la «O» perfetta</text>
+    <text x="90" y="1240"><tspan font-weight="bold">A Firenze:</tspan> il campanile del Duomo (dal 1334)</text>
+    <text x="90" y="1276"><tspan font-weight="bold">Nello spazio:</tspan> la sonda Giotto verso la cometa (1986)</text>
+  </g>
+</svg>

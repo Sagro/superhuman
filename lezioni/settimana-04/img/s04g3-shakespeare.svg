@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" font-family="Georgia, 'DejaVu Serif', serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="60" y="88" font-size="46" font-weight="bold" fill="#1f1b16">Tre tragedie di Shakespeare</text>
+  <text x="60" y="132" font-size="25" fill="#6f665a" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">L'amore, il dubbio, l'ambizione</text>
+
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+    <rect x="60" y="165" width="960" height="270" rx="18" fill="#9a3b1b"/>
+    <text x="90" y="215" font-size="32" font-weight="bold" fill="#fff" font-family="Georgia, 'DejaVu Serif', serif">Romeo e Giulietta</text>
+    <text x="90" y="250" font-size="20" fill="#fff">Verona · tema: l'amore contro l'odio delle famiglie</text>
+    <text x="90" y="292" font-size="20" fill="#fff">Montecchi contro Capuleti · nozze segrete · Tebaldo ucciso</text>
+    <text x="90" y="322" font-size="20" fill="#fff">la pozione · il messaggio che non arriva · due morti in 4 giorni</text>
+    <text x="90" y="372" font-size="21" fill="#fff" font-style="italic">«Che cos'è un nome? Ciò che chiamiamo rosa…»</text>
+    <text x="90" y="408" font-size="19" fill="#f3d9cc">wherefore = perché, non «dove»</text>
+
+    <rect x="60" y="455" width="960" height="270" rx="18" fill="#2e5f9a"/>
+    <text x="90" y="505" font-size="32" font-weight="bold" fill="#fff" font-family="Georgia, 'DejaVu Serif', serif">Amleto</text>
+    <text x="90" y="540" font-size="20" fill="#fff">Elsinore, Danimarca · tema: il dubbio che paralizza</text>
+    <text x="90" y="582" font-size="20" fill="#fff">lo spettro del padre · lo zio assassino · la finta pazzia</text>
+    <text x="90" y="612" font-size="20" fill="#fff">«la trappola per topi» · Ofelia annega · muoiono quasi tutti</text>
+    <text x="90" y="662" font-size="21" fill="#fff" font-style="italic">«Essere o non essere, questo è il problema»</text>
+    <text x="90" y="698" font-size="19" fill="#d6e3f1">e il teschio di Yorick, in un'altra scena</text>
+
+    <rect x="60" y="745" width="960" height="270" rx="18" fill="#3b3631"/>
+    <text x="90" y="795" font-size="32" font-weight="bold" fill="#fff" font-family="Georgia, 'DejaVu Serif', serif">Macbeth («l'opera scozzese»)</text>
+    <text x="90" y="830" font-size="20" fill="#fff">Scozia · tema: l'ambizione che divora</text>
+    <text x="90" y="872" font-size="20" fill="#fff">le tre streghe · Lady Macbeth · il re ucciso nel sonno</text>
+    <text x="90" y="902" font-size="20" fill="#fff">il bosco di Birnam che cammina · Macduff «non nato da donna»</text>
+    <text x="90" y="952" font-size="21" fill="#fff" font-style="italic">«Via, macchia maledetta!»</text>
+    <text x="90" y="988" font-size="19" fill="#d8cfbf">la vita: «piena di rumore e di furore, non significa nulla»</text>
+  </g>
+
+  <rect x="60" y="1040" width="960" height="265" rx="18" fill="#f1ead9"/>
+  <text x="90" y="1088" font-size="28" font-weight="bold" fill="#1f1b16">William Shakespeare (1564-1616)</text>
+  <g font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#1f1b16">
+    <text x="90" y="1130">Stratford-upon-Avon · figlio di un guantaio · niente università</text>
+    <text x="90" y="1166">circa 37 opere teatrali e 154 sonetti · attore e socio del Globe</text>
+    <text x="90" y="1202">nel teatro le donne erano interpretate da ragazzi</text>
+    <text x="90" y="1238">1613: il Globe brucia · 1616: muore il 23 aprile</text>
+    <text x="90" y="1274" font-weight="bold">1623: il First Folio salva 18 opere mai stampate</text>
+  </g>
+</svg>
