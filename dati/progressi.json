@@ -3,9 +3,8 @@
  "ultimo_invio": null,
  "lezioni": {},
  "diagnostica": {
-  "quando": "2026-12-12 17:30",
+  "quando": "2026-12-12 18:35",
   "errori": [
-   "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>",
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>",
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
