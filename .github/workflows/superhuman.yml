@@ -17,6 +17,10 @@ on:
         description: "Segna una lezione come fatta dal sito, con voto facoltativo (es. s01g1:4)"
         type: string
         default: ""
+      ripasso:
+        description: "Esiti di flashcard e quiz fatti sul sito (lo compila il sito)"
+        type: string
+        default: ""
       automatico:
         description: "Avvio periodico da cron-job.org: ripubblica il sito solo se qualcosa è cambiato"
         type: boolean
@@ -52,11 +56,13 @@ jobs:
           INVIA_ORA: ${{ inputs.invia_ora }}
           LEZIONE: ${{ inputs.lezione }}
           SEGNA: ${{ inputs.segna }}
+          RIPASSO: ${{ inputs.ripasso }}
         run: |
           ARGS="--ascolta 150"
           if [ "$INVIA_ORA" = "true" ]; then ARGS="$ARGS --forza"; fi
           if [[ "$LEZIONE" =~ ^s[0-9]{2}g[1-7]$ ]]; then ARGS="$ARGS --id $LEZIONE"; fi
           if [[ "$SEGNA" =~ ^s[0-9]{2}g[1-7](:[1-5])?$ ]]; then ARGS="$ARGS --segna $SEGNA"; fi
+          if [[ ${#RIPASSO} -le 6000 && "$RIPASSO" =~ ^[a-z0-9:=,\;-]+$ ]]; then ARGS="$ARGS --ripasso $RIPASSO"; fi
           python scripts/invia_telegram.py $ARGS
       - name: Salva i progressi
         if: always() && steps.invio.outputs.changed == 'true'

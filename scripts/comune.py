@@ -110,6 +110,49 @@ def estrai_flashcard(corpo: str):
     return carte
 
 
+INTERVALLI = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}  # giorni prima di rivedere una carta, per scatola (Leitner)
+
+
+def carica_flashcard(programma=None, file_lezioni=None):
+    """Tutte le flashcard (lezioni + parole del giorno) con id stabili, uguali per sito e bot."""
+    programma = programma or carica_programma()
+    file_lezioni = file_lezioni if file_lezioni is not None else mappa_lezioni()
+    carte = []
+    for l in programma["lezioni"]:
+        path = file_lezioni.get(l["id"])
+        if not path:
+            continue
+        _, corpo = leggi_lezione(path)
+        for i, (d, r) in enumerate(estrai_flashcard(corpo), 1):
+            carte.append({"id": f"{l['id']}-{i}", "lezione": l["id"], "data": l["data"], "area": l["area"], "d": d, "r": r})
+    date_ = {l["id"]: l["data"] for l in programma["lezioni"]}
+    for p in carica_parole().values():
+        if p["id"] in date_:
+            carte.append({"id": f"parola-{p['id']}", "lezione": p["id"], "data": date_[p["id"]], "area": "parole",
+                          "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"]})
+    return carte
+
+
+def aggiorna_carta(progressi, id_carta, sapevo, oggi):
+    """Leitner: se la sapevi sale di scatola, altrimenti torna alla prima."""
+    carte = progressi.setdefault("carte", {})
+    box = min(carte.get(id_carta, {}).get("box", 0) + 1, 5) if sapevo else 1
+    carte[id_carta] = {"box": box, "due": (oggi + timedelta(days=INTERVALLI[box])).isoformat()}
+    return box
+
+
+def carta_dovuta(progressi, carta, oggi):
+    s = progressi.get("carte", {}).get(carta["id"])
+    return carta["data"] <= oggi.isoformat() and (not s or s["due"] <= oggi.isoformat())
+
+
+def registra_quiz(progressi, id_domanda, esatta, oggi):
+    s = progressi.setdefault("quiz", {}).setdefault(id_domanda, {})
+    s["giuste" if esatta else "sbagliate"] = s.get("giuste" if esatta else "sbagliate", 0) + 1
+    s["ultimo_esito"] = esatta
+    s["ultima"] = oggi.isoformat()
+
+
 def carica_progressi():
     if PROGRESSI.exists():
         return json.loads(PROGRESSI.read_text(encoding="utf-8"))

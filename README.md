@@ -28,7 +28,8 @@ Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Te
 ## Come funziona
 - Ogni 5 minuti GitHub Actions resta in ascolto per 2 minuti e mezzo: risponde a pulsanti e comandi e, dopo le 07:00 (`config.json`), invia la lezione del giorno una sola volta.
 - **Segnare le lezioni dal sito**: in fondo a ogni lezione ci sono i pulsanti del voto. La prima volta il sito chiede di collegare il dispositivo con il token GitHub (lo stesso di cron-job.org, con il permesso Actions in lettura e scrittura); resta salvato solo su quel dispositivo. Sito e Telegram scrivono nello stesso registro dei progressi.
-- Comandi del bot: `/oggi` (lezione di oggi), `/lezione s01g1` (lezione a scelta), `/parola` (parola del giorno, o `/parola s01g1`), `/quiz` (3 domande di ripasso), `/stato` (progressi). Di solito risponde in pochi secondi, al massimo in qualche minuto.
+- **Ripasso condiviso**: flashcard (a scatole, 1-3-7-14-30 giorni) e quiz sono gli stessi sul sito (sezione Ripasso, schede Flashcard e Quiz) e su Telegram (la sera, oppure con `/ripasso` e `/quiz`). Lo stato sta in `dati/progressi.json` (`carte`, `quiz`); le risposte date sul sito arrivano al bot a lotti e lui le conferma in chat. Se fai il quiz sul sito, la sera il bot non lo rimanda.
+- Comandi del bot: `/oggi` (lezione di oggi), `/lezione s01g1` (lezione a scelta), `/parola` (parola del giorno, o `/parola s01g1`), `/quiz` (3 domande di ripasso), `/ripasso` (le flashcard in scadenza), `/stato` (progressi). Di solito risponde in pochi secondi, al massimo in qualche minuto.
 - Le lezioni sono file Markdown in `lezioni/`. Per aggiungerne: generale con Claude o con [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) e fai push.
 
 ## Comandi utili in locale

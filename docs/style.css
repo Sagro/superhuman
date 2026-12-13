@@ -145,3 +145,13 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .token-form { margin-top: 12px; }
 .token-form p { font-size: 14px; margin: 0 0 8px; }
 .token-form input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 8px; font-size: 15px; }
+
+/* quiz */
+.domanda { font: 600 19px/1.45 var(--serif); margin: 0 0 14px; }
+.opzioni { display: grid; gap: 8px; }
+.opzione { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line, #e4dccd); background: var(--soft); color: var(--ink); font: 15.5px/1.4 var(--sans); cursor: pointer; }
+.opzione.giusta { background: #e3f1e8; border-color: #2f6f4f; color: #1d4a33; font-weight: 600; }
+.opzione.sbagliata { background: #f7e3dc; border-color: #9a3b1b; color: #6e2812; }
+.opzione.spenta { opacity: .55; }
+.opzione:disabled { cursor: default; }
+.spiega { margin: 14px 0 12px; font-size: 15px; }

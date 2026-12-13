@@ -11,8 +11,8 @@ import subprocess
 
 import audio
 
-from comune import (ROOT, carica_config, carica_parole, carica_programma, carica_progressi,
-                    estrai_flashcard, leggi_lezione, mappa_lezioni)
+from comune import (ROOT, carica_config, carica_flashcard, carica_parole, carica_programma, carica_progressi,
+                    carica_quiz, leggi_lezione, mappa_lezioni)
 
 SITE = ROOT / "_site"
 
@@ -46,7 +46,7 @@ def main():
     programma = carica_programma()
     file_lezioni = mappa_lezioni()
     audio_pronti = audio.genera(SITE / "audio")
-    indice, flashcard, ricerca = [], [], {}
+    indice, ricerca = [], {}
 
     for l in programma["lezioni"]:
         voce = dict(l)
@@ -58,19 +58,14 @@ def main():
             voce["titolo"] = meta.get("titolo", l["titolo"])
             voce["audio"] = audio_pronti.get(l["id"])
             ricerca[l["id"]] = testo_semplice(corpo)
-            for d, r in estrai_flashcard(corpo):
-                flashcard.append({"id": f"{l['id']}-{len([f for f in flashcard if f['lezione'] == l['id']]) + 1}",
-                                  "lezione": l["id"], "data": l["data"], "area": l["area"], "d": d, "r": r})
         else:
             voce["file"] = None
         indice.append(voce)
 
-    # parole del giorno: un file per la dashboard e una flashcard ciascuna
     date = {l["id"]: l["data"] for l in programma["lezioni"]}
     parole = [dict(p, data=date[p["id"]]) for p in carica_parole().values() if p["id"] in date]
-    for p in parole:
-        flashcard.append({"id": f"parola-{p['id']}", "lezione": p["id"], "data": p["data"], "area": "parole",
-                          "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"]})
+    flashcard = carica_flashcard(programma, file_lezioni)  # stessi id usati dal bot
+    quiz = [dict(q, data=date[q["lezione"]]) for q in carica_quiz() if q["lezione"] in date]
 
     def scrivi(nome, dati):
         (SITE / "dati" / nome).write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
@@ -82,7 +77,12 @@ def main():
     for nome in ("linea-tempo.json", "luoghi.json"):
         f = ROOT / "dati" / nome
         scrivi(nome, json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])
-    scrivi("progressi.json", carica_progressi()["lezioni"])
+    scrivi("quiz.json", quiz)
+    progressi = carica_progressi()
+    scrivi("progressi.json", progressi["lezioni"])
+    # ripasso condiviso con Telegram: scatole delle flashcard ed esiti del quiz
+    scrivi("ripasso.json", {"carte": progressi.get("carte", {}), "quiz": progressi.get("quiz", {}),
+                            "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", [])})
     scrivi("config.json", carica_config())
 
     with open(SITE / "dati" / "flashcard.csv", "w", encoding="utf-8", newline="") as f:

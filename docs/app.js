@@ -357,40 +357,150 @@ function vistaProgressi() {
       : `Non collegato: le lezioni si possono segnare su Telegram, oppure dal sito collegando il dispositivo.${formToken()}`}</div>`;
 }
 
-// ---------- ripasso (Leitner, salvato su questo dispositivo) ----------
-const memoria = () => JSON.parse(localStorage.getItem("sh-carte") || "{}");
+// ---------- ripasso condiviso con Telegram (flashcard a scatole + quiz) ----------
+// Lo stato vero sta in progressi.json (pubblicato come dati/ripasso.json). Le risposte date qui
+// restano in "sh-rip" finché il bot non le ha registrate: vengono inviate a lotti con l'input
+// "ripasso" del workflow, e il lotto sparisce quando ripasso.json lo elenca tra quelli applicati.
+const CHIAVE_RIP = "sh-rip";
+const ripLocale = () => JSON.parse(localStorage.getItem(CHIAVE_RIP) || "[]");   // [{lotto, t: "c"|"q", id, e}]
+const salvaRip = v => localStorage.setItem(CHIAVE_RIP, JSON.stringify(v));
+function pulisciRip() {
+  const fatti = new Set(S.rip.lotti || []);
+  salvaRip(ripLocale().filter(r => !r.lotto || !fatti.has(r.lotto)));
+}
+function statoRipasso() {               // stato del server + risposte non ancora registrate, in ordine
+  const carte = structuredClone(S.rip.carte || {}), quiz = structuredClone(S.rip.quiz || {});
+  for (const r of ripLocale()) {
+    if (r.t === "c") {
+      const box = r.e ? Math.min((carte[r.id]?.box || 0) + 1, 5) : 1;
+      carte[r.id] = { box, due: aggiungiGiorni(r.d, INTERVALLI[box]) };
+    } else {
+      const q = quiz[r.id] = quiz[r.id] || {};
+      q[r.e ? "giuste" : "sbagliate"] = (q[r.e ? "giuste" : "sbagliate"] || 0) + 1;
+      Object.assign(q, { ultimo_esito: !!r.e, ultima: r.d });
+    }
+  }
+  return { carte, quiz };
+}
+function registraRip(t, id, e) { salvaRip([...ripLocale(), { t, id, e: e ? 1 : 0, d: OGGI }]); }
+let invioRip = "";
+async function inviaRipasso() {
+  const token = localStorage.getItem(CHIAVE_TOKEN);
+  const daInviare = ripLocale().filter(r => !r.lotto);
+  if (!token || !daInviare.length || invioRip === "invio") return;
+  const lotto = Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
+  const parte = t => daInviare.filter(r => r.t === t).map(r => `${r.id}:${r.e}`).join(",");
+  const testo = [`lotto=${lotto}`, parte("c") && `carte=${parte("c")}`, parte("q") && `quiz=${parte("q")}`].filter(Boolean).join(";");
+  invioRip = "invio";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: JSON.stringify({ ref: "main", inputs: { ripasso: testo } }), keepalive: true,
+    });
+    if (r.status === 204) {
+      let k = daInviare.length;   // le prime k senza lotto sono quelle inviate (le nuove si aggiungono in coda)
+      salvaRip(ripLocale().map(x => !x.lotto && k-- > 0 ? { ...x, lotto } : x));
+      invioRip = "ok";
+    } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); invioRip = "token-errato"; }
+    else invioRip = `errore ${r.status}`;
+  } catch { invioRip = "rete"; }
+  if (/^#\/(ripasso|quiz)/.test(location.hash)) render();
+}
+function boxSincro() {
+  const loc = ripLocale(), nonInviate = loc.filter(r => !r.lotto).length, inAttesa = loc.filter(r => r.lotto).length;
+  const token = localStorage.getItem(CHIAVE_TOKEN);
+  let msg;
+  if (invioRip === "invio") msg = "Invio a Telegram in corso…";
+  else if (invioRip === "token-errato") msg = "Il token non è valido o è scaduto: collegalo di nuovo.";
+  else if (invioRip === "rete") msg = "Non riesco a contattare GitHub: riprovo alla prossima occasione.";
+  else if (invioRip.startsWith("errore")) msg = `GitHub ha risposto con l'${invioRip}.`;
+  else if (nonInviate && token) msg = `${nonInviate} risposte da inviare.`;
+  else if (nonInviate) msg = `${nonInviate} risposte salvate solo qui: collega il dispositivo per condividerle con Telegram.`;
+  else if (inAttesa) msg = "✅ Inviate: tra qualche minuto le registra il bot e te lo conferma su Telegram.";
+  else msg = "Ripasso condiviso con Telegram: le carte e le domande sono le stesse, e i progressi pure.";
+  return `<p class="muted center" style="font-size:13px">${msg}${nonInviate && token && invioRip !== "invio" ? ` <button class="btn ghost" data-invia-rip>Invia ora</button>` : ""}</p>
+    ${nonInviate && !token || invioRip === "token-errato" ? formToken() : ""}`;
+}
+const schedeRipasso = attiva => `<h1>Ripasso</h1><div class="seg">
+  <a href="#/ripasso" class="${attiva === "ripasso" ? "on" : ""}">🃏 Flashcard</a>
+  <a href="#/quiz" class="${attiva === "quiz" ? "on" : ""}">🧠 Quiz</a></div>`;
+
 const carteInScadenza = () => {
-  const m = memoria();
-  return S.cards.filter(c => c.data <= OGGI && (!m[c.id] || m[c.id].due <= OGGI));
+  const { carte } = statoRipasso();
+  return S.cards.filter(c => c.data <= OGGI && (!carte[c.id] || carte[c.id].due <= OGGI));
 };
 let coda = [], mostra = false;
 function vistaRipasso() {
   if (!coda.length) coda = carteInScadenza().sort(() => Math.random() - 0.5);
-  const m = memoria();
-  const imparate = S.cards.filter(c => (m[c.id]?.box || 0) >= 4).length;
-  const intro = `<h1>Ripasso</h1><p class="muted">${coda.length} da ripassare · ${imparate} imparate su ${S.cards.filter(c => c.data <= OGGI).length} disponibili</p>`;
-  const anki = `<p class="muted center" style="font-size:13px">Preferisci Anki? <a href="dati/flashcard.csv" download>Scarica il CSV</a> (separatore ;). Il ripasso qui è salvato su questo dispositivo.</p>`;
-  if (!coda.length) return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Torna domani: le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni).</p></div>${anki}`;
+  const { carte } = statoRipasso();
+  const imparate = S.cards.filter(c => (carte[c.id]?.box || 0) >= 4).length;
+  const intro = `${schedeRipasso("ripasso")}<p class="muted">${coda.length} da ripassare · ${imparate} imparate su ${S.cards.filter(c => c.data <= OGGI).length} disponibili</p>`;
+  const anki = `<p class="muted center" style="font-size:13px">Preferisci Anki? <a href="dati/flashcard.csv" download>Scarica il CSV</a> (separatore ;).</p>`;
+  if (!coda.length) {
+    inviaRipasso();
+    return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni). La sera le trovi anche su Telegram.</p></div>${boxSincro()}${anki}`;
+  }
   const c = coda[0];
   return `${intro}<div class="card flash"><small>${esc(S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
     <div class="q">${inline(c.d)}</div>${mostra ? `<div class="a">${inline(c.r)}</div>` : ""}</div>
     ${mostra ? `<div class="answers"><button class="btn no" data-esito="0">Non la sapevo</button><button class="btn yes" data-esito="1">La sapevo</button></div>`
-      : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${anki}`;
+      : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${boxSincro()}${anki}`;
 }
 function rispondi(sapevo) {
-  const c = coda.shift(), m = memoria();
-  const box = sapevo ? Math.min((m[c.id]?.box || 0) + 1, 5) : 1;
-  m[c.id] = { box, due: aggiungiGiorni(OGGI, INTERVALLI[box]) };
+  const c = coda.shift();
+  registraRip("c", c.id, sapevo);
   if (!sapevo) coda.push(c); // la ripeti in fondo alla sessione
-  localStorage.setItem("sh-carte", JSON.stringify(m));
   mostra = false;
+}
+
+// quiz: stesse domande e stessa scelta del quiz serale su Telegram
+let giro = null;   // { domande: [{q, opzioni}], i, scelta, giuste }
+function nuovoGiro() {
+  const { quiz } = statoRipasso();
+  const pronte = S.quiz.filter(q => q.data <= OGGI).sort(() => Math.random() - 0.5);
+  const priorita = q => { const s = quiz[q.id]; return !s ? "0" : (s.ultimo_esito === false ? "1" : "2") + (s.ultima || ""); };
+  const domande = pronte.sort((a, b) => priorita(a).localeCompare(priorita(b))).slice(0, 5)
+    .map(q => ({ q, opzioni: [q.giusta, ...q.sbagliate].sort(() => Math.random() - 0.5) }));
+  giro = { domande, i: 0, scelta: null, giuste: 0 };
+}
+function vistaQuiz() {
+  if (!giro) nuovoGiro();
+  const intro = schedeRipasso("quiz");
+  const fattoOggi = S.rip.ultimo_quiz === OGGI || ripLocale().some(r => r.t === "q" && r.d === OGGI);
+  if (!giro.domande.length) return `${intro}<div class="card"><p class="muted">Il quiz usa le lezioni già arrivate: le prime domande compaiono dal primo giorno del percorso.</p></div>`;
+  if (giro.i >= giro.domande.length) {
+    inviaRipasso();
+    return `${intro}<div class="card flash"><div class="q">${giro.giuste} su ${giro.domande.length} 🎯</div>
+      <p class="muted">Le domande sbagliate tornano per prime al prossimo giro, qui o su Telegram.</p>
+      <button class="btn" data-nuovo-giro>Un altro giro</button></div>${boxSincro()}`;
+  }
+  const { q, opzioni } = giro.domande[giro.i];
+  const risposto = giro.scelta !== null;
+  const bottoni = opzioni.map((o, n) => {
+    const cls = !risposto ? "" : o === q.giusta ? " giusta" : n === giro.scelta ? " sbagliata" : " spenta";
+    return `<button class="opzione${cls}" data-opzione="${n}" ${risposto ? "disabled" : ""}>${esc(o)}</button>`;
+  }).join("");
+  const nota = !fattoOggi && giro.i === 0 && !risposto
+    ? `<p class="muted" style="font-size:13px">Se lo fai qui, stasera il bot non ti manda il quiz: è lo stesso ripasso.</p>` : "";
+  return `${intro}<p class="muted">Domanda ${giro.i + 1} di ${giro.domande.length} · <a href="#/lezione/${q.lezione}">dalla lezione</a></p>
+    <div class="card"><p class="domanda">${esc(q.domanda)}</p><div class="opzioni">${bottoni}</div>
+    ${risposto ? `<p class="spiega">${opzioni[giro.scelta] === q.giusta ? "✅ Giusto." : "❌ Era: <b>" + esc(q.giusta) + "</b>."} ${esc(q.spiegazione || "")}</p>
+      <button class="btn" style="width:100%" data-avanti>${giro.i + 1 < giro.domande.length ? "Avanti" : "Vedi il risultato"}</button>` : ""}</div>${nota}${boxSincro()}`;
+}
+function scegliOpzione(n) {
+  const { q, opzioni } = giro.domande[giro.i];
+  giro.scelta = n;
+  const giusta = opzioni[n] === q.giusta;
+  if (giusta) giro.giuste++;
+  registraRip("q", q.id, giusta);
 }
 
 // ---------- router ----------
 async function render() {
   const [, vista = "oggi", arg] = (location.hash || "#/oggi").split("/");
-  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : vista)));
-  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, tempo: vistaTempo, mappa: vistaMappa };
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : vista === "quiz" ? "ripasso" : vista)));
+  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, quiz: vistaQuiz, tempo: vistaTempo, mappa: vistaMappa };
   try {
     $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : await (viste[vista] || vistaOggi)();
     if (vista === "mappa") disegnaMappa();
@@ -409,11 +519,15 @@ $app.addEventListener("click", e => {
   if (t.dataset.segna) { const [id, v] = t.dataset.segna.split(":"); segna(id, v ? +v : 0); }
   if (t.hasAttribute("data-salva-token")) {
     const v = (document.getElementById("token")?.value || "").trim();
-    if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; render(); }
+    if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; invioRip = ""; render(); inviaRipasso(); }
   }
   if (t.hasAttribute("data-scollega")) { localStorage.removeItem(CHIAVE_TOKEN); render(); }
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
+  if (t.dataset.opzione) { scegliOpzione(+t.dataset.opzione); render(); }
+  if (t.hasAttribute("data-avanti")) { giro.i++; giro.scelta = null; render(); }
+  if (t.hasAttribute("data-nuovo-giro")) { nuovoGiro(); render(); }
+  if (t.hasAttribute("data-invia-rip")) { invioRip = ""; inviaRipasso(); }
 });
 $app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("spoiler")) e.target.classList.toggle("open"); });
 $app.addEventListener("input", async e => {
@@ -422,13 +536,19 @@ $app.addEventListener("input", async e => {
   const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
   document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
 });
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; if (location.hash !== "#/quiz") giro = null; inviaRipasso(); render(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) inviaRipasso(); });   // app chiusa a metà ripasso
 
 (async () => {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-  const [indice, prog, cards, parole, config] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
-    get("dati/flashcard.json"), get("dati/parole.json").catch(() => []), get("dati/config.json").catch(() => ({}))]);
-  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, parole: Object.fromEntries(parole.map(p => [p.id, p])) });
+  const [indice, prog, cards, parole, config, quiz, rip] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
+    get("dati/flashcard.json"), get("dati/parole.json").catch(() => []), get("dati/config.json").catch(() => ({})),
+    get("dati/quiz.json").catch(() => []), get("dati/ripasso.json").catch(() => ({}))]);
+  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, quiz, rip,
+    parole: Object.fromEntries(parole.map(p => [p.id, p])) });
+  localStorage.removeItem("sh-carte");   // vecchio ripasso solo locale, sostituito da quello condiviso
   unisciSegnate();
+  pulisciRip();
+  inviaRipasso();                        // risposte rimaste in sospeso dall'ultima volta
   render();
 })();

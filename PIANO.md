@@ -11,12 +11,12 @@ Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e roma
 ## Il metodo
 1. **Poco ma ogni giorno**: una lezione da 10-15 minuti di lettura, su un solo tema.
 2. **La parola del giorno**: ogni mattina, prima della lezione, una parola poco comune dell'italiano con significato, origine, esempio e curiosità. Le parole stanno in `dati/parole.json` e diventano anche flashcard.
-3. **Quiz della sera**: alle 20:30 il bot manda 3 domande a scelta multipla sulle lezioni e sulle parole già viste. Prima quelle mai fatte, poi quelle sbagliate. Orario e numero si cambiano in `config.json` (`ora_quiz`, `domande_quiz`).
+3. **Quiz della sera**: alle 20:30 il bot manda 3 domande a scelta multipla sulle lezioni e sulle parole già viste. Prima quelle mai fatte, poi quelle sbagliate. Insieme arrivano le flashcard in scadenza, con la risposta nascosta e i pulsanti «La sapevo / Non la sapevo». Orario e numero si cambiano in `config.json` (`ora_quiz`, `domande_quiz`, `carte_ripasso`). Quiz e flashcard si possono fare anche sul sito: è lo stesso ripasso.
 4. **Lezione in audio**: con la lezione arriva anche la versione da ascoltare, letta da una voce sintetica (edge-tts, gratuita). È anche nella dashboard, per tutte le lezioni. La voce si cambia in `config.json` (`voce_audio`, ad esempio `it-IT-IsabellaNeural`).
 5. **Promemoria**: alle 21:00, se la lezione del giorno non è segnata come fatta, il bot te lo ricorda con i pulsanti e i giorni di fila che stai per perdere (`ora_promemoria` in `config.json`).
 6. **La domanda per la cena**: in fondo a ogni lezione una domanda aperta su cui prendere posizione, da discutere con qualcuno.
 7. **Linea del tempo e mappa**: nella dashboard (scheda *Esplora*) le date delle lezioni già viste su un'unica cronologia (`dati/linea-tempo.json`) e i luoghi su una mappa (`dati/luoghi.json`).
-8. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard, 5-10 minuti al giorno. Il CSV per Anki è in `dati/flashcard.csv`.
+8. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard o su Telegram (`/ripasso`), 5-10 minuti al giorno; i progressi sono condivisi. Il CSV per Anki è in `dati/flashcard.csv`.
 9. **Tecnica di Feynman**: a fine lezione spiega l'argomento **a voce in 2 minuti**, come a un amico. È anche allenamento alla dialettica.
 10. **Collegamenti**: ogni lezione rimanda ad altre. Le cose collegate si ricordano.
 11. **Frasi spendibili**: ogni lezione chiude con 2-3 idee o citazioni da usare in conversazione.
