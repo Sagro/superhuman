@@ -3,7 +3,7 @@
  "ultimo_invio": null,
  "lezioni": {},
  "diagnostica": {
-  "quando": "2026-12-13 19:45",
+  "quando": "2026-12-13 20:00",
   "errori": [
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
@@ -12,7 +12,7 @@
  "ultimo_quiz": "2026-12-12",
  "storico": {
   "2026-12-13": {
-   "errori": 5
+   "errori": 6
   }
  }
 }
