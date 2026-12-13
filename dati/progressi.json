@@ -3,11 +3,16 @@
  "ultimo_invio": null,
  "lezioni": {},
  "diagnostica": {
-  "quando": "2026-12-13 16:05",
+  "quando": "2026-12-13 17:10",
   "errori": [
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
   "messaggi_da_altre_chat": 0
  },
- "ultimo_quiz": "2026-12-12"
+ "ultimo_quiz": "2026-12-12",
+ "storico": {
+  "2026-12-13": {
+   "errori": 1
+  }
+ }
 }
