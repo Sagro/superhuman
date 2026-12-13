@@ -17,7 +17,7 @@ Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e roma
 6. **La domanda per la cena**: in fondo a ogni lezione una domanda aperta su cui prendere posizione, da discutere con qualcuno.
 7. **Linea del tempo e mappa**: nella dashboard (scheda *Esplora*) le date delle lezioni già viste su un'unica cronologia (`dati/linea-tempo.json`) e i luoghi su una mappa (`dati/luoghi.json`).
 8. **Ripasso attivo**: le flashcard nella sezione *Ripasso* della dashboard o su Telegram (`/ripasso`), 5-10 minuti al giorno; i progressi sono condivisi. Il CSV per Anki è in `dati/flashcard.csv`.
-9. **Tecnica di Feynman**: a fine lezione spiega l'argomento **a voce in 2 minuti**, come a un amico. È anche allenamento alla dialettica.
+9. **Tecnica di Feynman**: a fine lezione spiega l'argomento **a voce in 2 minuti**, come a un amico. È anche allenamento alla dialettica. Manda il vocale al bot (o scrivigli le tue tre righe): diventa un appunto della lezione, visibile anche sul sito. La domenica sera arriva il bilancio della settimana.
 10. **Collegamenti**: ogni lezione rimanda ad altre. Le cose collegate si ricordano.
 11. **Frasi spendibili**: ogni lezione chiude con 2-3 idee o citazioni da usare in conversazione.
 
@@ -43,7 +43,7 @@ Filosofia · Storia d'Italia e politica · Letteratura · Mitologia greca e roma
 ## Come funziona il sistema
 - Ogni mattina alle **07:00** il bot Telegram ti manda la lezione del giorno. Sotto ci sono i pulsanti **✅ Fatta** e il voto **1-5** su quanto l'hai capita.
 - Il sistema registra i pulsanti entro pochi minuti e la dashboard li mostra su telefono e PC.
-- La **dashboard** (GitHub Pages) ha cinque sezioni: Oggi, Calendario, Archivio, Progressi e Ripasso.
+- La **dashboard** (GitHub Pages) ha sei sezioni: Oggi, Calendario, Archivio, Esplora, Progressi e Ripasso (flashcard e quiz). Si può installare sul telefono e funziona anche senza rete.
 - Le lezioni sono file Markdown in `lezioni/` e restano tue anche senza Claude.
 - Se le lezioni finiscono, il bot ti avvisa. Puoi generarne altre con Claude o, in mancanza, con il prompt di [PROMPT-LEZIONE.md](PROMPT-LEZIONE.md) in qualsiasi chatbot.
 

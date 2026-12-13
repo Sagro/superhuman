@@ -17,6 +17,10 @@ on:
         description: "Segna una lezione come fatta dal sito, con voto facoltativo (es. s01g1:4)"
         type: string
         default: ""
+      appunto:
+        description: "Appunto scritto sul sito, nel formato s01g1|testo (lo compila il sito)"
+        type: string
+        default: ""
       ripasso:
         description: "Esiti di flashcard e quiz fatti sul sito (lo compila il sito)"
         type: string
@@ -29,6 +33,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read      # per controllare che cron-job.org stia avviando il bot
   contents: write
   pages: write
   id-token: write
@@ -57,6 +62,9 @@ jobs:
           LEZIONE: ${{ inputs.lezione }}
           SEGNA: ${{ inputs.segna }}
           RIPASSO: ${{ inputs.ripasso }}
+          APPUNTO: ${{ inputs.appunto }}
+          EVENTO: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           ARGS="--ascolta 150"
           if [ "$INVIA_ORA" = "true" ]; then ARGS="$ARGS --forza"; fi
@@ -69,7 +77,7 @@ jobs:
         run: |
           git config user.name "superhuman-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati/progressi.json
+          git add -A dati/progressi.json appunti 2>/dev/null || git add dati/progressi.json   # appunti/: i vocali
           git commit -m "Aggiorna progressi"
           git pull --rebase
           git push

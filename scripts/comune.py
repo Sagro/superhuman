@@ -138,7 +138,26 @@ def aggiorna_carta(progressi, id_carta, sapevo, oggi):
     carte = progressi.setdefault("carte", {})
     box = min(carte.get(id_carta, {}).get("box", 0) + 1, 5) if sapevo else 1
     carte[id_carta] = {"box": box, "due": (oggi + timedelta(days=INTERVALLI[box])).isoformat()}
+    conta_giorno(progressi, oggi, "c", sapevo)
     return box
+
+
+def conta_giorno(progressi, oggi, tipo, ok):
+    """Registro giornaliero per il bilancio: {"2026-12-14": {"q": [giuste, totale], "c": [sapute, totale]}}."""
+    g = progressi.setdefault("storico", {}).setdefault(oggi.isoformat(), {}).setdefault(tipo, [0, 0])
+    g[0] += bool(ok)
+    g[1] += 1
+
+
+def aggiungi_appunto(progressi, id_lezione, oggi, testo=None, voce=None):
+    """Appunti personali per lezione: testo scritto o un vocale (percorso del file .ogg)."""
+    voce_ap = {"data": oggi.isoformat()}
+    if testo:
+        voce_ap["testo"] = testo.strip()[:3000]
+    if voce:
+        voce_ap["voce"] = voce
+    progressi.setdefault("appunti", {}).setdefault(id_lezione, []).append(voce_ap)
+    progressi["ultimo_appunto"] = id_lezione
 
 
 def carta_dovuta(progressi, carta, oggi):
@@ -151,6 +170,7 @@ def registra_quiz(progressi, id_domanda, esatta, oggi):
     s["giuste" if esatta else "sbagliate"] = s.get("giuste" if esatta else "sbagliate", 0) + 1
     s["ultimo_esito"] = esatta
     s["ultima"] = oggi.isoformat()
+    conta_giorno(progressi, oggi, "q", esatta)
 
 
 def carica_progressi():

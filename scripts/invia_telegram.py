@@ -6,6 +6,7 @@ Opzioni:
   --id s01g1   invia una lezione specifica (implica --forza)
   --prova      non contatta Telegram: stampa i messaggi a video
   --segna s01g1:4  segna una lezione come fatta dal sito (voto facoltativo) e lo conferma su Telegram
+  APPUNTO (variabile d'ambiente) "s01g1|testo"  appunto scritto sul sito
   --ripasso "carte=s01g1-2:1,parola-s01g1:0;quiz=s01g1-3:1"  esiti di flashcard e quiz fatti sul sito
 Scrive changed=true in $GITHUB_OUTPUT se progressi.json è cambiato.
 """
@@ -20,7 +21,7 @@ import time
 import urllib.error
 import urllib.request
 
-from comune import (ROOT, aggiorna_carta, carica_config, carica_flashcard, carica_parole, carica_programma,
+from comune import (ROOT, accorcia, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
                     carica_progressi, carica_quiz, carta_dovuta, id_del_giorno, leggi_lezione, mappa_lezioni,
                     ora_locale, registra_quiz, salva_progressi)
 
@@ -165,6 +166,16 @@ class Telegram:
         if not r.get("ok"):
             ERRORI.append(f"sendAudio {url[-30:]}: {r.get('description')}")
 
+    def scarica(self, file_id, dest):
+        """Scarica un file mandato in chat (es. un vocale) nel repository."""
+        r = self.chiama("getFile", file_id=file_id)
+        percorso = (r.get("result") or {}).get("file_path") if r.get("ok") else None
+        if not percorso:
+            raise RuntimeError(f"getFile: {r.get('description')}")
+        with urllib.request.urlopen(f"https://api.telegram.org/file/bot{self.token}/{percorso}", timeout=60) as f:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(f.read())
+
     def invia(self, testo, markup=None):
         params = {"chat_id": self.chat_id, "text": testo, "parse_mode": "HTML",
                   "disable_web_page_preview": True}
@@ -297,6 +308,201 @@ def applica_ripasso(tg, progressi, testo, oggi):
     return bool(pezzi)
 
 
+# ---------- Appunti, ricerca, bilancio ----------
+def lezione_appunto(testo, oggi, config):
+    """'s01g3 bla bla' -> ('s01g3', 'bla bla'); altrimenti la lezione di oggi."""
+    m = re.match(r"\s*(s\d\dg[1-7])\b[\s:,.-]*(.*)", testo or "", re.S | re.I)
+    if m:
+        return m.group(1).lower(), m.group(2)
+    return id_del_giorno(oggi, config["data_inizio"]), testo or ""
+
+
+def salva_appunto(tg, progressi, config, programma, oggi, testo=None, voice=None):
+    id_l, testo = lezione_appunto(testo, oggi, config)
+    if not id_l:
+        tg.invia("Il percorso non è ancora iniziato: per legare l'appunto a una lezione scrivi ad esempio "
+                 "<code>s01g1 le mie tre righe…</code>")
+        return False
+    if not testo.strip() and not voice:
+        tg.invia("Scrivi il testo dell'appunto dopo il codice della lezione, ad esempio <code>s01g1 Talete…</code>")
+        return False
+    percorso = None
+    if voice:
+        percorso = f"appunti/voce/{id_l}-{ora_locale(config.get('fuso_orario', 'Europe/Rome')).strftime('%Y%m%d-%H%M%S')}.ogg"
+        if not tg.prova:
+            tg.scarica(voice["file_id"], ROOT / percorso)
+    aggiungi_appunto(progressi, id_l, oggi, testo=testo, voce=percorso)
+    info = next((l for l in programma["lezioni"] if l["id"] == id_l), None)
+    d = int(voice.get("duration", 0)) if voice else 0
+    durata = f" ({d // 60}:{d % 60:02d})" if voice else ""
+    url = config.get("url_dashboard", "").rstrip("/")
+    link = f' · <a href="{url}/#/lezione/{id_l}">sul sito</a>' if url else ""
+    titolo = html.escape(info["titolo"] if info else id_l, quote=False)
+    tg.invia(f"📝 {'Vocale' if voice else 'Appunto'}{durata} salvato per <b>{titolo}</b>{link}.\n"
+             "Scritto per sbaglio? /annulla lo toglie.")
+    return True
+
+
+def annulla_appunto(tg, progressi):
+    id_l = progressi.get("ultimo_appunto")
+    lista = progressi.get("appunti", {}).get(id_l) or []
+    if not lista:
+        tg.invia("Non c'è nessun appunto recente da togliere.")
+        return False
+    tolto = lista.pop()
+    if not lista:
+        progressi["appunti"].pop(id_l)
+    if tolto.get("voce"):
+        (ROOT / tolto["voce"]).unlink(missing_ok=True)
+    progressi.pop("ultimo_appunto", None)
+    tg.invia(f"🗑️ Tolto l'ultimo appunto di <b>{id_l}</b>.")
+    return True
+
+
+def mostra_appunti(tg, progressi, id_l):
+    lista = progressi.get("appunti", {}).get(id_l) or []
+    if not lista:
+        tg.invia(f"Nessun appunto per {id_l}. Scrivimi le tue tre righe o mandami un vocale dopo la lezione.")
+        return
+    righe = [f"📝 <b>I tuoi appunti su {id_l}</b>"]
+    for a in lista:
+        righe.append(f"<i>{a['data']}</i> " + (inline(a["testo"]) if a.get("testo") else "")
+                     + (" 🎙️ vocale" if a.get("voce") else ""))
+    tg.invia("\n\n".join(righe)[:3900])
+
+
+def cerca(tg, parola, config, programma, file_lezioni, oggi):
+    q = parola.strip().lower()
+    if len(q) < 3:
+        tg.invia("Scrivi almeno tre lettere, ad esempio: /cerca Machiavelli")
+        return
+    prima_dell_inizio = oggi.isoformat() < config["data_inizio"]
+    arrivate = [l for l in programma["lezioni"] if l["id"] in file_lezioni and l["area"] != "ripasso"  # niente spoiler dei quiz
+                and (prima_dell_inizio or l["data"] <= oggi.isoformat())]
+    url = config.get("url_dashboard", "").rstrip("/")
+    trovate = []
+    for l in arrivate:
+        meta, corpo = leggi_lezione(file_lezioni[l["id"]])
+        testo = re.sub(r"!\[[^\]]*\]\([^)]*\)|[#*_>|]", "", corpo)
+        testo = re.sub(r"\s+", " ", testo)
+        n = testo.lower().count(q)
+        if not n:
+            continue
+        i = testo.lower().find(q)
+        a, b = max(0, i - 70), i + len(q) + 90
+        brano = (html.escape(testo[a:i], quote=False) + "<b>" + html.escape(testo[i:i + len(q)], quote=False)
+                 + "</b>" + html.escape(testo[i + len(q):b], quote=False))
+        titolo = html.escape(meta.get("titolo", l["titolo"]), quote=False)
+        link = f'<a href="{url}/#/lezione/{l["id"]}">{titolo}</a>' if url else titolo
+        trovate.append((n, f"• {link} ({l['id']}, {n} {'volta' if n == 1 else 'volte'})\n   …{brano}…"))
+    if not trovate:
+        tg.invia(f"Nessuna lezione arrivata finora parla di «{html.escape(parola)}».")
+        return
+    trovate.sort(key=lambda t: -t[0])
+    altre = f"\n\n…e altre {len(trovate) - 8}: cercale nell'Archivio del sito." if len(trovate) > 8 else ""
+    tg.invia(f"🔎 <b>{html.escape(parola)}</b> compare in {len(trovate)} lezioni:\n\n"
+             + "\n\n".join(t[1] for t in trovate[:8]) + altre)
+
+
+def invia_bilancio(tg, progressi, programma, config, oggi):
+    """Il riepilogo degli ultimi 7 giorni: lezioni, voti, quiz, flashcard, appunti e salute del sistema."""
+    from datetime import timedelta
+    giorni = [(oggi - timedelta(days=i)).isoformat() for i in range(7)]
+    sett = [l for l in programma["lezioni"] if l["data"] in giorni]
+    if not sett:
+        return False
+    n_sett = sett[-1]["settimana"]
+    lez = progressi["lezioni"]
+    da_fare = [l for l in sett if l["area"] != "ripasso"]
+    fatte = [l for l in da_fare if l["id"] in lez]
+    voti = [lez[l["id"]]["voto"] for l in fatte if "voto" in lez[l["id"]]]
+    storico = progressi.get("storico", {})
+
+    def somma(tipo):
+        v = [storico.get(g, {}).get(tipo, [0, 0]) for g in giorni]
+        return sum(x[0] for x in v), sum(x[1] for x in v)
+    qg, qt = somma("q")
+    cg, ct = somma("c")
+    imparate = sum(1 for c in progressi.get("carte", {}).values() if c["box"] >= 4)
+    appunti = [a for lista in progressi.get("appunti", {}).values() for a in lista if a["data"] in giorni]
+    vocali = sum(1 for a in appunti if a.get("voce"))
+    errori = sum(storico.get(g, {}).get("errori", 0) for g in giorni)
+
+    righe = [f"📊 <b>Il bilancio della settimana {n_sett}</b>", ""]
+    righe.append(f"📚 Lezioni: <b>{len(fatte)}/{len(da_fare)}</b>"
+                 + (f" · capite in media <b>{sum(voti) / len(voti):.1f}/5</b>" if voti else ""))
+    righe.append(f"🔥 Giorni di fila: <b>{serie(progressi, oggi + timedelta(days=1))}</b>")
+    righe.append(f"🧠 Quiz: <b>{qg}/{qt}</b> giuste ({round(100 * qg / qt)}%)" if qt
+                 else "🧠 Quiz: nessuna risposta questa settimana")
+    righe.append(f"🃏 Flashcard: {ct} ripassate, {cg} sapute · <b>{imparate}</b> imparate in tutto" if ct
+                 else f"🃏 Flashcard: nessun ripasso questa settimana ({imparate} imparate in tutto)")
+    righe.append((f"📝 Appunti: <b>{len(appunti)}</b>" + (f", di cui {vocali} vocali" if vocali else "")) if appunti
+                 else "📝 Appunti: nessuno. Prova a spiegare la lezione a voce in 2 minuti e mandami il vocale.")
+
+    per_area = {}
+    for l in programma["lezioni"]:
+        if "voto" in lez.get(l["id"], {}):
+            per_area.setdefault(l["area"], []).append(lez[l["id"]]["voto"])
+    deboli = sorted((sum(v) / len(v), a) for a, v in per_area.items() if sum(v) / len(v) < 3.5)
+    if deboli:
+        righe.append(f"\n🎯 Da rinforzare: <b>{html.escape(programma['aree'][deboli[0][1]], quote=False)}</b> (media {deboli[0][0]:.1f})")
+    url = config.get("url_dashboard", "").rstrip("/")
+    riprendere = [l for l in da_fare if l["id"] not in lez or lez[l["id"]].get("voto", 5) <= 2]
+    if riprendere:
+        righe.append("\n↩️ Da riprendere:")
+        for l in riprendere:
+            perche = "saltata" if l["id"] not in lez else f"voto {lez[l['id']]['voto']}"
+            nome = html.escape(l["titolo"], quote=False)
+            righe.append("• " + (f'<a href="{url}/#/lezione/{l["id"]}">{nome}</a>' if url else nome) + f" ({perche})")
+    righe.append("\n⚙️ Sistema: " + ("tutto regolare ✅" if not errori else
+                 f"{errori} errori di collegamento (di solito passeggeri; i dettagli sono in dati/progressi.json)"))
+    if da_fare and len(fatte) == len(da_fare):
+        righe.append("\nSettimana completa: complimenti 👏")
+    tg.invia("\n".join(righe))
+    return True
+
+
+# ---------- Avvisi ----------
+def controlla_avvisi(tg, progressi, config, oggi):
+    """Token GitHub in scadenza e avvio periodico di cron-job.org fermo. Al massimo un avviso al giorno per tipo."""
+    from datetime import date, datetime, timezone
+    cambiato = False
+    scad = config.get("scadenza_token_github")
+    if scad and progressi.get("avviso_token") != oggi.isoformat():
+        giorni = (date.fromisoformat(scad) - oggi).days
+        if giorni in (30, 14, 7, 3, 2, 1) or giorni <= 0:
+            stato = ("è <b>scaduto</b>" if giorni < 0 else "scade <b>oggi</b>" if giorni == 0
+                     else f"scade tra <b>{giorni} giorni</b>")
+            tg.invia(f"⚠️ Il token GitHub {stato} ({scad}). Senza, cron-job.org non avvia più il bot e il sito non "
+                     "può segnare lezioni e ripasso. Rigeneralo su GitHub (Settings → Developer settings → "
+                     "Fine-grained tokens → Regenerate), poi incollalo su cron-job.org, ricollega il sito e "
+                     "aggiorna la data in config.json (scadenza_token_github).")
+            progressi["avviso_token"] = oggi.isoformat()
+            cambiato = True
+    # nei giri lanciati da GitHub stesso (schedule) controlla quando è arrivato l'ultimo avvio da cron-job.org
+    gh, repo = os.environ.get("GH_TOKEN"), config.get("repository")
+    if os.environ.get("EVENTO") == "schedule" and gh and repo and progressi.get("avviso_cron") != oggi.isoformat():
+        try:
+            req = urllib.request.Request(
+                f"https://api.github.com/repos/{repo}/actions/workflows/superhuman.yml/runs"
+                "?event=workflow_dispatch&per_page=1",
+                headers={"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                runs = json.loads(r.read()).get("workflow_runs", [])
+            ultimo = datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00")) if runs else None
+            ore = (datetime.now(timezone.utc) - ultimo).total_seconds() / 3600 if ultimo else 999
+            if ore > 3:
+                quanto = "molto tempo" if ore > 900 else f"{ore:.0f} ore"
+                tg.invia(f"⚠️ cron-job.org non avvia il bot da {quanto}: le risposte ai pulsanti possono tardare "
+                         "anche di un'ora. Controlla su cron-job.org che il job sia attivo e senza errori "
+                         "(un errore 401 vuol dire token GitHub scaduto).")
+                progressi["avviso_cron"] = oggi.isoformat()
+                cambiato = True
+        except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError) as e:
+            ERRORI.append(f"controllo cron: {type(e).__name__}: {e}")
+    return cambiato
+
+
 # ---------- Promemoria ----------
 def serie(progressi, oggi):
     """Giorni di fila con almeno una lezione segnata, contando fino a ieri."""
@@ -347,7 +553,9 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
         else:
             tg.invia(m)
     link = f'\n📊 <a href="{url}/#/lezione/{id_lezione}">Apri nella dashboard</a>' if url else ""
-    tg.invia(f"Finito? Segna la lezione e dai un voto da 1 a 5 a quanto l'hai capita.{link}",
+    tg.invia("Finito? Segna la lezione e dai un voto da 1 a 5 a quanto l'hai capita.\n"
+             "📝 Poi spiegala a voce in 2 minuti e mandami il vocale, oppure scrivimi le tue 3 righe: "
+             f"le ritrovi sotto la lezione sul sito.{link}",
              markup=tastiera(id_lezione))
 
 
@@ -411,8 +619,26 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             if str(m.get("chat", {}).get("id")) != tg.chat_id:
                 tg.ignorati += 1
                 return
-            testo = (m.get("text") or "").strip().lower()
-            if testo.startswith("/oggi"):
+            originale = (m.get("text") or "").strip()
+            testo = originale.lower()
+            if m.get("voice"):
+                salva_appunto(tg, progressi, config, programma, oggi, testo=m.get("caption") or "", voice=m["voice"])
+            elif originale and not originale.startswith("/"):
+                salva_appunto(tg, progressi, config, programma, oggi, testo=originale)
+            elif testo.startswith("/appunto "):
+                salva_appunto(tg, progressi, config, programma, oggi, testo=originale.split(None, 1)[1])
+            elif testo.startswith("/appunti"):
+                parti = testo.split()
+                id_a = parti[1] if len(parti) == 2 else id_del_giorno(oggi, config["data_inizio"]) or "s01g1"
+                mostra_appunti(tg, progressi, id_a)
+            elif testo.startswith("/annulla"):
+                annulla_appunto(tg, progressi)
+            elif testo.startswith("/cerca"):
+                cerca(tg, originale[6:].strip(), config, programma, file_lezioni, oggi)
+            elif testo.startswith("/bilancio"):
+                if not invia_bilancio(tg, progressi, programma, config, oggi):
+                    tg.invia("Il bilancio arriva dopo la prima settimana del percorso.")
+            elif testo.startswith("/oggi"):
                 id_oggi = id_del_giorno(oggi, config["data_inizio"])
                 if id_oggi:
                     invia_parola(tg, id_oggi)
@@ -449,7 +675,11 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>{quiz}{fc}")
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
-                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
+                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n"
+                         "/cerca Machiavelli – in quali lezioni compare\n/bilancio – il riepilogo della settimana\n"
+                         "/appunti – i tuoi appunti di oggi (o /appunti s01g1)\n"
+                         "📝 Per un appunto scrivimi un messaggio o mandami un vocale: vale per la lezione di oggi "
+                         "(per un'altra comincia con il codice, es. «s01g3 …»); /annulla toglie l'ultimo.\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
 
 
 def main():
@@ -479,6 +709,9 @@ def main():
         ERRORI.append(f"{type(e).__name__}: {e}")
         raise
     finally:
+        if not args.prova and ERRORI:
+            g = progressi.setdefault("storico", {}).setdefault(adesso.date().isoformat(), {})
+            g["errori"] = g.get("errori", 0) + len(ERRORI)
         if not args.prova and (ERRORI or tg.ignorati):
             progressi["diagnostica"] = {
                 "quando": adesso.strftime("%Y-%m-%d %H:%M"),
@@ -506,6 +739,13 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
         if voto:
             voce["voto"] = int(voto)
         tg.invia(f"🌐 Dal sito: <b>{id_s}</b> segnata come fatta" + (f", voto {voto}/5" if voto else "") + " ✅")
+        cambiato = True
+
+    m_ap = re.fullmatch(r"(s\d\dg[1-7])\|(.{1,3000})", os.environ.get("APPUNTO", "").strip(), re.S)
+    if m_ap:
+        aggiungi_appunto(progressi, m_ap.group(1), oggi, testo=m_ap.group(2))
+        tg.invia(f"🌐 Dal sito: appunto salvato per <b>{m_ap.group(1)}</b>\n"
+                 f"<i>{html.escape(accorcia(m_ap.group(2), 300), quote=False)}</i>")
         cambiato = True
 
     if args.ripasso and re.fullmatch(r"[a-z0-9:=,;-]{1,6000}", args.ripasso):
@@ -548,6 +788,18 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
         if not args.prova:
             progressi["ultimo_promemoria"] = oggi.isoformat()
             cambiato = True
+
+    # bilancio della domenica sera
+    hb, mb = map(int, config.get("ora_bilancio", "20:00").split(":"))
+    if (not args.id and id_oggi and adesso.weekday() == 6 and (adesso.hour, adesso.minute) >= (hb, mb)
+            and progressi.get("ultimo_bilancio") != oggi.isoformat()):
+        invia_bilancio(tg, progressi, programma, config, oggi)
+        if not args.prova:
+            progressi["ultimo_bilancio"] = oggi.isoformat()
+            cambiato = True
+
+    if not args.id and not args.prova:
+        cambiato |= controlla_avvisi(tg, progressi, config, oggi)
 
     if args.ascolta and not args.prova:
         cambiato |= elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, args.ascolta)

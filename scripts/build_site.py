@@ -35,6 +35,38 @@ def converti_svg():
     print(f"{len(svgs)} immagini SVG convertite in PNG")
 
 
+def converti_icone():
+    """Icone PNG per installare il sito sul telefono (iPhone vuole PNG)."""
+    svg = SITE / "icona.svg"
+    if not (svg.exists() and shutil.which("rsvg-convert")):
+        return
+    for lato in (180, 192, 512):
+        subprocess.run(["rsvg-convert", "-w", str(lato), "-h", str(lato), "-o", str(SITE / f"icona-{lato}.png"), str(svg)], check=True)
+
+
+def prepara_appunti(progressi):
+    """Copia i vocali nel sito convertendoli in mp3 (Safari non legge l'ogg) e restituisce gli appunti da pubblicare."""
+    ffmpeg = shutil.which("ffmpeg")
+    appunti = {}
+    for id_l, lista in progressi.get("appunti", {}).items():
+        for a in lista:
+            a = dict(a)
+            src = ROOT / a["voce"] if a.get("voce") else None
+            if src and src.exists():
+                dest = SITE / a["voce"]
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if ffmpeg:
+                    dest = dest.with_suffix(".mp3")
+                    subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-b:a", "48k", str(dest)], check=True)
+                else:
+                    shutil.copy(src, dest)
+                a["voce"] = dest.relative_to(SITE).as_posix()
+            elif src:
+                a.pop("voce")
+            appunti.setdefault(id_l, []).append(a)
+    return appunti
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -42,6 +74,7 @@ def main():
     shutil.copytree(ROOT / "lezioni", SITE / "lezioni")  # lezioni e immagini
     (SITE / "dati").mkdir(exist_ok=True)
     converti_svg()
+    converti_icone()
 
     programma = carica_programma()
     file_lezioni = mappa_lezioni()
@@ -80,9 +113,11 @@ def main():
     scrivi("quiz.json", quiz)
     progressi = carica_progressi()
     scrivi("progressi.json", progressi["lezioni"])
+    scrivi("appunti.json", prepara_appunti(progressi))
     # ripasso condiviso con Telegram: scatole delle flashcard ed esiti del quiz
     scrivi("ripasso.json", {"carte": progressi.get("carte", {}), "quiz": progressi.get("quiz", {}),
-                            "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", [])})
+                            "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", []),
+                            "storico": progressi.get("storico", {})})
     scrivi("config.json", carica_config())
 
     with open(SITE / "dati" / "flashcard.csv", "w", encoding="utf-8", newline="") as f:

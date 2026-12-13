@@ -5,6 +5,8 @@
   "domande_quiz": 3,
   "carte_ripasso": 5,
   "ora_promemoria": "21:00",
+  "ora_bilancio": "20:00",
+  "scadenza_token_github": "",
   "voce_audio": "it-IT-IsabellaNeural",
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman",

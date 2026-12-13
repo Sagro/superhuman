@@ -108,17 +108,20 @@ function unisciSegnate() {
   localStorage.setItem(CHIAVE_SEGNATE, JSON.stringify(loc));
 }
 let avviso = "";
+function avviaBot(inputs) {   // avvia il workflow: il bot registra e conferma su Telegram
+  return fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
+    method: "POST", keepalive: true,
+    headers: { Authorization: `Bearer ${localStorage.getItem(CHIAVE_TOKEN)}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ ref: "main", inputs }),
+  });
+}
 async function segna(id, voto) {
   const token = localStorage.getItem(CHIAVE_TOKEN);
   if (!token) { avviso = "token"; return render(); }
   avviso = "invio";
   render();
   try {
-    const r = await fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-      body: JSON.stringify({ ref: "main", inputs: { segna: voto ? `${id}:${voto}` : id } }),
-    });
+    const r = await avviaBot({ segna: voto ? `${id}:${voto}` : id });
     if (r.status === 204) {
       const loc = segnateLocali();
       loc[id] = { fatta: OGGI, ...(voto ? { voto } : {}) };
@@ -156,6 +159,41 @@ function boxSegna(l) {
     ${p ? "" : `<button class="btn ghost" style="margin-top:10px" data-segna="${l.id}">✅ Fatta, senza voto</button>`}
     ${messaggioAvviso()}${avviso === "token" || avviso === "token-errato" ? formToken() : ""}
     <p class="muted" style="font-size:12.5px;margin:10px 0 0">Puoi segnarla qui o con i pulsanti su Telegram: è lo stesso registro.</p></div>`;
+}
+
+// ---------- appunti (gli stessi che mandi al bot, scritti o a voce) ----------
+const CHIAVE_APPUNTI = "sh-appunti";      // appunti scritti qui e non ancora registrati dal bot
+const appuntiLocali = () => JSON.parse(localStorage.getItem(CHIAVE_APPUNTI) || "[]");
+function pulisciAppunti() {
+  const fatti = new Set(Object.entries(S.appunti).flatMap(([id, l]) => l.map(a => id + "|" + (a.testo || ""))));
+  localStorage.setItem(CHIAVE_APPUNTI, JSON.stringify(appuntiLocali().filter(a => !fatti.has(a.id + "|" + a.testo))));
+}
+let avvisoAppunto = "";
+async function salvaAppunto(id) {
+  const testo = (document.getElementById("nuovo-appunto")?.value || "").trim().slice(0, 3000);
+  if (!testo) return;
+  if (!localStorage.getItem(CHIAVE_TOKEN)) { avvisoAppunto = "token"; return render(); }
+  avvisoAppunto = "invio"; render();
+  try {
+    const r = await avviaBot({ appunto: `${id}|${testo}` });
+    if (r.status === 204) {
+      localStorage.setItem(CHIAVE_APPUNTI, JSON.stringify([...appuntiLocali(), { id, testo, data: OGGI }]));
+      avvisoAppunto = "ok";
+    } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); avvisoAppunto = "token"; }
+    else avvisoAppunto = `GitHub ha risposto con l'errore ${r.status}.`;
+  } catch { avvisoAppunto = "Non riesco a contattare GitHub: controlla la connessione e riprova."; }
+  render();
+}
+function boxAppunti(l) {
+  const lista = [...(S.appunti[l.id] || []), ...appuntiLocali().filter(a => a.id === l.id).map(a => ({ ...a, inAttesa: true }))];
+  const voci = lista.map(a => `<div class="appunto"><small class="muted">${a.data.split("-").reverse().join("/")}${a.inAttesa ? " · in arrivo" : ""}</small>
+    ${a.testo ? `<p>${esc(a.testo).replace(/\n/g, "<br>")}</p>` : ""}${a.voce ? `<audio controls preload="none" src="${esc(a.voce)}"></audio>` : ""}</div>`).join("");
+  const msg = { invio: "Invio in corso…", ok: "✅ Salvato: tra qualche minuto compare qui e su Telegram." }[avvisoAppunto] || (avvisoAppunto === "token" ? "" : avvisoAppunto);
+  return `<div class="card appunti"><h2 class="sec" style="margin-top:0">📝 I tuoi appunti</h2>
+    ${voci || `<p class="muted" style="font-size:14.5px">Ancora nessuno. Spiega la lezione a voce in 2 minuti e manda il vocale al bot, oppure scrivi qui le tue tre righe.</p>`}
+    <textarea id="nuovo-appunto" rows="3" placeholder="Le tue tre righe su questa lezione…"></textarea>
+    <button class="btn" data-salva-appunto="${l.id}">Salva appunto</button>
+    ${msg ? `<p class="avviso">${msg}</p>` : ""}${avvisoAppunto === "token" ? formToken() : ""}</div>`;
 }
 
 // ---------- parola del giorno ----------
@@ -214,7 +252,7 @@ async function vistaLezione(id) {
   const box = boxSegna(l);
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
   const player = l.audio ? `<div class="card audio">🎧 <b>Ascolta la lezione</b><audio controls preload="none" src="${esc(l.audio)}"></audio></div>` : "";
-  return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${nav}`;
+  return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${boxAppunti(l)}${nav}`;
 }
 
 function vistaCalendario() {
@@ -322,6 +360,24 @@ async function disegnaMappa() {
   if (punti.length) mappa.fitBounds(L.featureGroup(punti).getBounds().pad(0.2), { maxZoom: 7 });
 }
 
+function boxSettimana() {   // gli stessi numeri del bilancio della domenica su Telegram
+  const giorni = [...Array(7)].map((_, i) => aggiungiGiorni(OGGI, -i));
+  const sett = S.lezioni.filter(l => giorni.includes(l.data) && l.area !== "ripasso");
+  if (!sett.length) return "";
+  const fatte = sett.filter(l => S.prog[l.id]);
+  const somma = t => giorni.reduce((acc, g) => { const v = (S.rip.storico || {})[g]?.[t] || [0, 0]; return [acc[0] + v[0], acc[1] + v[1]]; }, [0, 0]);
+  const loc = ripLocale().filter(r => giorni.includes(r.d) && !r.lotto);
+  const [qg, qt] = somma("q"), [cg, ct] = somma("c");
+  const qg2 = qg + loc.filter(r => r.t === "q" && r.e).length, qt2 = qt + loc.filter(r => r.t === "q").length;
+  const ct2 = ct + loc.filter(r => r.t === "c").length;
+  const app = Object.values(S.appunti).flat().filter(a => giorni.includes(a.data)).length;
+  return `<h2 class="sec">Ultimi 7 giorni</h2><div class="card settimana">
+    <div><b>${fatte.length}/${sett.length}</b><span>lezioni</span></div>
+    <div><b>${qt2 ? Math.round(100 * qg2 / qt2) + "%" : "–"}</b><span>quiz giusti${qt2 ? ` (${qg2}/${qt2})` : ""}</span></div>
+    <div><b>${ct2}</b><span>flashcard ripassate</span></div>
+    <div><b>${app}</b><span>appunti</span></div></div>
+    <p class="muted" style="font-size:13px;margin-top:-4px">La domenica sera il bot ti manda lo stesso bilancio su Telegram (o quando vuoi con /bilancio).</p>`;
+}
 function vistaProgressi() {
   const dovute = S.lezioni.filter(l => l.data <= OGGI);
   const fatte = Object.keys(S.prog).length;
@@ -348,6 +404,7 @@ function vistaProgressi() {
       <div class="card stat"><b>${media}</b><span>voto medio di comprensione</span></div>
       <div class="card stat"><b>${Math.round((fatte / S.lezioni.length) * 100)}%</b><span>del ciclo completato</span></div>
     </div>
+    ${boxSettimana()}
     <h2 class="sec">Per area</h2><div class="card">${righe}</div>
     ${deboli.length ? `<h2 class="sec">Aree da rinforzare</h2><div class="card">${deboli.map(esc).join(" · ")}</div>` : ""}
     ${facili.length ? `<h2 class="sec">Da rileggere (voto basso)</h2><div class="card list">${facili.map(voceLista).join("")}</div>` : ""}
@@ -393,11 +450,7 @@ async function inviaRipasso() {
   const testo = [`lotto=${lotto}`, parte("c") && `carte=${parte("c")}`, parte("q") && `quiz=${parte("q")}`].filter(Boolean).join(";");
   invioRip = "invio";
   try {
-    const r = await fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-      body: JSON.stringify({ ref: "main", inputs: { ripasso: testo } }), keepalive: true,
-    });
+    const r = await avviaBot({ ripasso: testo });
     if (r.status === 204) {
       let k = daInviare.length;   // le prime k senza lotto sono quelle inviate (le nuove si aggiungono in coda)
       salvaRip(ripLocale().map(x => !x.lotto && k-- > 0 ? { ...x, lotto } : x));
@@ -522,6 +575,7 @@ $app.addEventListener("click", e => {
     if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; invioRip = ""; render(); inviaRipasso(); }
   }
   if (t.hasAttribute("data-scollega")) { localStorage.removeItem(CHIAVE_TOKEN); render(); }
+  if (t.dataset.salvaAppunto) salvaAppunto(t.dataset.salvaAppunto);
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
   if (t.dataset.opzione) { scegliOpzione(+t.dataset.opzione); render(); }
@@ -536,19 +590,29 @@ $app.addEventListener("input", async e => {
   const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
   document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
 });
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; if (location.hash !== "#/quiz") giro = null; inviaRipasso(); render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; avvisoAppunto = ""; if (location.hash !== "#/quiz") giro = null; inviaRipasso(); render(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) inviaRipasso(); });   // app chiusa a metà ripasso
+
+// sito installabile e leggibile senza rete: le lezioni di ieri, oggi e dei prossimi 7 giorni restano sul telefono
+function salvaPerOffline() {
+  if (!("serviceWorker" in navigator)) return;
+  const pagine = S.lezioni.filter(l => l.file && l.data >= aggiungiGiorni(OGGI, -1) && l.data <= aggiungiGiorni(OGGI, 7)).map(l => l.file);
+  navigator.serviceWorker.ready.then(reg => reg.active && reg.active.postMessage({ tipo: "salva", pagine }));
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 (async () => {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-  const [indice, prog, cards, parole, config, quiz, rip] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
+  const [indice, prog, cards, parole, config, quiz, rip, appunti] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
     get("dati/flashcard.json"), get("dati/parole.json").catch(() => []), get("dati/config.json").catch(() => ({})),
-    get("dati/quiz.json").catch(() => []), get("dati/ripasso.json").catch(() => ({}))]);
-  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, quiz, rip,
+    get("dati/quiz.json").catch(() => []), get("dati/ripasso.json").catch(() => ({})), get("dati/appunti.json").catch(() => ({}))]);
+  Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, quiz, rip, appunti,
     parole: Object.fromEntries(parole.map(p => [p.id, p])) });
   localStorage.removeItem("sh-carte");   // vecchio ripasso solo locale, sostituito da quello condiviso
   unisciSegnate();
   pulisciRip();
+  pulisciAppunti();
   inviaRipasso();                        // risposte rimaste in sospeso dall'ultima volta
+  salvaPerOffline();
   render();
 })();
