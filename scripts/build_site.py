@@ -12,7 +12,7 @@ import subprocess
 import audio
 
 from comune import (ROOT, carica_config, carica_flashcard, carica_parole, carica_programma, carica_progressi,
-                    carica_quiz, leggi_lezione, mappa_lezioni)
+                    carica_quiz, leggi_lezione, mappa_lezioni, profili)
 
 SITE = ROOT / "_site"
 
@@ -111,13 +111,20 @@ def main():
         f = ROOT / "dati" / nome
         scrivi(nome, json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])
     scrivi("quiz.json", quiz)
-    progressi = carica_progressi()
-    scrivi("progressi.json", progressi["lezioni"])
-    scrivi("appunti.json", prepara_appunti(progressi))
-    # ripasso condiviso con Telegram: scatole delle flashcard ed esiti del quiz
-    scrivi("ripasso.json", {"carte": progressi.get("carte", {}), "quiz": progressi.get("quiz", {}),
-                            "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", []),
-                            "storico": progressi.get("storico", {})})
+    # i dati personali di ciascun profilo, in dati/utenti/<nome>/ (il sito sceglie con ?u=nome)
+    for nome in profili():
+        progressi = carica_progressi(nome)
+        (SITE / "dati" / "utenti" / nome).mkdir(parents=True, exist_ok=True)
+        scrivi(f"utenti/{nome}/progressi.json", progressi["lezioni"])
+        scrivi(f"utenti/{nome}/appunti.json", prepara_appunti(progressi))
+        # ripasso condiviso con Telegram: scatole delle flashcard ed esiti del quiz
+        scrivi(f"utenti/{nome}/ripasso.json", {"carte": progressi.get("carte", {}), "quiz": progressi.get("quiz", {}),
+                                               "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", []),
+                                               "storico": progressi.get("storico", {})})
+    # compatibilità: le versioni del sito già salvate sui telefoni leggono ancora i file del primo profilo qui
+    primo = next(iter(profili()))
+    for nome_file in ("progressi.json", "appunti.json", "ripasso.json"):
+        shutil.copy(SITE / "dati" / "utenti" / primo / nome_file, SITE / "dati" / nome_file)
     scrivi("config.json", carica_config())
 
     with open(SITE / "dati" / "flashcard.csv", "w", encoding="utf-8", newline="") as f:

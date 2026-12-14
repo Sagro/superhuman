@@ -13,8 +13,15 @@ def carica_config():
     return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
 
-def carica_programma():
-    return json.loads((ROOT / "dati" / "programma.json").read_text(encoding="utf-8"))
+def carica_programma(data_inizio=None):
+    """Il programma con le date di chi parte il giorno data_inizio (di default quelle del file)."""
+    programma = json.loads((ROOT / "dati" / "programma.json").read_text(encoding="utf-8"))
+    if data_inizio and programma["lezioni"]:
+        scarto = (date.fromisoformat(data_inizio) - date.fromisoformat(programma["lezioni"][0]["data"])).days
+        if scarto:
+            for l in programma["lezioni"]:
+                l["data"] = (date.fromisoformat(l["data"]) + timedelta(days=scarto)).isoformat()
+    return programma
 
 
 def carica_parole():
@@ -173,12 +180,54 @@ def registra_quiz(progressi, id_domanda, esatta, oggi):
     conta_giorno(progressi, oggi, "q", esatta)
 
 
-def carica_progressi():
-    if PROGRESSI.exists():
-        return json.loads(PROGRESSI.read_text(encoding="utf-8"))
-    return {"telegram_offset": 0, "ultimo_invio": None, "lezioni": {}}
+# ---------- profili e progressi (uno per persona) ----------
+UTENTI_DIR = ROOT / "dati" / "utenti"
+STATO_BOT = ROOT / "dati" / "bot.json"
 
 
-def salva_progressi(dati):
-    PROGRESSI.parent.mkdir(exist_ok=True)
-    PROGRESSI.write_text(json.dumps(dati, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+def profili(config=None):
+    """{nome: configurazione del profilo}: le impostazioni generali più quelle personali (data_inizio, orari).
+    Il primo profilo è l'amministratore: riceve gli avvisi e approva i nuovi iscritti."""
+    config = config or carica_config()
+    generale = {k: v for k, v in config.items() if k != "utenti"}
+    utenti = config.get("utenti") or {"sagro": {}}
+    url = config.get("url_dashboard", "").rstrip("/")
+    out = {}
+    for i, (nome, propri) in enumerate(utenti.items()):
+        cfg = {**generale, **propri, "utente": nome, "admin": i == 0}
+        cfg["url_sito"] = f"{url}/#/" if i == 0 else f"{url}/?u={nome}#/"
+        out[nome] = cfg
+    return out
+
+
+def carica_progressi(nome="sagro"):
+    path = UTENTI_DIR / f"{nome}.json"
+    if path.exists():
+        dati = json.loads(path.read_text(encoding="utf-8"))
+    elif nome == next(iter(profili())) and PROGRESSI.exists():  # vecchio file unico: diventa dell'amministratore
+        dati = json.loads(PROGRESSI.read_text(encoding="utf-8"))
+        for k in ("telegram_offset", "diagnostica"):
+            dati.pop(k, None)
+    else:
+        dati = {"ultimo_invio": None, "lezioni": {}}
+    dati.setdefault("lezioni", {})
+    return dati
+
+
+def salva_progressi(nome, dati):
+    UTENTI_DIR.mkdir(parents=True, exist_ok=True)
+    (UTENTI_DIR / f"{nome}.json").write_text(json.dumps(dati, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if nome == next(iter(profili())) and PROGRESSI.exists():
+        PROGRESSI.unlink()  # migrazione completata
+
+
+def carica_stato_bot():
+    """Stato del bot condiviso da tutti: ultimo messaggio letto, richieste di iscrizione, diagnostica."""
+    if STATO_BOT.exists():
+        return json.loads(STATO_BOT.read_text(encoding="utf-8"))
+    vecchio = json.loads(PROGRESSI.read_text(encoding="utf-8")) if PROGRESSI.exists() else {}
+    return {"telegram_offset": vecchio.get("telegram_offset", 0)}
+
+
+def salva_stato_bot(dati):
+    STATO_BOT.write_text(json.dumps(dati, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

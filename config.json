@@ -10,5 +10,9 @@
   "voce_audio": "it-IT-IsabellaNeural",
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman",
-  "repository": "Sagro/superhuman"
+  "repository": "Sagro/superhuman",
+  "utenti": {
+    "sagro": {"data_inizio": "2026-12-14"},
+    "claudia": {"data_inizio": "2026-12-21"}
+  }
 }

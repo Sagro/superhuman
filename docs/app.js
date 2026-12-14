@@ -96,8 +96,11 @@ function markdown(src, base = "") {
 // Il sito avvia il workflow di GitHub con l'input "segna": il bot registra la lezione in
 // progressi.json, come quando si preme "Fatta" su Telegram, e manda una conferma in chat.
 // Serve il token GitHub dell'utente, salvato solo su questo dispositivo.
-const CHIAVE_TOKEN = "sh-token", CHIAVE_SEGNATE = "sh-segnate";
-const segnateLocali = () => JSON.parse(localStorage.getItem(CHIAVE_SEGNATE) || "{}");
+const CHIAVE_TOKEN = "sh-token";   // il token vale per il dispositivo; il resto è per profilo (vedi chiave())
+let U = "";                          // profilo attivo (?u=claudia), deciso all'avvio
+const chiave = k => `${U}:${k}`;
+const CHIAVE_SEGNATE = "sh-segnate";
+const segnateLocali = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_SEGNATE)) || "{}");
 function unisciSegnate() {
   const loc = segnateLocali();
   for (const [id, v] of Object.entries(loc)) {
@@ -105,14 +108,14 @@ function unisciSegnate() {
     if (srv && (!v.voto || srv.voto === v.voto)) delete loc[id];       // il server è aggiornato
     else S.prog[id] = { ...(srv || {}), fatta: (srv && srv.fatta) || v.fatta, ...(v.voto ? { voto: v.voto } : {}), inAttesa: true };
   }
-  localStorage.setItem(CHIAVE_SEGNATE, JSON.stringify(loc));
+  localStorage.setItem(chiave(CHIAVE_SEGNATE), JSON.stringify(loc));
 }
 let avviso = "";
 function avviaBot(inputs) {   // avvia il workflow: il bot registra e conferma su Telegram
   return fetch(`https://api.github.com/repos/${S.config.repository}/actions/workflows/superhuman.yml/dispatches`, {
     method: "POST", keepalive: true,
     headers: { Authorization: `Bearer ${localStorage.getItem(CHIAVE_TOKEN)}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-    body: JSON.stringify({ ref: "main", inputs }),
+    body: JSON.stringify({ ref: "main", inputs: { ...inputs, utente: U } }),
   });
 }
 async function segna(id, voto) {
@@ -125,7 +128,7 @@ async function segna(id, voto) {
     if (r.status === 204) {
       const loc = segnateLocali();
       loc[id] = { fatta: OGGI, ...(voto ? { voto } : {}) };
-      localStorage.setItem(CHIAVE_SEGNATE, JSON.stringify(loc));
+      localStorage.setItem(chiave(CHIAVE_SEGNATE), JSON.stringify(loc));
       unisciSegnate();
       avviso = "ok";
     } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); avviso = "token-errato"; }
@@ -163,10 +166,10 @@ function boxSegna(l) {
 
 // ---------- appunti (gli stessi che mandi al bot, scritti o a voce) ----------
 const CHIAVE_APPUNTI = "sh-appunti";      // appunti scritti qui e non ancora registrati dal bot
-const appuntiLocali = () => JSON.parse(localStorage.getItem(CHIAVE_APPUNTI) || "[]");
+const appuntiLocali = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_APPUNTI)) || "[]");
 function pulisciAppunti() {
   const fatti = new Set(Object.entries(S.appunti).flatMap(([id, l]) => l.map(a => id + "|" + (a.testo || ""))));
-  localStorage.setItem(CHIAVE_APPUNTI, JSON.stringify(appuntiLocali().filter(a => !fatti.has(a.id + "|" + a.testo))));
+  localStorage.setItem(chiave(CHIAVE_APPUNTI), JSON.stringify(appuntiLocali().filter(a => !fatti.has(a.id + "|" + a.testo))));
 }
 let avvisoAppunto = "";
 async function salvaAppunto(id) {
@@ -177,7 +180,7 @@ async function salvaAppunto(id) {
   try {
     const r = await avviaBot({ appunto: `${id}|${testo}` });
     if (r.status === 204) {
-      localStorage.setItem(CHIAVE_APPUNTI, JSON.stringify([...appuntiLocali(), { id, testo, data: OGGI }]));
+      localStorage.setItem(chiave(CHIAVE_APPUNTI), JSON.stringify([...appuntiLocali(), { id, testo, data: OGGI }]));
       avvisoAppunto = "ok";
     } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); avvisoAppunto = "token"; }
     else avvisoAppunto = `GitHub ha risposto con l'errore ${r.status}.`;
@@ -409,6 +412,8 @@ function vistaProgressi() {
     ${deboli.length ? `<h2 class="sec">Aree da rinforzare</h2><div class="card">${deboli.map(esc).join(" · ")}</div>` : ""}
     ${facili.length ? `<h2 class="sec">Da rileggere (voto basso)</h2><div class="card list">${facili.map(voceLista).join("")}</div>` : ""}
     ${saltate.length ? `<h2 class="sec">Saltate</h2><div class="card list">${saltate.map(voceLista).join("")}</div>` : ""}
+    <h2 class="sec">Profilo</h2><div class="card">Stai guardando il percorso di <b>${esc(U)}</b>, iniziato il ${S.lezioni[0].data.split("-").reverse().join("/")}.
+      ${Object.keys(S.config.utenti || {}).length > 1 ? `<p class="muted" style="font-size:14px;margin:8px 0 0">Cambia profilo: ${Object.keys(S.config.utenti).filter(n => n !== U).map(n => `<a href="?u=${esc(n)}#/oggi">${esc(n)}</a>`).join(" · ")}</p>` : ""}</div>
     <h2 class="sec">Questo dispositivo</h2><div class="card">${localStorage.getItem(CHIAVE_TOKEN)
       ? `Collegato: puoi segnare le lezioni anche da qui. <button class="btn ghost" data-scollega>Scollega</button>`
       : `Non collegato: le lezioni si possono segnare su Telegram, oppure dal sito collegando il dispositivo.${formToken()}`}</div>`;
@@ -419,8 +424,8 @@ function vistaProgressi() {
 // restano in "sh-rip" finché il bot non le ha registrate: vengono inviate a lotti con l'input
 // "ripasso" del workflow, e il lotto sparisce quando ripasso.json lo elenca tra quelli applicati.
 const CHIAVE_RIP = "sh-rip";
-const ripLocale = () => JSON.parse(localStorage.getItem(CHIAVE_RIP) || "[]");   // [{lotto, t: "c"|"q", id, e}]
-const salvaRip = v => localStorage.setItem(CHIAVE_RIP, JSON.stringify(v));
+const ripLocale = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_RIP)) || "[]");   // [{lotto, t: "c"|"q", id, e}]
+const salvaRip = v => localStorage.setItem(chiave(CHIAVE_RIP), JSON.stringify(v));
 function pulisciRip() {
   const fatti = new Set(S.rip.lotti || []);
   salvaRip(ripLocale().filter(r => !r.lotto || !fatti.has(r.lotto)));
@@ -603,12 +608,23 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 
 (async () => {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-  const [indice, prog, cards, parole, config, quiz, rip, appunti] = await Promise.all([get("dati/indice.json"), get("dati/progressi.json"),
-    get("dati/flashcard.json"), get("dati/parole.json").catch(() => []), get("dati/config.json").catch(() => ({})),
-    get("dati/quiz.json").catch(() => []), get("dati/ripasso.json").catch(() => ({})), get("dati/appunti.json").catch(() => ({}))]);
+  // profilo: dall'indirizzo (?u=claudia), altrimenti l'ultimo usato su questo dispositivo, altrimenti il primo
+  const config = await get("dati/config.json").catch(() => ({}));
+  const utenti = config.utenti || { sagro: { data_inizio: config.data_inizio } };
+  const chiesto = (new URLSearchParams(location.search).get("u") || localStorage.getItem("sh-utente") || "").toLowerCase();
+  U = utenti[chiesto] ? chiesto : Object.keys(utenti)[0];
+  localStorage.setItem("sh-utente", U);  // così l'app installata sulla Home riapre il profilo giusto
+  const mio = `dati/utenti/${U}/`;
+  const [indice, prog, cards, parole, quiz, rip, appunti] = await Promise.all([get("dati/indice.json"), get(mio + "progressi.json").catch(() => ({})),
+    get("dati/flashcard.json"), get("dati/parole.json").catch(() => []),
+    get("dati/quiz.json").catch(() => []), get(mio + "ripasso.json").catch(() => ({})), get(mio + "appunti.json").catch(() => ({}))]);
+  // le date del programma sono quelle del primo profilo: per gli altri si spostano alla loro data di inizio
+  const inizio = utenti[U].data_inizio || indice.lezioni[0].data;
+  const scarto = Math.round((new Date(inizio + "T12:00:00") - new Date(indice.lezioni[0].data + "T12:00:00")) / 864e5);
+  if (scarto) for (const x of [...indice.lezioni, ...cards, ...quiz, ...parole]) if (x.data) x.data = aggiungiGiorni(x.data, scarto);
   Object.assign(S, { lezioni: indice.lezioni, aree: indice.aree, prog, cards, config, quiz, rip, appunti,
     parole: Object.fromEntries(parole.map(p => [p.id, p])) });
-  localStorage.removeItem("sh-carte");   // vecchio ripasso solo locale, sostituito da quello condiviso
+  for (const k of ["sh-carte", "sh-segnate", "sh-rip", "sh-appunti"]) localStorage.removeItem(k);   // chiavi vecchie, senza profilo
   unisciSegnate();
   pulisciRip();
   pulisciAppunti();

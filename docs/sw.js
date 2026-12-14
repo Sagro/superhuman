@@ -1,10 +1,10 @@
 // Service worker: rende il sito installabile e leggibile senza rete.
 // File del sito e lezioni: prima la rete (così gli aggiornamenti arrivano subito), poi la copia salvata.
 // Immagini di Wikimedia: prima la copia salvata (non cambiano mai). Audio e GitHub: mai salvati.
-const CACHE = "superhuman-v2", IMMAGINI = "superhuman-img-v1";
+const CACHE = "superhuman-v3", IMMAGINI = "superhuman-img-v1";
 const BASE = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icona.svg",
-  "dati/indice.json", "dati/progressi.json", "dati/flashcard.json", "dati/parole.json", "dati/config.json",
-  "dati/quiz.json", "dati/ripasso.json", "dati/appunti.json"];
+  "dati/indice.json", "dati/flashcard.json", "dati/parole.json", "dati/config.json", "dati/quiz.json"];
+// i dati personali (dati/utenti/<nome>/) si salvano la prima volta che il profilo apre il sito
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -5,6 +5,7 @@ Opzioni:
   --forza      invia la lezione di oggi anche se già inviata o prima dell'orario
   --id s01g1   invia una lezione specifica (implica --forza)
   --prova      non contatta Telegram: stampa i messaggi a video
+  --utente claudia  profilo a cui si riferiscono le azioni dal sito (default: il primo di config.json)
   --segna s01g1:4  segna una lezione come fatta dal sito (voto facoltativo) e lo conferma su Telegram
   APPUNTO (variabile d'ambiente) "s01g1|testo"  appunto scritto sul sito
   --ripasso "carte=s01g1-2:1,parola-s01g1:0;quiz=s01g1-3:1"  esiti di flashcard e quiz fatti sul sito
@@ -22,8 +23,9 @@ import urllib.error
 import urllib.request
 
 from comune import (ROOT, accorcia, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
-                    carica_progressi, carica_quiz, carta_dovuta, id_del_giorno, leggi_lezione, mappa_lezioni,
-                    ora_locale, registra_quiz, salva_progressi)
+                    carica_progressi, carica_quiz, carica_stato_bot, carta_dovuta, id_del_giorno, leggi_lezione,
+                    mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot)
+from datetime import date
 
 LIMITE = 3800  # Telegram accetta 4096 caratteri per messaggio: teniamo margine
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
@@ -264,9 +266,9 @@ def registra_risposta(tg, pa, progressi):
 
 
 # ---------- Flashcard (stesso ripasso a scatole del sito) ----------
-def invia_carte(tg, progressi, oggi, n=5):
+def invia_carte(tg, progressi, oggi, n=5, programma=None):
     """Manda le flashcard in scadenza: risposta nascosta come spoiler e due pulsanti per dire se la sapevi."""
-    dovute = [c for c in carica_flashcard() if carta_dovuta(progressi, c, oggi)]
+    dovute = [c for c in carica_flashcard(programma) if carta_dovuta(progressi, c, oggi)]
     if not dovute:
         return 0
     random.shuffle(dovute)
@@ -328,7 +330,7 @@ def salva_appunto(tg, progressi, config, programma, oggi, testo=None, voice=None
         return False
     percorso = None
     if voice:
-        percorso = f"appunti/voce/{id_l}-{ora_locale(config.get('fuso_orario', 'Europe/Rome')).strftime('%Y%m%d-%H%M%S')}.ogg"
+        percorso = f"appunti/voce/{config.get('utente', 'sagro')}/{id_l}-{ora_locale(config.get('fuso_orario', 'Europe/Rome')).strftime('%Y%m%d-%H%M%S')}.ogg"
         if not tg.prova:
             tg.scarica(voice["file_id"], ROOT / percorso)
     aggiungi_appunto(progressi, id_l, oggi, testo=testo, voce=percorso)
@@ -336,7 +338,8 @@ def salva_appunto(tg, progressi, config, programma, oggi, testo=None, voice=None
     d = int(voice.get("duration", 0)) if voice else 0
     durata = f" ({d // 60}:{d % 60:02d})" if voice else ""
     url = config.get("url_dashboard", "").rstrip("/")
-    link = f' · <a href="{url}/#/lezione/{id_l}">sul sito</a>' if url else ""
+    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
+    link = f' · <a href="{sito}lezione/{id_l}">sul sito</a>' if url else ""
     titolo = html.escape(info["titolo"] if info else id_l, quote=False)
     tg.invia(f"📝 {'Vocale' if voice else 'Appunto'}{durata} salvato per <b>{titolo}</b>{link}.\n"
              "Scritto per sbaglio? /annulla lo toglie.")
@@ -380,6 +383,7 @@ def cerca(tg, parola, config, programma, file_lezioni, oggi):
     arrivate = [l for l in programma["lezioni"] if l["id"] in file_lezioni and l["area"] != "ripasso"  # niente spoiler dei quiz
                 and (prima_dell_inizio or l["data"] <= oggi.isoformat())]
     url = config.get("url_dashboard", "").rstrip("/")
+    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
     trovate = []
     for l in arrivate:
         meta, corpo = leggi_lezione(file_lezioni[l["id"]])
@@ -393,7 +397,7 @@ def cerca(tg, parola, config, programma, file_lezioni, oggi):
         brano = (html.escape(testo[a:i], quote=False) + "<b>" + html.escape(testo[i:i + len(q)], quote=False)
                  + "</b>" + html.escape(testo[i + len(q):b], quote=False))
         titolo = html.escape(meta.get("titolo", l["titolo"]), quote=False)
-        link = f'<a href="{url}/#/lezione/{l["id"]}">{titolo}</a>' if url else titolo
+        link = f'<a href="{sito}lezione/{l["id"]}">{titolo}</a>' if url else titolo
         trovate.append((n, f"• {link} ({l['id']}, {n} {'volta' if n == 1 else 'volte'})\n   …{brano}…"))
     if not trovate:
         tg.invia(f"Nessuna lezione arrivata finora parla di «{html.escape(parola)}».")
@@ -447,13 +451,14 @@ def invia_bilancio(tg, progressi, programma, config, oggi):
     if deboli:
         righe.append(f"\n🎯 Da rinforzare: <b>{html.escape(programma['aree'][deboli[0][1]], quote=False)}</b> (media {deboli[0][0]:.1f})")
     url = config.get("url_dashboard", "").rstrip("/")
+    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
     riprendere = [l for l in da_fare if l["id"] not in lez or lez[l["id"]].get("voto", 5) <= 2]
     if riprendere:
         righe.append("\n↩️ Da riprendere:")
         for l in riprendere:
             perche = "saltata" if l["id"] not in lez else f"voto {lez[l['id']]['voto']}"
             nome = html.escape(l["titolo"], quote=False)
-            righe.append("• " + (f'<a href="{url}/#/lezione/{l["id"]}">{nome}</a>' if url else nome) + f" ({perche})")
+            righe.append("• " + (f'<a href="{sito}lezione/{l["id"]}">{nome}</a>' if url else nome) + f" ({perche})")
     righe.append("\n⚙️ Sistema: " + ("tutto regolare ✅" if not errori else
                  f"{errori} errori di collegamento (di solito passeggeri; i dettagli sono in dati/progressi.json)"))
     if da_fare and len(fatte) == len(da_fare):
@@ -522,7 +527,8 @@ def invia_promemoria(tg, id_oggi, progressi, programma, config, oggi):
     else:
         incoraggiamento = "Bastano 15 minuti, anche solo per l'audio o per l'«In breve»."
     url = config.get("url_dashboard", "").rstrip("/")
-    link = f'\n📊 <a href="{url}/#/lezione/{id_oggi}">Apri la lezione</a>' if url else ""
+    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
+    link = f'\n📊 <a href="{sito}lezione/{id_oggi}">Apri la lezione</a>' if url else ""
     tg.invia(f"🔔 La lezione di oggi, <b>{html.escape(info['titolo'] if info else id_oggi, quote=False)}</b>, "
              f"non è ancora segnata come fatta.\n{incoraggiamento}{link}", markup=tastiera(id_oggi))
 
@@ -543,6 +549,7 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
     intestazione = (f"🗓️ <b>Settimana {info['settimana']} · {GIORNI[info['giorno'] - 1]}</b> · "
                     f"{html.escape(programma['aree'][info['area']])}")
     url = config.get("url_dashboard", "").rstrip("/")
+    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
     cartella = path.parent.relative_to(ROOT).as_posix()
     messaggi = dividi([intestazione] + md_a_telegram(corpo, f"{url}/{cartella}/"))
     if url and info["area"] != "ripasso":
@@ -552,38 +559,11 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
             tg.foto(m[1], m[2])
         else:
             tg.invia(m)
-    link = f'\n📊 <a href="{url}/#/lezione/{id_lezione}">Apri nella dashboard</a>' if url else ""
+    link = f'\n📊 <a href="{sito}lezione/{id_lezione}">Apri nella dashboard</a>' if url else ""
     tg.invia("Finito? Segna la lezione e dai un voto da 1 a 5 a quanto l'hai capita.\n"
              "📝 Poi spiegala a voce in 2 minuti e mandami il vocale, oppure scrivimi le tue 3 righe: "
              f"le ritrovi sotto la lezione sul sito.{link}",
              markup=tastiera(id_lezione))
-
-
-def elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, secondi=0):
-    """Legge i messaggi in arrivo; se secondi > 0 resta in ascolto per quel tempo e risponde subito."""
-    fine = time.monotonic() + secondi
-    cambiato = elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, 0)
-    while (resto := fine - time.monotonic()) > 1:
-        cambiato |= elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, int(min(25, resto)))
-    return cambiato
-
-
-def elabora_una_volta(tg, progressi, config, programma, file_lezioni, oggi, attesa):
-    offset = progressi.get("telegram_offset") or 0
-    r = tg.chiama("getUpdates", offset=offset + 1 if offset else 0,
-                  timeout=attesa, allowed_updates=["message", "callback_query", "poll_answer"])
-    if not r.get("ok"):
-        ERRORI.append(f"getUpdates: {r.get('description')}")
-        return False
-    cambiato = False
-    for u in r.get("result", []):
-        progressi["telegram_offset"] = u["update_id"]
-        cambiato = True
-        try:
-            gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi)
-        except Exception as e:  # un messaggio problematico non deve bloccare tutto
-            ERRORI.append(f"update {u.get('update_id')}: {type(e).__name__}: {e}")
-    return cambiato
 
 
 def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
@@ -660,7 +640,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 if not invia_quiz(tg, progressi, programma, oggi):
                     tg.invia("Ancora nessuna domanda: il quiz usa le lezioni già arrivate.")
             elif testo.startswith("/ripasso"):
-                if not invia_carte(tg, progressi, oggi, 10):
+                if not invia_carte(tg, progressi, oggi, 10, programma):
                     tg.invia("Nessuna flashcard da ripassare oggi ✨ Le carte tornano a 1, 3, 7, 14 e 30 giorni.")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
@@ -682,29 +662,154 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                          "(per un'altra comincia con il codice, es. «s01g3 …»); /annulla toglie l'ultimo.\n/stato – i tuoi progressi\nNota: rispondo entro qualche minuto, non sempre all'istante.")
 
 
+# ---------- Più persone sullo stesso bot ----------
+class Persona:
+    """Un profilo: configurazione, progressi, programma con le sue date e la chat Telegram."""
+    def __init__(self, nome, config, token, chat_id, prova):
+        self.nome, self.config, self.prova = nome, config, prova
+        self.progressi = carica_progressi(nome)
+        self.programma = carica_programma(config["data_inizio"])
+        chat = chat_id if config["admin"] else self.progressi.get("chat_id")
+        self.tg = Telegram(token, chat, prova=prova) if chat else None
+        self.cambiato = False
+
+
+def chat_di(u):
+    if "poll_answer" in u:
+        return str(u["poll_answer"].get("user", {}).get("id"))
+    if "callback_query" in u:
+        return str(u["callback_query"].get("message", {}).get("chat", {}).get("id"))
+    return str(u.get("message", {}).get("chat", {}).get("id"))
+
+
+def elabora_aggiornamenti(bot, stato, persone, file_lezioni, oggi, secondi=0):
+    """Legge i messaggi in arrivo e li smista a ciascuna persona; se secondi > 0 resta in ascolto."""
+    fine = time.monotonic() + secondi
+    cambiato = elabora_una_volta(bot, stato, persone, file_lezioni, oggi, 0)
+    while (resto := fine - time.monotonic()) > 1:
+        cambiato |= elabora_una_volta(bot, stato, persone, file_lezioni, oggi, int(min(25, resto)))
+    return cambiato
+
+
+def elabora_una_volta(bot, stato, persone, file_lezioni, oggi, attesa):
+    offset = stato.get("telegram_offset") or 0
+    r = bot.chiama("getUpdates", offset=offset + 1 if offset else 0,
+                   timeout=attesa, allowed_updates=["message", "callback_query", "poll_answer"])
+    if not r.get("ok"):
+        ERRORI.append(f"getUpdates: {r.get('description')}")
+        return False
+    per_chat = {p.tg.chat_id: p for p in persone.values() if p.tg}
+    cambiato = False
+    for u in r.get("result", []):
+        stato["telegram_offset"] = u["update_id"]
+        cambiato = True
+        try:
+            p = per_chat.get(chat_di(u))
+            dati = (u.get("callback_query") or {}).get("data", "")
+            if p and p.config["admin"] and dati.startswith("abilita:"):
+                abilita(bot, u["callback_query"], stato, persone)
+                per_chat = {q.tg.chat_id: q for q in persone.values() if q.tg}
+            elif p:
+                gestisci_update(p.tg, u, p.progressi, p.config, p.programma, file_lezioni, oggi)
+                p.cambiato = True
+            else:
+                richiesta_iscrizione(bot, u, stato, persone)
+        except Exception as e:  # un messaggio problematico non deve bloccare tutto
+            ERRORI.append(f"update {u.get('update_id')}: {type(e).__name__}: {e}")
+    return cambiato
+
+
+def richiesta_iscrizione(bot, u, stato, persone):
+    """Qualcuno di nuovo scrive al bot: gli risponde e chiede all'amministratore a quale profilo abbinarlo."""
+    m = u.get("message")
+    if not m or m.get("chat", {}).get("type") != "private":
+        bot.ignorati += 1
+        return
+    chat = str(m["chat"]["id"])
+    richieste = stato.setdefault("richieste", {})
+    if chat in richieste:  # già segnalato: niente doppioni
+        return
+    richieste[chat] = date_oggi_iso()
+    da = m.get("from", {})
+    chi = html.escape(" ".join(filter(None, [da.get("first_name"), da.get("last_name")])) or "Qualcuno", quote=False)
+    if da.get("username"):
+        chi += f" (@{html.escape(da['username'], quote=False)})"
+    liberi = [n for n, p in persone.items() if not p.tg]
+    Telegram(bot.token, chat, prova=bot.prova).invia(
+        "Ciao! 👋 Questo è il bot di <b>Superhuman</b>, un percorso di cultura generale in 26 settimane.\n"
+        "Ho chiesto di abilitarti: appena succede ti scrivo qui.")
+    admin = next(p for p in persone.values() if p.config["admin"])
+    if liberi:
+        admin.tg.invia(f"🙋 <b>{chi}</b> ha scritto al bot e vuole iscriversi. A quale profilo lo abbino?",
+                       markup={"inline_keyboard": [[{"text": f"✅ Abilita come {n}", "callback_data": f"abilita:{n}:{chat}"}]
+                                                   for n in liberi] + [[{"text": "❌ Ignora", "callback_data": f"abilita:-:{chat}"}]]})
+    else:
+        admin.tg.invia(f"🙋 <b>{chi}</b> vuole iscriversi, ma non ci sono profili liberi: aggiungine uno "
+                       "in config.json (sezione «utenti») e fammi scrivere di nuovo da quella persona.")
+        richieste.pop(chat)
+
+
+def abilita(bot, cq, stato, persone):
+    _, nome, chat = (cq.get("data", "").split(":") + ["", ""])[:3]
+    admin = next(p for p in persone.values() if p.config["admin"])
+    admin.tg.chiama("answerCallbackQuery", callback_query_id=cq["id"], text="Fatto")
+    admin.tg.chiama("editMessageReplyMarkup", chat_id=admin.tg.chat_id, message_id=cq["message"]["message_id"],
+                    reply_markup={"inline_keyboard": []})
+    stato.get("richieste", {}).pop(chat, None)
+    p = persone.get(nome)
+    if nome == "-" or not p or p.tg or not re.fullmatch(r"-?\d+", chat):
+        admin.tg.invia("Ok, richiesta ignorata." if nome == "-" else "Quel profilo non è disponibile.")
+        return
+    p.progressi["chat_id"] = chat
+    p.tg = Telegram(bot.token, chat, prova=bot.prova)
+    p.cambiato = True
+    inizio = date.fromisoformat(p.config["data_inizio"]).strftime("%d/%m/%Y")
+    p.tg.invia(f"🎉 Fatto: da ora hai il tuo profilo Superhuman, con i tuoi progressi.\n\n"
+               f"Il percorso parte il <b>{inizio}</b>: ogni mattina alle {p.config.get('ora_invio', '07:00')} "
+               f"ti arrivano la parola del giorno e la lezione. La sera un breve quiz e qualche flashcard.\n\n"
+               f"📊 Il tuo sito: {p.config['url_sito'].removesuffix('#/')}\n"
+               "Scrivi /aiuto per vedere i comandi.")
+    admin.tg.invia(f"✅ Abilitato come <b>{nome}</b>. Il suo percorso parte il {inizio} (si cambia in config.json).")
+
+
+def date_oggi_iso():
+    return ora_locale().date().isoformat()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--forza", action="store_true")
     ap.add_argument("--id")
     ap.add_argument("--prova", action="store_true")
+    ap.add_argument("--utente", help="profilo a cui si riferiscono --segna, --ripasso, --id e --forza (default: il primo)")
     ap.add_argument("--segna", help="lezione segnata dal sito, es. s01g1 o s01g1:4")
     ap.add_argument("--ripasso", help="esiti di flashcard e quiz fatti sul sito")
     ap.add_argument("--ascolta", type=int, default=0, help="secondi di ascolto dei messaggi")
     args = ap.parse_args()
 
-    config, programma = carica_config(), carica_programma()
+    config = carica_config()
     file_lezioni = mappa_lezioni()
-    progressi = carica_progressi()
     adesso = ora_locale(config.get("fuso_orario", "Europe/Rome"))
 
     token, chat_id = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not args.prova and not (token and chat_id):
         sys.exit("Mancano TELEGRAM_TOKEN e/o TELEGRAM_CHAT_ID (vanno nei Secrets del repository).")
-    tg = Telegram(token, chat_id or "0", prova=args.prova)
+    persone = {n: Persona(n, cfg, token, chat_id or "0", args.prova) for n, cfg in profili(config).items()}
+    admin = next(p for p in persone.values() if p.config["admin"])
+    stato = carica_stato_bot()
+    bot = Telegram(token, chat_id or "0", prova=args.prova)
+    destinatario = persone.get((args.utente or os.environ.get("UTENTE") or "").strip().lower(), admin)
 
-    cambiato = False
+    stato_cambiato = False
     try:
-        cambiato = esegui(args, tg, progressi, config, programma, file_lezioni, adesso)
+        oggi = adesso.date()
+        if not args.prova:
+            stato_cambiato |= elabora_aggiornamenti(bot, stato, persone, file_lezioni, oggi)
+        for p in persone.values():
+            if p.tg:
+                p.cambiato |= esegui(args if p is destinatario else None, p, file_lezioni, adesso)
+        if args.ascolta and not args.prova:
+            stato_cambiato |= elabora_aggiornamenti(bot, stato, persone, file_lezioni, oggi, args.ascolta)
     except Exception as e:
         ERRORI.append(f"{type(e).__name__}: {e}")
         raise
@@ -712,17 +817,24 @@ def main():
         # nel bilancio contano solo gli errori veri: le connessioni a Telegram interrotte si ritentano da sole
         veri = [x for x in ERRORI if not x.startswith("getUpdates: URLError")]
         if not args.prova and veri:
-            g = progressi.setdefault("storico", {}).setdefault(adesso.date().isoformat(), {})
+            g = admin.progressi.setdefault("storico", {}).setdefault(adesso.date().isoformat(), {})
             g["errori"] = g.get("errori", 0) + len(veri)
-        if not args.prova and (ERRORI or tg.ignorati):
-            progressi["diagnostica"] = {
+            admin.cambiato = True
+        if not args.prova and (ERRORI or bot.ignorati):
+            stato["diagnostica"] = {
                 "quando": adesso.strftime("%Y-%m-%d %H:%M"),
-                "errori": [x.replace(tg.token, "***") for x in ERRORI][-5:] if tg.token else ERRORI[-5:],
-                "messaggi_da_altre_chat": tg.ignorati,
+                "errori": [x.replace(bot.token, "***") for x in ERRORI][-5:] if bot.token else ERRORI[-5:],
+                "messaggi_da_altre_chat": bot.ignorati,
             }
-            cambiato = True
-        if cambiato and not args.prova:
-            salva_progressi(progressi)
+            stato_cambiato = True
+        cambiato = stato_cambiato
+        if not args.prova:
+            if stato_cambiato:
+                salva_stato_bot(stato)
+            for p in persone.values():
+                if p.cambiato:
+                    salva_progressi(p.nome, p.progressi)
+                    cambiato = True
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"changed={'true' if cambiato else 'false'}\n")
@@ -730,11 +842,16 @@ def main():
             print("ERRORE:", x, file=sys.stderr)
 
 
-def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
+def esegui(args, p, file_lezioni, adesso):
+    """Gli invii programmati di una persona; args solo per chi è destinatario dei comandi dal sito o da GitHub."""
+    tg, progressi, config, programma = p.tg, p.progressi, p.config, p.programma
+    prova = p.prova
     oggi = adesso.date()
-    cambiato = False if args.prova else elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi)
+    cambiato = False
+    a_id = args.id if args else None
+    forza = bool(args and args.forza)
 
-    if args.segna and re.fullmatch(r"s\d\dg[1-7](:[1-5])?", args.segna):
+    if args and args.segna and re.fullmatch(r"s\d\dg[1-7](:[1-5])?", args.segna):
         id_s, _, voto = args.segna.partition(":")
         voce = progressi["lezioni"].setdefault(id_s, {})
         voce.setdefault("fatta", oggi.isoformat())
@@ -743,68 +860,65 @@ def esegui(args, tg, progressi, config, programma, file_lezioni, adesso):
         tg.invia(f"🌐 Dal sito: <b>{id_s}</b> segnata come fatta" + (f", voto {voto}/5" if voto else "") + " ✅")
         cambiato = True
 
-    m_ap = re.fullmatch(r"(s\d\dg[1-7])\|(.{1,3000})", os.environ.get("APPUNTO", "").strip(), re.S)
+    m_ap = re.fullmatch(r"(s\d\dg[1-7])\|(.{1,3000})", os.environ.get("APPUNTO", "").strip(), re.S) if args else None
     if m_ap:
         aggiungi_appunto(progressi, m_ap.group(1), oggi, testo=m_ap.group(2))
         tg.invia(f"🌐 Dal sito: appunto salvato per <b>{m_ap.group(1)}</b>\n"
                  f"<i>{html.escape(accorcia(m_ap.group(2), 300), quote=False)}</i>")
         cambiato = True
 
-    if args.ripasso and re.fullmatch(r"[a-z0-9:=,;-]{1,6000}", args.ripasso):
+    if args and args.ripasso and re.fullmatch(r"[a-z0-9:=,;-]{1,6000}", args.ripasso):
         cambiato |= applica_ripasso(tg, progressi, args.ripasso, oggi)
 
-    id_oggi = args.id or id_del_giorno(oggi, config["data_inizio"])
+    id_oggi = a_id or id_del_giorno(oggi, config["data_inizio"])
     h, m = map(int, config.get("ora_invio", "07:00").split(":"))
     orario_passato = (adesso.hour, adesso.minute) >= (h, m)
     gia_inviata = progressi.get("ultimo_invio") == oggi.isoformat()
 
-    if id_oggi and (args.forza or args.id or (orario_passato and not gia_inviata)):
+    if id_oggi and (forza or a_id or (orario_passato and not gia_inviata)):
         invia_parola(tg, id_oggi)
         invia_lezione(tg, id_oggi, config, programma, file_lezioni)
-        if not args.id and not args.prova:
+        if not a_id and not prova:
             progressi["ultimo_invio"] = oggi.isoformat()
             cambiato = True
-        print(f"Inviata la lezione {id_oggi}")
+        print(f"[{p.nome}] inviata la lezione {id_oggi}")
     else:
-        print(f"Nessun invio (oggi={oggi}, lezione={id_oggi}, già inviata={gia_inviata}, orario passato={orario_passato})")
+        print(f"[{p.nome}] nessun invio (oggi={oggi}, lezione={id_oggi}, già inviata={gia_inviata}, orario passato={orario_passato})")
 
     # ripasso serale, una volta al giorno dopo l'orario: quiz (se non già fatto sul sito) e flashcard in scadenza
     hq, mq = map(int, config.get("ora_quiz", "20:30").split(":"))
-    sera = not args.id and (adesso.hour, adesso.minute) >= (hq, mq)
+    sera = not a_id and (adesso.hour, adesso.minute) >= (hq, mq)
     if sera and progressi.get("ultimo_quiz") != oggi.isoformat():
         invia_quiz(tg, progressi, programma, oggi, config.get("domande_quiz", 3))
-        if not args.prova:
+        if not prova:
             progressi["ultimo_quiz"] = oggi.isoformat()
             cambiato = True
     if sera and progressi.get("ultime_carte") != oggi.isoformat():
-        invia_carte(tg, progressi, oggi, config.get("carte_ripasso", 5))
-        if not args.prova:
+        invia_carte(tg, progressi, oggi, config.get("carte_ripasso", 5), programma)
+        if not prova:
             progressi["ultime_carte"] = oggi.isoformat()
             cambiato = True
 
     # promemoria serale, se la lezione di oggi non è ancora segnata
     hp, mp = map(int, config.get("ora_promemoria", "21:00").split(":"))
-    if (not args.id and id_oggi and id_oggi in file_lezioni and id_oggi not in progressi["lezioni"]
+    if (not a_id and id_oggi and id_oggi in file_lezioni and id_oggi not in progressi["lezioni"]
             and (adesso.hour, adesso.minute) >= (hp, mp) and progressi.get("ultimo_promemoria") != oggi.isoformat()):
         invia_promemoria(tg, id_oggi, progressi, programma, config, oggi)
-        if not args.prova:
+        if not prova:
             progressi["ultimo_promemoria"] = oggi.isoformat()
             cambiato = True
 
     # bilancio della domenica sera
     hb, mb = map(int, config.get("ora_bilancio", "20:00").split(":"))
-    if (not args.id and id_oggi and adesso.weekday() == 6 and (adesso.hour, adesso.minute) >= (hb, mb)
+    if (not a_id and id_oggi and adesso.weekday() == 6 and (adesso.hour, adesso.minute) >= (hb, mb)
             and progressi.get("ultimo_bilancio") != oggi.isoformat()):
         invia_bilancio(tg, progressi, programma, config, oggi)
-        if not args.prova:
+        if not prova:
             progressi["ultimo_bilancio"] = oggi.isoformat()
             cambiato = True
 
-    if not args.id and not args.prova:
+    if config["admin"] and not a_id and not prova:  # avvisi tecnici solo all'amministratore
         cambiato |= controlla_avvisi(tg, progressi, config, oggi)
-
-    if args.ascolta and not args.prova:
-        cambiato |= elabora_aggiornamenti(tg, progressi, config, programma, file_lezioni, oggi, args.ascolta)
 
     return cambiato
 
