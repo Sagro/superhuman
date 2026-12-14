@@ -3,9 +3,8 @@
  "ultimo_invio": null,
  "lezioni": {},
  "diagnostica": {
-  "quando": "2026-12-13 20:15",
+  "quando": "2026-12-14 04:05",
   "errori": [
-   "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>",
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
   "messaggi_da_altre_chat": 0
@@ -14,6 +13,9 @@
  "storico": {
   "2026-12-13": {
    "errori": 8
+  },
+  "2026-12-14": {
+   "errori": 1
   }
  },
  "ultime_carte": "2026-12-13"
