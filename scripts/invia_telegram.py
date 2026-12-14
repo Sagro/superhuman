@@ -709,9 +709,11 @@ def main():
         ERRORI.append(f"{type(e).__name__}: {e}")
         raise
     finally:
-        if not args.prova and ERRORI:
+        # nel bilancio contano solo gli errori veri: le connessioni a Telegram interrotte si ritentano da sole
+        veri = [x for x in ERRORI if not x.startswith("getUpdates: URLError")]
+        if not args.prova and veri:
             g = progressi.setdefault("storico", {}).setdefault(adesso.date().isoformat(), {})
-            g["errori"] = g.get("errori", 0) + len(ERRORI)
+            g["errori"] = g.get("errori", 0) + len(veri)
         if not args.prova and (ERRORI or tg.ignorati):
             progressi["diagnostica"] = {
                 "quando": adesso.strftime("%Y-%m-%d %H:%M"),
