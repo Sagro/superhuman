@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" alt="Superhuman" width="560"></p>
+
 # Superhuman 🏛️
 
 Un percorso di 6 mesi di cultura generale e dialettica, con una lezione al giorno su Telegram e una dashboard web.

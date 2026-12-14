@@ -1,7 +1,7 @@
 // Service worker: rende il sito installabile e leggibile senza rete.
 // File del sito e lezioni: prima la rete (così gli aggiornamenti arrivano subito), poi la copia salvata.
 // Immagini di Wikimedia: prima la copia salvata (non cambiano mai). Audio e GitHub: mai salvati.
-const CACHE = "superhuman-v1", IMMAGINI = "superhuman-img-v1";
+const CACHE = "superhuman-v2", IMMAGINI = "superhuman-img-v1";
 const BASE = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icona.svg",
   "dati/indice.json", "dati/progressi.json", "dati/flashcard.json", "dati/parole.json", "dati/config.json",
   "dati/quiz.json", "dati/ripasso.json", "dati/appunti.json"];
@@ -17,7 +17,7 @@ self.addEventListener("activate", e => {
 async function primaLaRete(req) {
   const cache = await caches.open(CACHE);
   try {
-    const r = await fetch(req);
+    const r = await fetch(new Request(req, { cache: "no-cache" }));   // chiede sempre al server se c'è una versione nuova
     if (r.ok) cache.put(req, r.clone());
     return r;
   } catch (err) {

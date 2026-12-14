@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 592">
+  <rect width="1680" height="592" fill="#fbf7ef"/>
+  <rect x="40" y="40" width="512" height="512" rx="96" fill="#1f1b16"/>
+  <path d="M243.5,463.7 L235.2,460.8 L227.1,457.4 L219.2,453.7 L211.5,449.5 L204.0,445.0 L196.8,440.1 L189.8,434.8 L183.1,429.1 L176.7,423.1 L170.7,416.9 L164.9,410.2 L159.5,403.4 L154.5,396.2 L149.8,388.8 L145.6,381.2 L141.7,373.3 L138.2,365.3 L135.2,357.1 L132.5,348.7 L130.4,340.2 L128.6,331.7 L127.3,323.0 L126.4,314.3 L126.0,305.6 L126.1,296.8 L126.6,288.1 L127.5,279.4 L128.9,270.7 L130.7,262.2 L133.0,253.7 L135.7,245.4 L138.8,237.2 L142.4,229.2 L146.3,221.4 L150.7,213.8 L155.4,206.4 L160.5,199.3 L166.0,192.5 L171.8,186.0 L177.9,179.7" fill="none" stroke="#c9962a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="203.4" cy="460.6" rx="22.6" ry="8.7" transform="rotate(165.7 203.4 460.6)" fill="#e2b85a"/>
+  <ellipse cx="214.7" cy="436.8" rx="22.6" ry="8.7" transform="rotate(-114.3 214.7 436.8)" fill="#c9962a"/>
+  <ellipse cx="167.0" cy="431.8" rx="21.5" ry="8.3" transform="rotate(-179.5 167.0 431.8)" fill="#e2b85a"/>
+  <ellipse cx="183.2" cy="412.7" rx="21.5" ry="8.3" transform="rotate(-99.5 183.2 412.7)" fill="#c9962a"/>
+  <ellipse cx="139.2" cy="395.0" rx="20.4" ry="7.9" transform="rotate(-164.8 139.2 395.0)" fill="#e2b85a"/>
+  <ellipse cx="158.6" cy="381.3" rx="20.4" ry="7.9" transform="rotate(-84.8 158.6 381.3)" fill="#c9962a"/>
+  <ellipse cx="121.6" cy="352.5" rx="19.2" ry="7.4" transform="rotate(-150.0 121.6 352.5)" fill="#e2b85a"/>
+  <ellipse cx="142.6" cy="344.7" rx="19.2" ry="7.4" transform="rotate(-70.0 142.6 344.7)" fill="#c9962a"/>
+  <ellipse cx="115.2" cy="307.1" rx="18.2" ry="7.0" transform="rotate(-135.3 115.2 307.1)" fill="#e2b85a"/>
+  <ellipse cx="136.3" cy="305.0" rx="18.2" ry="7.0" transform="rotate(-55.3 136.3 305.0)" fill="#c9962a"/>
+  <ellipse cx="120.3" cy="261.8" rx="17.1" ry="6.6" transform="rotate(-120.5 120.3 261.8)" fill="#e2b85a"/>
+  <ellipse cx="140.0" cy="264.9" rx="17.1" ry="6.6" transform="rotate(-40.5 140.0 264.9)" fill="#c9962a"/>
+  <ellipse cx="136.6" cy="219.3" rx="16.0" ry="6.2" transform="rotate(-105.8 136.6 219.3)" fill="#e2b85a"/>
+  <ellipse cx="153.7" cy="226.9" rx="16.0" ry="6.2" transform="rotate(-25.8 153.7 226.9)" fill="#c9962a"/>
+  <ellipse cx="162.9" cy="182.5" rx="14.9" ry="5.7" transform="rotate(-91.0 162.9 182.5)" fill="#e2b85a"/>
+  <ellipse cx="176.5" cy="193.3" rx="14.9" ry="5.7" transform="rotate(-11.0 176.5 193.3)" fill="#c9962a"/>
+  <ellipse cx="188.4" cy="170.4" rx="14" ry="6" transform="rotate(50 188.4 170.4)" fill="#e2b85a"/>
+  <circle cx="230.9" cy="469.4" r="7" fill="#9a3b1b"/>
+  <path d="M348.5,463.7 L356.8,460.8 L364.9,457.4 L372.8,453.7 L380.5,449.5 L388.0,445.0 L395.2,440.1 L402.2,434.8 L408.9,429.1 L415.3,423.1 L421.3,416.9 L427.1,410.2 L432.5,403.4 L437.5,396.2 L442.2,388.8 L446.4,381.2 L450.3,373.3 L453.8,365.3 L456.8,357.1 L459.5,348.7 L461.6,340.2 L463.4,331.7 L464.7,323.0 L465.6,314.3 L466.0,305.6 L465.9,296.8 L465.4,288.1 L464.5,279.4 L463.1,270.7 L461.3,262.2 L459.0,253.7 L456.3,245.4 L453.2,237.2 L449.6,229.2 L445.7,221.4 L441.3,213.8 L436.6,206.4 L431.5,199.3 L426.0,192.5 L420.2,186.0 L414.1,179.7" fill="none" stroke="#c9962a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="388.6" cy="460.6" rx="22.6" ry="8.7" transform="rotate(14.3 388.6 460.6)" fill="#e2b85a"/>
+  <ellipse cx="377.3" cy="436.8" rx="22.6" ry="8.7" transform="rotate(-65.7 377.3 436.8)" fill="#c9962a"/>
+  <ellipse cx="425.0" cy="431.8" rx="21.5" ry="8.3" transform="rotate(-0.5 425.0 431.8)" fill="#e2b85a"/>
+  <ellipse cx="408.8" cy="412.7" rx="21.5" ry="8.3" transform="rotate(-80.5 408.8 412.7)" fill="#c9962a"/>
+  <ellipse cx="452.8" cy="395.0" rx="20.4" ry="7.9" transform="rotate(-15.2 452.8 395.0)" fill="#e2b85a"/>
+  <ellipse cx="433.4" cy="381.3" rx="20.4" ry="7.9" transform="rotate(-95.2 433.4 381.3)" fill="#c9962a"/>
+  <ellipse cx="470.4" cy="352.5" rx="19.2" ry="7.4" transform="rotate(-30.0 470.4 352.5)" fill="#e2b85a"/>
+  <ellipse cx="449.4" cy="344.7" rx="19.2" ry="7.4" transform="rotate(-110.0 449.4 344.7)" fill="#c9962a"/>
+  <ellipse cx="476.8" cy="307.1" rx="18.2" ry="7.0" transform="rotate(-44.7 476.8 307.1)" fill="#e2b85a"/>
+  <ellipse cx="455.7" cy="305.0" rx="18.2" ry="7.0" transform="rotate(-124.7 455.7 305.0)" fill="#c9962a"/>
+  <ellipse cx="471.7" cy="261.8" rx="17.1" ry="6.6" transform="rotate(-59.5 471.7 261.8)" fill="#e2b85a"/>
+  <ellipse cx="452.0" cy="264.9" rx="17.1" ry="6.6" transform="rotate(-139.5 452.0 264.9)" fill="#c9962a"/>
+  <ellipse cx="455.4" cy="219.3" rx="16.0" ry="6.2" transform="rotate(-74.2 455.4 219.3)" fill="#e2b85a"/>
+  <ellipse cx="438.3" cy="226.9" rx="16.0" ry="6.2" transform="rotate(-154.2 438.3 226.9)" fill="#c9962a"/>
+  <ellipse cx="429.1" cy="182.5" rx="14.9" ry="5.7" transform="rotate(-89.0 429.1 182.5)" fill="#e2b85a"/>
+  <ellipse cx="415.5" cy="193.3" rx="14.9" ry="5.7" transform="rotate(-169.0 415.5 193.3)" fill="#c9962a"/>
+  <ellipse cx="403.6" cy="170.4" rx="14" ry="6" transform="rotate(-50 403.6 170.4)" fill="#e2b85a"/>
+  <circle cx="361.1" cy="469.4" r="7" fill="#9a3b1b"/>
+  <text x="296" y="380" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="232" font-weight="bold" fill="#fbf7ef">S</text>
+  <polygon points="296.0,124.0 301.1,144.9 322.0,150.0 301.1,155.1 296.0,176.0 290.9,155.1 270.0,150.0 290.9,144.9" fill="#e2b85a"/>
+  <rect x="226" y="410" width="140" height="7" rx="3.5" fill="#c9962a"/>
+  <text x="620" y="308" font-family="Georgia, 'DejaVu Serif', serif" font-size="118" font-weight="bold" letter-spacing="6" fill="#1f1b16">SUPERHUMAN</text>
+  <rect x="624" y="340" width="120" height="6" rx="3" fill="#c9962a"/>
+  <text x="622" y="406" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="38" letter-spacing="3" fill="#6f665a">cultura generale · dialettica · 26 settimane</text>
+</svg>
