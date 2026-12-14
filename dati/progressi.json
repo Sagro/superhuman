@@ -3,7 +3,7 @@
  "ultimo_invio": "2026-12-14",
  "lezioni": {},
  "diagnostica": {
-  "quando": "2026-12-14 06:45",
+  "quando": "2026-12-14 08:30",
   "errori": [
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
@@ -15,7 +15,7 @@
    "errori": 8
   },
   "2026-12-14": {
-   "errori": 2
+   "errori": 3
   }
  },
  "ultime_carte": "2026-12-13"
