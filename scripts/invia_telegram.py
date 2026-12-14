@@ -24,7 +24,7 @@ import urllib.request
 
 from comune import (ROOT, accorcia, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
                     carica_progressi, carica_quiz, carica_stato_bot, carta_dovuta, id_del_giorno, leggi_lezione,
-                    mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot)
+                    mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot, STATO_BOT)
 from datetime import date
 
 LIMITE = 3800  # Telegram accetta 4096 caratteri per messaggio: teniamo margine
@@ -829,8 +829,9 @@ def main():
             stato_cambiato = True
         cambiato = stato_cambiato
         if not args.prova:
-            if stato_cambiato:
+            if stato_cambiato or not STATO_BOT.exists():  # al primo giro nasce dati/bot.json
                 salva_stato_bot(stato)
+                cambiato = True
             for p in persone.values():
                 if p.cambiato:
                     salva_progressi(p.nome, p.progressi)
