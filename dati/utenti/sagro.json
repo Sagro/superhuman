@@ -1,6 +1,10 @@
 {
  "ultimo_invio": "2026-12-15",
- "lezioni": {},
+ "lezioni": {
+  "s01g1": {
+   "fatta": "2026-12-15"
+  }
+ },
  "ultimo_quiz": "2026-12-14",
  "storico": {
   "2026-12-13": {
@@ -8,33 +12,58 @@
   },
   "2026-12-14": {
    "errori": 3
+  },
+  "2026-12-15": {
+   "q": [
+    2,
+    3
+   ],
+   "c": [
+    5,
+    5
+   ]
   }
  },
  "ultime_carte": "2026-12-14",
- "quiz_aperti": {
-  "5837014040215292788": {
-   "q": "s01g1-3",
-   "giusta": 1
-  },
-  "5837014040215292789": {
-   "q": "parola-s01g1",
-   "giusta": 0
-  },
-  "5837014040215292790": {
-   "q": "s01g1-2",
-   "giusta": 3
-  }
- },
+ "quiz_aperti": {},
  "quiz": {
   "s01g1-3": {
-   "ultima": "2026-12-14"
+   "ultima": "2026-12-15",
+   "sbagliate": 1,
+   "ultimo_esito": false
   },
   "parola-s01g1": {
-   "ultima": "2026-12-14"
+   "ultima": "2026-12-15",
+   "giuste": 1,
+   "ultimo_esito": true
   },
   "s01g1-2": {
-   "ultima": "2026-12-14"
+   "ultima": "2026-12-15",
+   "giuste": 1,
+   "ultimo_esito": true
   }
  },
- "ultimo_promemoria": "2026-12-14"
+ "ultimo_promemoria": "2026-12-14",
+ "carte": {
+  "s01g1-7": {
+   "box": 1,
+   "due": "2026-12-16"
+  },
+  "s01g1-5": {
+   "box": 1,
+   "due": "2026-12-16"
+  },
+  "parola-s01g1": {
+   "box": 1,
+   "due": "2026-12-16"
+  },
+  "s01g1-2": {
+   "box": 1,
+   "due": "2026-12-16"
+  },
+  "s01g1-4": {
+   "box": 1,
+   "due": "2026-12-16"
+  }
+ }
 }
