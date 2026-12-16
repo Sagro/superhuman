@@ -140,6 +140,30 @@ def carica_flashcard(programma=None, file_lezioni=None):
     return carte
 
 
+ID_CARTA = r"(?:parola-)?s\d\dg[1-7](?:-\d+)?|mia-[a-z0-9]{4,12}"  # carte e domande valide
+
+
+def carte_personali(progressi):
+    """Le flashcard create da chi studia (dal testo sul sito o con /carta su Telegram)."""
+    return [{"id": c["id"], "lezione": c["lezione"], "data": c["data"], "area": "mie", "d": c["d"], "r": c["r"]}
+            for c in progressi.get("carte_mie", [])]
+
+
+def aggiungi_carta(progressi, id_carta, lezione, d, r, oggi):
+    if any(c["id"] == id_carta for c in progressi.get("carte_mie", [])):
+        return False
+    progressi.setdefault("carte_mie", []).append(
+        {"id": id_carta, "lezione": lezione, "data": oggi.isoformat(), "d": d.strip()[:300], "r": r.strip()[:600]})
+    return True
+
+
+def domande_prima(id_lezione, domande=None):
+    """Le due domande da fare prima di leggere: le prime due del quiz della lezione."""
+    domande = domande if domande is not None else carica_quiz()
+    return sorted((q for q in domande if q["lezione"] == id_lezione and q["id"] != f"parola-{id_lezione}"),
+                  key=lambda q: q["id"])[:2]
+
+
 def aggiorna_carta(progressi, id_carta, sapevo, oggi):
     """Leitner: se la sapevi sale di scatola, altrimenti torna alla prima."""
     carte = progressi.setdefault("carte", {})

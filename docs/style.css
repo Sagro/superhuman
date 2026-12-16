@@ -177,3 +177,19 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 
 .brand { display: inline-flex; align-items: center; gap: 8px; }
 .brand img { border-radius: 7px; }
+
+/* domande prima di leggere */
+.prima .prima-q { margin-top: 12px; }
+.prima summary { cursor: pointer; }
+.prima .domanda { font-size: 17px; margin-bottom: 10px; }
+/* crea flashcard dal testo selezionato */
+#crea-carta { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 20;
+  display: none; border: 0; border-radius: 999px; padding: 11px 18px; background: var(--ink); color: var(--bg);
+  font: 600 15px var(--sans); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); cursor: pointer; }
+#crea-carta.on { display: block; }
+.carta-form { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.carta-form .card { width: 100%; max-width: 520px; margin: 0; }
+.carta-form label { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.carta-form input, .carta-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 15.5px/1.45 var(--sans); }
+.carta-form .row { margin-top: 12px; }

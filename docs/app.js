@@ -247,7 +247,7 @@ function lettore(l) {
   const v = +(localStorage.getItem("sh-velocita") || 1);
   const pos = +(localStorage.getItem(chiave(`pos:${l.id}`)) || 0);
   return `<div class="card audio" data-lezione="${l.id}">
-    <div class="audio-testa"><span>🎧 <b>Ascolta la lezione</b></span>
+    <div class="audio-testa"><span>🎧 <b>${l.area === "ripasso" ? "Il ripasso della settimana in audio" : "Ascolta la lezione"}</b></span>
       <span class="velocita">${VELOCITA.map(x => `<button data-velocita="${x}" class="${x === v ? "on" : ""}">${String(x).replace(".", ",")}×</button>`).join("")}</span></div>
     <audio controls preload="none" src="${esc(l.audio)}"></audio>
     ${pos > 20 ? `<small class="muted riprendi">Riprende da ${mmss(pos)}</small>` : ""}</div>`;
@@ -269,6 +269,87 @@ $app.addEventListener("timeupdate", e => {
   box.querySelector(".riprendi")?.remove();
 }, true);
 
+// ---------- prima di leggere: due domande da indovinare (le stesse che il bot manda la mattina) ----------
+function boxPrima(l) {
+  if (l.area === "ripasso") return "";
+  const domande = S.quiz.filter(q => q.lezione === l.id && !q.id.startsWith("parola-")).sort((a, b) => a.id.localeCompare(b.id)).slice(0, 2);
+  if (!domande.length) return "";
+  const date = { ...(S.rip.prima || {}) };
+  for (const r of ripLocale()) if (r.t === "p") date[r.id] = r.e;
+  const fatte = domande.filter(q => q.id in date).length;
+  const corpo = domande.map(q => {
+    const risposta = q.id in date;
+    const opzioni = [q.giusta, ...q.sbagliate].sort((a, b) => (a + q.id).localeCompare(b + q.id));  // ordine fisso ma mescolato
+    return `<div class="prima-q"><p class="domanda">${esc(q.domanda)}</p><div class="opzioni">${opzioni.map(o =>
+      `<button class="opzione${risposta ? (o === q.giusta ? " giusta" : " spenta") : ""}" ${risposta ? "disabled" : ""} data-prima="${q.id}" data-esatta="${o === q.giusta ? 1 : 0}">${esc(o)}</button>`).join("")}</div>
+      ${risposta ? `<p class="spiega">${date[q.id] ? "✅ Indovinata." : "❌ Non era questa: ora cercala nella lezione."}</p>` : ""}</div>`;
+  }).join("");
+  const titolo = `🤔 Prima di leggere, prova a indovinare${fatte === domande.length ? ` · ${domande.filter(q => date[q.id]).length}/${domande.length}` : ""}`;
+  return fatte === domande.length
+    ? `<details class="card prima"><summary><b>${titolo}</b></summary>${corpo}</details>`
+    : `<div class="card prima"><b>${titolo}</b><p class="muted" style="font-size:14px;margin:4px 0 10px">Non conta se sbagli: le risposte sono nella lezione, e cercarle aiuta a ricordarle.</p>${corpo}</div>`;
+}
+
+// ---------- flashcard personali: seleziona una frase della lezione e trasformala in una carta ----------
+const CHIAVE_MIE = "sh-carte-mie";   // carte create qui e non ancora registrate dal bot
+const mieLocali = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_MIE)) || "[]");
+const salvaMie = v => localStorage.setItem(chiave(CHIAVE_MIE), JSON.stringify(v));
+function aggiornaCarteMie() {   // carte del server + quelle in arrivo, dentro S.cards
+  const server = new Set((S.rip.carte_mie || []).map(c => c.id));
+  salvaMie(mieLocali().filter(c => !server.has(c.id)));
+  const lez = Object.fromEntries(S.lezioni.map(l => [l.id, l.data]));
+  S.cards = [...S.cards.filter(c => c.area !== "mie"),
+    ...[...(S.rip.carte_mie || []), ...mieLocali()].map(c => ({ ...c, area: "mie", data: c.data || lez[c.lezione] }))];
+}
+async function inviaCarteMie() {
+  if (!localStorage.getItem(CHIAVE_TOKEN)) return;
+  for (const c of mieLocali().filter(c => !c.inviata)) {
+    try {
+      const r = await avviaBot({ carta: [c.id, c.lezione, c.d, c.r].map(x => String(x).replace(/\|/g, "/")).join("|") });
+      if (r.status === 204) salvaMie(mieLocali().map(x => x.id === c.id ? { ...x, inviata: true } : x));
+      else break;
+    } catch { break; }
+  }
+}
+let selezione = { testo: "", lezione: "" };
+document.addEventListener("selectionchange", () => {
+  const sel = document.getSelection(), art = document.querySelector("article.lesson");
+  const t = sel && !sel.isCollapsed ? sel.toString().trim() : "";
+  const dentro = art && t && art.contains(sel.anchorNode) && t.length >= 3 && t.length <= 600;
+  const [, vista, id] = (location.hash || "").split("/");
+  if (dentro && vista === "lezione") selezione = { testo: t, lezione: id };
+  document.getElementById("crea-carta")?.classList.toggle("on", !!(dentro && vista === "lezione"));
+});
+function apriCarta() {
+  document.getElementById("crea-carta")?.classList.remove("on");
+  const div = document.createElement("div");
+  div.className = "carta-form";
+  div.innerHTML = `<div class="card"><b>🃏 Nuova flashcard</b>
+    <label>Domanda<input id="carta-d" maxlength="300" placeholder="Che cosa vuoi chiederti, per ricordarlo?"></label>
+    <label>Risposta<textarea id="carta-r" rows="3" maxlength="600">${esc(selezione.testo)}</textarea></label>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-chiudi-carta>Annulla</button><button class="btn" data-salva-carta>Aggiungi al ripasso</button></div>
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">La trovi subito nel Ripasso, qui e su Telegram.</p></div>`;
+  document.body.appendChild(div);
+  document.getElementById("carta-d").focus();
+}
+document.body.insertAdjacentHTML("beforeend", `<button id="crea-carta" type="button">➕ Crea flashcard</button>`);
+document.getElementById("crea-carta").addEventListener("mousedown", e => e.preventDefault());   // non perdere la selezione
+document.getElementById("crea-carta").addEventListener("click", apriCarta);
+document.body.addEventListener("click", e => {
+  const t = e.target;
+  if (t.hasAttribute("data-chiudi-carta")) t.closest(".carta-form").remove();
+  if (t.hasAttribute("data-salva-carta")) {
+    const d = document.getElementById("carta-d").value.trim(), r = document.getElementById("carta-r").value.trim();
+    if (!d || !r) { document.getElementById(d ? "carta-r" : "carta-d").focus(); return; }
+    const id = "mia-" + Math.random().toString(36).slice(2, 10).replace(/[^a-z0-9]/g, "x");
+    salvaMie([...mieLocali(), { id, lezione: selezione.lezione, d, r, data: OGGI }]);
+    aggiornaCarteMie();
+    t.closest(".carta-form").innerHTML = `<div class="card center">✅ Flashcard aggiunta al ripasso.${localStorage.getItem(CHIAVE_TOKEN) ? "" : "<br><span class='muted' style='font-size:13px'>Per vederla anche su Telegram collega il dispositivo (pagina Progressi).</span>"}</div>`;
+    setTimeout(() => document.querySelector(".carta-form")?.remove(), 1800);
+    inviaCarteMie();
+  }
+});
+
 async function vistaLezione(id) {
   const i = S.lezioni.findIndex(l => l.id === id);
   const l = S.lezioni[i];
@@ -284,7 +365,7 @@ async function vistaLezione(id) {
   const box = boxSegna(l);
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
   const player = l.audio ? lettore(l) : "";
-  return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${boxAppunti(l)}${nav}`;
+  return `${testa}${player}${boxPrima(l)}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${boxAppunti(l)}${nav}`;
 }
 
 function vistaCalendario() {
@@ -465,7 +546,7 @@ function statoRipasso() {               // stato del server + risposte non ancor
     if (r.t === "c") {
       const box = r.e ? Math.min((carte[r.id]?.box || 0) + 1, 5) : 1;
       carte[r.id] = { box, due: aggiungiGiorni(r.d, INTERVALLI[box]) };
-    } else {
+    } else if (r.t === "q") {
       const q = quiz[r.id] = quiz[r.id] || {};
       q[r.e ? "giuste" : "sbagliate"] = (q[r.e ? "giuste" : "sbagliate"] || 0) + 1;
       Object.assign(q, { ultimo_esito: !!r.e, ultima: r.d });
@@ -481,7 +562,8 @@ async function inviaRipasso() {
   if (!token || !daInviare.length || invioRip === "invio") return;
   const lotto = Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
   const parte = t => daInviare.filter(r => r.t === t).map(r => `${r.id}:${r.e}`).join(",");
-  const testo = [`lotto=${lotto}`, parte("c") && `carte=${parte("c")}`, parte("q") && `quiz=${parte("q")}`].filter(Boolean).join(";");
+  const testo = [`lotto=${lotto}`, parte("c") && `carte=${parte("c")}`, parte("q") && `quiz=${parte("q")}`,
+    parte("p") && `prima=${parte("p")}`].filter(Boolean).join(";");
   invioRip = "invio";
   try {
     const r = await avviaBot({ ripasso: testo });
@@ -529,7 +611,7 @@ function vistaRipasso() {
     return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni). La sera le trovi anche su Telegram.</p></div>${boxSincro()}${anki}`;
   }
   const c = coda[0];
-  return `${intro}<div class="card flash"><small>${esc(S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
+  return `${intro}<div class="card flash"><small>${esc(c.area === "mie" ? "La tua flashcard" : S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
     <div class="q">${inline(c.d)}</div>${mostra ? `<div class="a">${inline(c.r)}</div>` : ""}</div>
     ${mostra ? `<div class="answers"><button class="btn no" data-esito="0">Non la sapevo</button><button class="btn yes" data-esito="1">La sapevo</button></div>`
       : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${boxSincro()}${anki}`;
@@ -606,9 +688,10 @@ $app.addEventListener("click", e => {
   if (t.dataset.segna) { const [id, v] = t.dataset.segna.split(":"); segna(id, v ? +v : 0); }
   if (t.hasAttribute("data-salva-token")) {
     const v = (document.getElementById("token")?.value || "").trim();
-    if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; invioRip = ""; render(); inviaRipasso(); }
+    if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; invioRip = ""; render(); inviaRipasso(); inviaCarteMie(); }
   }
   if (t.hasAttribute("data-scollega")) { localStorage.removeItem(CHIAVE_TOKEN); render(); }
+  if (t.dataset.prima) { registraRip("p", t.dataset.prima, t.dataset.esatta === "1"); render(); }
   if (t.dataset.velocita) {
     localStorage.setItem("sh-velocita", t.dataset.velocita);
     const a = t.closest(".audio").querySelector("audio");
@@ -663,6 +746,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   unisciSegnate();
   pulisciRip();
   pulisciAppunti();
+  aggiornaCarteMie();
+  inviaCarteMie();
   inviaRipasso();                        // risposte rimaste in sospeso dall'ultima volta
   salvaPerOffline();
   render();

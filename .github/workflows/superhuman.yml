@@ -25,6 +25,10 @@ on:
         description: "Appunto scritto sul sito, nel formato s01g1|testo (lo compila il sito)"
         type: string
         default: ""
+      carta:
+        description: "Flashcard creata sul sito: id|lezione|domanda|risposta (lo compila il sito)"
+        type: string
+        default: ""
       ripasso:
         description: "Esiti di flashcard e quiz fatti sul sito (lo compila il sito)"
         type: string
@@ -68,6 +72,7 @@ jobs:
           RIPASSO: ${{ inputs.ripasso }}
           APPUNTO: ${{ inputs.appunto }}
           UTENTE: ${{ inputs.utente }}
+          CARTA: ${{ inputs.carta }}
           EVENTO: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
         run: |

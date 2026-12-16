@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.request
 
-from comune import (ROOT, accorcia, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
+from comune import (ROOT, ID_CARTA, accorcia, aggiungi_carta, carte_personali, domande_prima, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
                     carica_progressi, carica_quiz, carica_stato_bot, carta_dovuta, id_del_giorno, leggi_lezione,
                     mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot, STATO_BOT)
 from datetime import date
@@ -262,13 +262,39 @@ def registra_risposta(tg, pa, progressi):
     info = progressi.get("quiz_aperti", {}).pop(pa.get("poll_id"), None)
     if not info or not pa.get("option_ids"):
         return
-    registra_quiz(progressi, info["q"], pa["option_ids"][0] == info["giusta"], ora_locale().date())
+    esatta = pa["option_ids"][0] == info["giusta"]
+    if info.get("prima"):  # domanda prima di leggere: è un'ipotesi, non entra nelle statistiche del quiz
+        progressi.setdefault("prima", {})[info["q"]] = int(esatta)
+    else:
+        registra_quiz(progressi, info["q"], esatta, ora_locale().date())
+
+
+def invia_domande_prima(tg, progressi, id_lezione):
+    """Due domande prima di leggere: indovinare (anche sbagliando) rende più curiosi e fa ricordare meglio."""
+    domande = domande_prima(id_lezione)
+    if not domande:
+        return False
+    tg.invia("🤔 <b>Prima di leggere, prova a indovinare.</b> Non conta se sbagli: le risposte sono nella lezione, "
+             "e cercarle la rende più facile da ricordare.")
+    aperti = progressi.setdefault("quiz_aperti", {})
+    for q in domande:
+        opzioni = [q["giusta"]] + q["sbagliate"]
+        random.shuffle(opzioni)
+        giusta = opzioni.index(q["giusta"])
+        r = tg.chiama("sendPoll", chat_id=tg.chat_id, question=q["domanda"][:300],
+                      options=[{"text": o[:100]} for o in opzioni], type="quiz", is_anonymous=False,
+                      correct_option_id=giusta, explanation="La trovi spiegata nella lezione di oggi.")
+        poll = (r.get("result") or {}).get("poll", {}) if isinstance(r.get("result"), dict) else {}
+        if poll.get("id"):
+            aperti[poll["id"]] = {"q": q["id"], "giusta": giusta, "prima": True}
+    return True
 
 
 # ---------- Flashcard (stesso ripasso a scatole del sito) ----------
 def invia_carte(tg, progressi, oggi, n=5, programma=None):
     """Manda le flashcard in scadenza: risposta nascosta come spoiler e due pulsanti per dire se la sapevi."""
-    dovute = [c for c in carica_flashcard(programma) if carta_dovuta(progressi, c, oggi)]
+    tutte = carica_flashcard(programma) + carte_personali(progressi)
+    dovute = [c for c in tutte if carta_dovuta(progressi, c, oggi)]
     if not dovute:
         return 0
     random.shuffle(dovute)
@@ -293,11 +319,13 @@ def applica_ripasso(tg, progressi, testo, oggi):
             continue
         for voce in filter(None, voci.split(",")):
             id_, _, esito = voce.rpartition(":")
-            if not re.fullmatch(r"(parola-)?s\d\dg[1-7](-\d+)?", id_) or esito not in ("0", "1"):
+            if not re.fullmatch(ID_CARTA, id_) or esito not in ("0", "1"):
                 continue
             if tipo == "carte":
                 aggiorna_carta(progressi, id_, esito == "1", oggi)
                 carte, sapute = carte + 1, sapute + (esito == "1")
+            elif tipo == "prima":
+                progressi.setdefault("prima", {})[id_] = int(esito)
             elif tipo == "quiz":
                 registra_quiz(progressi, id_, esito == "1", oggi)
                 domande, giuste = domande + 1, giuste + (esito == "1")
@@ -552,8 +580,9 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
     sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
     cartella = path.parent.relative_to(ROOT).as_posix()
     messaggi = dividi([intestazione] + md_a_telegram(corpo, f"{url}/{cartella}/"))
-    if url and info["area"] != "ripasso":
-        tg.audio(f"{url}/audio/{id_lezione}.mp3", info["titolo"])
+    if url:  # la domenica è il podcast di ripasso della settimana
+        tg.audio(f"{url}/audio/{id_lezione}.mp3",
+                 f"Ripasso della settimana {info['settimana']}" if info["area"] == "ripasso" else info["titolo"])
     for m in messaggi:
         if isinstance(m, tuple):
             tg.foto(m[1], m[2])
@@ -605,6 +634,17 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 salva_appunto(tg, progressi, config, programma, oggi, testo=m.get("caption") or "", voice=m["voice"])
             elif originale and not originale.startswith("/"):
                 salva_appunto(tg, progressi, config, programma, oggi, testo=originale)
+            elif testo.startswith("/carta"):
+                corpo = originale[6:].strip()
+                if " :: " not in corpo:
+                    tg.invia("Scrivi la domanda e la risposta separate da «::», ad esempio:\n"
+                             "<code>/carta Chi misurò le piramidi con l'ombra? :: Talete</code>")
+                else:
+                    d, r = corpo.split(" :: ", 1)
+                    id_l = id_del_giorno(oggi, config["data_inizio"]) or "s01g1"
+                    aggiungi_carta(progressi, "mia-" + "".join(random.choices("abcdefghijkmnpqrstuvwxyz23456789", k=8)),
+                                   id_l, d, r, oggi)
+                    tg.invia("🃏 Flashcard aggiunta al tuo ripasso: la trovi con /ripasso e nel Ripasso del sito.")
             elif testo.startswith("/appunto "):
                 salva_appunto(tg, progressi, config, programma, oggi, testo=originale.split(None, 1)[1])
             elif testo.startswith("/appunti"):
@@ -622,6 +662,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 id_oggi = id_del_giorno(oggi, config["data_inizio"])
                 if id_oggi:
                     invia_parola(tg, id_oggi)
+                    invia_domande_prima(tg, progressi, id_oggi)
                     invia_lezione(tg, id_oggi, config, programma, file_lezioni)
                 else:
                     tg.invia(f"Il percorso inizia il {config['data_inizio']}.")
@@ -656,6 +697,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
                          "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n"
+                         "/carta domanda :: risposta – crea una tua flashcard\n"
                          "/cerca Machiavelli – in quali lezioni compare\n/bilancio – il riepilogo della settimana\n"
                          "/appunti – i tuoi appunti di oggi (o /appunti s01g1)\n"
                          "📝 Per un appunto scrivimi un messaggio o mandami un vocale: vale per la lezione di oggi "
@@ -868,6 +910,13 @@ def esegui(args, p, file_lezioni, adesso):
                  f"<i>{html.escape(accorcia(m_ap.group(2), 300), quote=False)}</i>")
         cambiato = True
 
+    m_c = re.fullmatch(r"(mia-[a-z0-9]{4,12})\|(s\d\dg[1-7])\|([^|]{1,300})\|(.{1,600})",
+                       os.environ.get("CARTA", "").strip(), re.S) if args else None
+    if m_c and aggiungi_carta(progressi, m_c.group(1), m_c.group(2), m_c.group(3), m_c.group(4), oggi):
+        tg.invia(f"🌐 Dal sito: nuova flashcard\n❓ {html.escape(m_c.group(3), quote=False)}\n"
+                 f"→ <tg-spoiler>{html.escape(m_c.group(4), quote=False)}</tg-spoiler>")
+        cambiato = True
+
     if args and args.ripasso and re.fullmatch(r"[a-z0-9:=,;-]{1,6000}", args.ripasso):
         cambiato |= applica_ripasso(tg, progressi, args.ripasso, oggi)
 
@@ -878,6 +927,8 @@ def esegui(args, p, file_lezioni, adesso):
 
     if id_oggi and (forza or a_id or (orario_passato and not gia_inviata)):
         invia_parola(tg, id_oggi)
+        if not a_id:
+            invia_domande_prima(tg, progressi, id_oggi)
         invia_lezione(tg, id_oggi, config, programma, file_lezioni)
         if not a_id and not prova:
             progressi["ultimo_invio"] = oggi.isoformat()
