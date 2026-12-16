@@ -17,7 +17,8 @@ from concurrent.futures import ThreadPoolExecutor
 from comune import ROOT, carica_config, carica_programma, leggi_lezione, mappa_lezioni
 
 CACHE = ROOT / ".cache" / "audio"
-QUALITA = ["-ac", "1", "-ar", "24000", "-b:a", "24k"]  # mono, 24 kHz, 24 kbps
+# volume normalizzato e alzato (-14 LUFS, come i podcast più "forti"), poi mono, 24 kHz, 24 kbps
+QUALITA = ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000", "-b:a", "24k"]
 SALTA = ("Riepilogo visivo", "Flashcard", "Esercizio", "Per approfondire")
 SOSTITUZIONI = [(r"\ba\.C\.", "avanti Cristo"), (r"\bd\.C\.", "dopo Cristo"), (r"\bca\.", "circa"),
                 (r"«|»|\"", ""), (r"\s+—\s+|\s+–\s+", ", ")]

@@ -240,6 +240,35 @@ function vistaOggi() {
     <div class="card list">${S.lezioni.filter(l => l.settimana === sett).map(voceLista).join("")}</div>`;
 }
 
+// lettore audio: resta in alto mentre scorri, con velocità e ripresa da dove eri rimasto
+const VELOCITA = [0.9, 1, 1.15, 1.3, 1.5];
+const mmss = t => `${Math.floor(t / 60)}:${pad(Math.floor(t % 60))}`;
+function lettore(l) {
+  const v = +(localStorage.getItem("sh-velocita") || 1);
+  const pos = +(localStorage.getItem(chiave(`pos:${l.id}`)) || 0);
+  return `<div class="card audio" data-lezione="${l.id}">
+    <div class="audio-testa"><span>🎧 <b>Ascolta la lezione</b></span>
+      <span class="velocita">${VELOCITA.map(x => `<button data-velocita="${x}" class="${x === v ? "on" : ""}">${String(x).replace(".", ",")}×</button>`).join("")}</span></div>
+    <audio controls preload="none" src="${esc(l.audio)}"></audio>
+    ${pos > 20 ? `<small class="muted riprendi">Riprende da ${mmss(pos)}</small>` : ""}</div>`;
+}
+$app.addEventListener("loadedmetadata", e => {
+  const a = e.target, box = a.closest?.("[data-lezione]");
+  if (!box) return;
+  a.playbackRate = +(localStorage.getItem("sh-velocita") || 1);
+  const pos = +(localStorage.getItem(chiave(`pos:${box.dataset.lezione}`)) || 0);
+  if (pos > 20 && pos < a.duration - 10) a.currentTime = pos;
+}, true);
+let ultimoSalvataggio = 0;
+$app.addEventListener("timeupdate", e => {
+  const a = e.target, box = a.closest?.("[data-lezione]");
+  if (!box || Date.now() - ultimoSalvataggio < 4000) return;
+  ultimoSalvataggio = Date.now();
+  const k = chiave(`pos:${box.dataset.lezione}`);
+  if (a.currentTime > a.duration - 15) localStorage.removeItem(k); else localStorage.setItem(k, Math.floor(a.currentTime));
+  box.querySelector(".riprendi")?.remove();
+}, true);
+
 async function vistaLezione(id) {
   const i = S.lezioni.findIndex(l => l.id === id);
   const l = S.lezioni[i];
@@ -254,7 +283,7 @@ async function vistaLezione(id) {
   const r = await fetch(l.file, { cache: "no-cache" });
   const box = boxSegna(l);
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
-  const player = l.audio ? `<div class="card audio">🎧 <b>Ascolta la lezione</b><audio controls preload="none" src="${esc(l.audio)}"></audio></div>` : "";
+  const player = l.audio ? lettore(l) : "";
   return `${testa}${player}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${boxAppunti(l)}${nav}`;
 }
 
@@ -580,6 +609,12 @@ $app.addEventListener("click", e => {
     if (v) { localStorage.setItem(CHIAVE_TOKEN, v); avviso = ""; invioRip = ""; render(); inviaRipasso(); }
   }
   if (t.hasAttribute("data-scollega")) { localStorage.removeItem(CHIAVE_TOKEN); render(); }
+  if (t.dataset.velocita) {
+    localStorage.setItem("sh-velocita", t.dataset.velocita);
+    const a = t.closest(".audio").querySelector("audio");
+    a.playbackRate = +t.dataset.velocita;
+    t.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === t));
+  }
   if (t.dataset.salvaAppunto) salvaAppunto(t.dataset.salvaAppunto);
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
