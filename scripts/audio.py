@@ -186,7 +186,8 @@ def sintetizza(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
 def genera(dest, ids=None):
     """Crea gli mp3 in dest/ e restituisce {id: "audio/<id>.mp3"} per quelli disponibili."""
     config, programma, file_lezioni = carica_config(), carica_programma(), mappa_lezioni()
-    voce = config.get("voce_audio", "it-IT-DiegoNeural")
+    voce = config.get("voce_audio", "it-IT-IsabellaNeural")
+    velocita = config.get("velocita_audio", "+0%")
     scelte = [l for l in programma["lezioni"] if l["id"] in file_lezioni and (not ids or l["id"] in ids)]
     if not scelte:
         return {}
@@ -204,10 +205,10 @@ def genera(dest, ids=None):
                 continue
         else:
             meta, corpo = leggi_lezione(file_lezioni[l["id"]])
-            testo = testo_parlato(meta.get("titolo", l["titolo"]), corpo)
+            testo = testo_naturale(meta.get("titolo", l["titolo"]), corpo)  # con pause e titoli (scelta del 17/12)
         testo_file = dest / f"{l['id']}.txt"
         testo_file.write_text(testo, encoding="utf-8")
-        impronta = hashlib.sha1(f"{voce}\n{QUALITA}\n{testo}".encode()).hexdigest()[:12]
+        impronta = hashlib.sha1(f"{voce}\n{velocita}\n{QUALITA}\n{testo}".encode()).hexdigest()[:12]
         cache = CACHE / f"{l['id']}-{impronta}.mp3"
         in_uso.add(cache.name)
         lavori.append((l["id"], testo_file, cache))
@@ -216,14 +217,21 @@ def genera(dest, ids=None):
     if da_fare:
         print(f"Audio: genero {len(da_fare)} lezioni nuove o modificate…")
         with ThreadPoolExecutor(max_workers=3) as pool:
-            esiti = pool.map(lambda x: (x[0], (sintetizza_podcast if x[0].endswith("g7") else sintetizza)(
-                edge, ffmpeg, voce, x[1], x[2])), da_fare)
+            # ogni lezione è letta a pezzi, uniti con le pause [[p=secondi]] (serve ffmpeg)
+            esiti = pool.map(lambda x: (x[0], (sintetizza_podcast if ffmpeg else sintetizza)(
+                edge, ffmpeg, voce, x[1], x[2], velocita)), da_fare)
             for id_, errore in esiti:
                 if errore:
                     print(f"Avviso: audio di {id_} non generato: {errore}")
 
     pronti = {}
     for id_, _, cache in lavori:
+        if not cache.exists():  # sintesi fallita (es. servizio occupato): meglio la versione precedente che niente
+            vecchie = sorted(CACHE.glob(f"{id_}-*.mp3"), key=lambda f: f.stat().st_mtime)
+            if vecchie:
+                cache = vecchie[-1]
+                in_uso.add(cache.name)
+                print(f"Avviso: per {id_} uso la versione audio precedente")
         if cache.exists():
             shutil.copy(cache, dest / f"{id_}.mp3")
             pronti[id_] = f"audio/{id_}.mp3"
