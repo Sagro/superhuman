@@ -79,6 +79,8 @@ def main():
     programma = carica_programma()
     file_lezioni = mappa_lezioni()
     audio_pronti = audio.genera(SITE / "audio")
+    if carica_config().get("prova_voci"):  # pagina prova-voci.html: togliere la chiave dopo aver scelto
+        audio.genera_prova(SITE, carica_config()["prova_voci"])
     indice, ricerca = [], {}
 
     for l in programma["lezioni"]:

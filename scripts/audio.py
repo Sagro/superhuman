@@ -57,7 +57,37 @@ def testo_parlato(titolo, corpo):
 
 
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"]
-PAUSA = "[PAUSA]"  # nel testo del podcast: qualche secondo di silenzio per pensare alla risposta
+PAUSA = "[[p=4]]"  # nel testo: [[p=secondi]] è un silenzio (nel podcast, il tempo per pensare alla risposta)
+PAUSA_RE = re.compile(r"\[\[p=(\d+(?:\.\d+)?)\]\]")
+
+
+def testo_naturale(titolo, corpo, max_sezioni=None):
+    """Come testo_parlato, ma con pause vere: mezzo secondo tra i paragrafi, più lunga prima di ogni capitolo,
+    e i titoli detti come annunci. max_sezioni: per le prove, si ferma dopo quel numero di capitoli."""
+    parti, salta, sezioni = [f"{pulisci(titolo)}."], False, 0
+    for blocco in re.split(r"\n\s*\n", corpo):
+        b = blocco.strip()
+        if not b or b.startswith("![") or b.startswith("# "):
+            continue
+        if b.startswith("## "):
+            sezione = b.splitlines()[0][3:].strip()
+            salta = sezione.startswith(SALTA)
+            if salta:
+                continue
+            sezioni += 1
+            if max_sezioni and sezioni > max_sezioni:
+                break
+            parti += ["[[p=1.4]]", f"{pulisci(sezione)}.", "[[p=0.7]]"]
+            b = "\n".join(b.splitlines()[1:]).strip()
+            if not b:
+                continue
+        if salta:
+            continue
+        b = re.sub(r"^\s*[-*] ", "", b, flags=re.M)
+        b = re.sub(r"\s*\(([^()]{1,80})\)", r", \1,", b)  # le parentesi si dicono come un inciso
+        parti += [pulisci(b), "[[p=0.5]]"]
+    parti.append("Fine della lezione.")
+    return "\n".join(parti)
 
 
 def pulisci(t):
@@ -96,28 +126,32 @@ def testo_podcast(settimana, programma, file_lezioni):
     return "\n\n".join(parti)
 
 
-def sintetizza_podcast(edge, ffmpeg, voce, testo_file, cache):
-    """Sintetizza i pezzi tra una pausa e l'altra e li unisce con 4 secondi di silenzio."""
+def sintetizza_podcast(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
+    """Sintetizza i pezzi di testo uno per uno e li unisce con i silenzi indicati da [[p=secondi]]."""
     if not ffmpeg:
         return "serve ffmpeg"
-    pezzi = [x.strip() for x in testo_file.read_text(encoding="utf-8").split(PAUSA)]
+    pezzi = PAUSA_RE.split(testo_file.read_text(encoding="utf-8"))  # testo, secondi, testo, secondi, ...
     tmp = cache.parent / f"tmp-{cache.stem}"
     tmp.mkdir(exist_ok=True)
     try:
         wav_kw = ["-ac", "1", "-ar", "24000"]
-        silenzio = tmp / "silenzio.wav"
-        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                        "-t", "4", str(silenzio)], check=True, timeout=60)
-        elenco = []
+        elenco, silenzi = [], {}
         for i, pezzo in enumerate(pezzi):
+            if i % 2:  # durata di un silenzio
+                if pezzo not in silenzi:
+                    silenzi[pezzo] = tmp / f"silenzio-{pezzo}.wav"
+                    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                                    "-t", pezzo, str(silenzi[pezzo])], check=True, timeout=60)
+                elenco.append(silenzi[pezzo])
+                continue
+            if not pezzo.strip():
+                continue
             txt, mp3, wav = tmp / f"{i}.txt", tmp / f"{i}.mp3", tmp / f"{i}.wav"
-            txt.write_text(pezzo, encoding="utf-8")
-            subprocess.run([edge, "--voice", voce, "--rate", "+5%", "-f", str(txt), "--write-media", str(mp3)],
+            txt.write_text(pezzo.strip(), encoding="utf-8")
+            subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(txt), "--write-media", str(mp3)],
                            check=True, timeout=600, capture_output=True)
             subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(mp3), *wav_kw, str(wav)], check=True, timeout=300)
             elenco.append(wav)
-            if i < len(pezzi) - 1:
-                elenco.append(silenzio)
         lista = tmp / "lista.txt"
         lista.write_text("".join(f"file '{w.as_posix()}'\n" for w in elenco), encoding="utf-8")
         subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
@@ -130,11 +164,11 @@ def sintetizza_podcast(edge, ffmpeg, voce, testo_file, cache):
     return None
 
 
-def sintetizza(edge, ffmpeg, voce, testo_file, cache):
+def sintetizza(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
     """edge-tts produce un mp3 a 48 kbps; ffmpeg lo ricomprime. Restituisce un messaggio d'errore o None."""
     grezzo = cache.with_suffix(".grezzo.mp3")
     try:
-        subprocess.run([edge, "--voice", voce, "--rate", "+5%", "-f", str(testo_file),
+        subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(testo_file),
                         "--write-media", str(grezzo)], check=True, timeout=900, capture_output=True)
         if ffmpeg:
             subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(grezzo), *QUALITA, str(cache)],
@@ -195,10 +229,61 @@ def genera(dest, ids=None):
             pronti[id_] = f"audio/{id_}.mp3"
     if not ids:  # pulizia: via le versioni vecchie (lezione modificata o voce cambiata)
         for f in CACHE.glob("*.mp3"):
-            if f.name not in in_uso:
+            if f.name not in in_uso and not f.name.startswith("prova-"):
                 f.unlink()
     print(f"Audio: {len(pronti)}/{len(scelte)} lezioni")
     return pronti
+
+
+# ---------- prova delle voci: lo stesso brano letto in modi diversi, da confrontare ----------
+PROVE = [  # (file, titolo per la pagina, voce, velocità, con pause)
+    ("1-attuale", "Come oggi: Isabella, tutto di fila, un po' più veloce", "it-IT-IsabellaNeural", "+5%", False),
+    ("2-isabella-pause", "Isabella, velocità normale, con pause e titoli", "it-IT-IsabellaNeural", "+0%", True),
+    ("3-giuseppe-pause", "Giuseppe (voce multilingue), velocità normale, con pause e titoli",
+     "it-IT-GiuseppeMultilingualNeural", "+0%", True),
+]
+
+
+def genera_prova(site, id_lezione, sezioni=3):
+    """Scrive site/prova-voci.html con le tre versioni dell'inizio della lezione (In breve e primi capitoli)."""
+    edge, ffmpeg = shutil.which("edge-tts"), shutil.which("ffmpeg")
+    path = mappa_lezioni().get(id_lezione)
+    if not (edge and ffmpeg and path):
+        print("Prova voci: serve edge-tts, ffmpeg e la lezione (normale in locale)")
+        return
+    meta, corpo = leggi_lezione(path)
+    dest = site / "audio" / "prove"
+    dest.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    try:  # elenco delle voci italiane disponibili, utile per provarne altre
+        voci = subprocess.run([edge, "--list-voices"], capture_output=True, text=True, timeout=120).stdout
+        (dest / "voci.txt").write_text("\n".join(r for r in voci.splitlines() if "it-IT" in r), encoding="utf-8")
+    except (subprocess.SubprocessError, OSError):
+        pass
+    righe = []
+    for nome, titolo, voce, velocita, pause in PROVE:
+        testo = testo_naturale(meta["titolo"], corpo, sezioni) if pause else PAUSA_RE.sub(
+            "", testo_naturale(meta["titolo"], corpo, sezioni)).replace("\n", " ")
+        tf = dest / f"{nome}.txt"
+        tf.write_text(testo, encoding="utf-8")
+        cache = CACHE / f"prova-{nome}-{hashlib.sha1(f'{voce}{velocita}{QUALITA}{testo}'.encode()).hexdigest()[:12]}.mp3"
+        errore = None
+        if not cache.exists():
+            errore = (sintetizza_podcast if pause else sintetizza)(edge, ffmpeg, voce, tf, cache, velocita)
+        if cache.exists():
+            shutil.copy(cache, dest / f"{nome}.mp3")
+            righe.append(f'<section><h2>{titolo}</h2><audio controls preload="none" src="audio/prove/{nome}.mp3"></audio></section>')
+        else:
+            righe.append(f"<section><h2>{titolo}</h2><p>Non generato: {errore}</p></section>")
+    (site / "prova-voci.html").write_text(f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Prova delle voci · Superhuman</title>
+<link rel="stylesheet" href="style.css"><style>main{{max-width:640px;margin:0 auto;padding:20px}}section{{margin:22px 0}}
+h2{{font-size:17px;margin:0 0 8px}}audio{{width:100%}}</style></head><body><main>
+<h1>Prova delle voci</h1><p class="muted">L'inizio della lezione «{meta['titolo']}» (In breve e primi capitoli), letto in tre modi.
+Ascolta un paio di minuti di ognuno e scegli quello che suona più naturale.</p>{''.join(righe)}
+<p class="muted" style="font-size:13px">Voci italiane disponibili: <a href="audio/prove/voci.txt">elenco</a>.</p></main></body></html>""",
+        encoding="utf-8")
+    print(f"Prova voci: {sum('<audio' in r for r in righe)}/{len(PROVE)} versioni")
 
 
 if __name__ == "__main__":

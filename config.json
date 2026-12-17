@@ -8,6 +8,7 @@
   "ora_bilancio": "20:00",
   "scadenza_token_github": "",
   "voce_audio": "it-IT-IsabellaNeural",
+  "prova_voci": "s01g4",
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman",
   "repository": "Sagro/superhuman",
