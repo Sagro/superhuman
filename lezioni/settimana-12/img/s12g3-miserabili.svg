@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">I miserabili</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Victor Hugo, 1862 · scritto in esilio a Guernsey</text>
+
+  <!-- personaggi -->
+  <rect x="380" y="165" width="320" height="100" rx="18" fill="#2e5f9a"/>
+  <text x="540" y="207" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Jean Valjean</text>
+  <text x="540" y="243" text-anchor="middle" font-size="20" fill="#fff">l'ex galeotto che cambia</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="165" width="300" height="100" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="200" y="205" font-weight="bold" fill="#b8860b">Monsignor Myriel</text><text x="200" y="237" fill="#1f1b16">il perdono: i candelabri</text>
+    <rect x="730" y="165" width="300" height="100" rx="16" fill="#fff" stroke="#1f1b16" stroke-width="3"/><text x="880" y="205" font-weight="bold" fill="#1f1b16">Javert</text><text x="880" y="237" fill="#1f1b16">la legge senza perdono</text>
+    <rect x="50" y="285" width="230" height="100" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/><text x="165" y="325" font-weight="bold" fill="#9a3b1b">Fantine</text><text x="165" y="357" fill="#1f1b16">vende tutto</text>
+    <rect x="300" y="285" width="230" height="100" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/><text x="415" y="325" font-weight="bold" fill="#9a3b1b">Cosette</text><text x="415" y="357" fill="#1f1b16">la figlia salvata</text>
+    <rect x="550" y="285" width="230" height="100" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/><text x="665" y="325" font-weight="bold" fill="#6f665a">Thénardier</text><text x="665" y="357" fill="#1f1b16">locandieri avidi</text>
+    <rect x="800" y="285" width="230" height="100" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="915" y="325" font-weight="bold" fill="#2f6f4f">Marius, Gavroche</text><text x="915" y="357" fill="#1f1b16">la barricata</text>
+  </g>
+
+  <!-- vita di Valjean -->
+  <text x="540" y="445" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">La vita di Jean Valjean</text>
+  <line x1="130" y1="475" x2="130" y2="1010" stroke="#2e5f9a" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="490" r="12" fill="#6f665a"/><text x="165" y="485" font-weight="bold" fill="#1f1b16">19 anni di galera per un pane</text><text x="165" y="514" font-size="20" fill="#6f665a">cinque per il furto, gli altri per le fughe</text>
+    <circle cx="130" cy="565" r="12" fill="#b8860b"/><text x="165" y="560" font-weight="bold" fill="#1f1b16">1815 · i candelabri del vescovo</text><text x="165" y="589" font-size="20" fill="#6f665a">«diventate un uomo onesto»</text>
+    <circle cx="130" cy="640" r="12" fill="#2e5f9a"/><text x="165" y="635" font-weight="bold" fill="#1f1b16">il signor Madeleine</text><text x="165" y="664" font-size="20" fill="#6f665a">industriale e sindaco; Javert lo sospetta</text>
+    <circle cx="130" cy="715" r="12" fill="#9a3b1b"/><text x="165" y="710" font-weight="bold" fill="#1f1b16">«Una tempesta sotto un cranio»</text><text x="165" y="739" font-size="20" fill="#6f665a">«Jean Valjean sono io»: si denuncia per salvare un innocente</text>
+    <circle cx="130" cy="790" r="12" fill="#2e5f9a"/><text x="165" y="785" font-weight="bold" fill="#1f1b16">Natale · salva Cosette</text><text x="165" y="814" font-size="20" fill="#6f665a">il secchio nel bosco, la bambola</text>
+    <circle cx="130" cy="865" r="12" fill="#2f6f4f"/><text x="165" y="860" font-weight="bold" fill="#1f1b16">giugno 1832 · la barricata</text><text x="165" y="889" font-size="20" fill="#6f665a">grazia Javert, salva Marius nelle fogne</text>
+    <circle cx="130" cy="940" r="12" fill="#1f1b16"/><text x="165" y="935" font-weight="bold" fill="#1f1b16">Javert nella Senna</text><text x="165" y="964" font-size="20" fill="#6f665a">il suo mondo di regole crolla</text>
+    <circle cx="130" cy="1010" r="14" fill="#b8860b"/><text x="165" y="1005" font-weight="bold" fill="#1f1b16">muore alla luce dei candelabri</text><text x="165" y="1034" font-size="20" fill="#6f665a">accanto a Cosette e Marius</text>
+  </g>
+
+  <g text-anchor="middle" font-size="21">
+    <rect x="50" y="1080" width="310" height="110" rx="16" fill="#2e5f9a"/><text x="205" y="1125" font-weight="bold" fill="#fff">Legge o misericordia?</text><text x="205" y="1158" fill="#fff">Javert contro Myriel</text>
+    <rect x="385" y="1080" width="310" height="110" rx="16" fill="#9a3b1b"/><text x="540" y="1125" font-weight="bold" fill="#fff">La miseria</text><text x="540" y="1158" fill="#fff">degrada uomini e donne</text>
+    <rect x="720" y="1080" width="310" height="110" rx="16" fill="#2f6f4f"/><text x="875" y="1125" font-weight="bold" fill="#fff">Si può cambiare</text><text x="875" y="1158" fill="#fff">se qualcuno ci crede</text>
+  </g>
+  <text x="540" y="1270" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">1885: due milioni di persone seguono il carro dei poveri fino al Panthéon</text>
+</svg>

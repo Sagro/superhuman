@@ -845,5 +845,82 @@
   "esempio": "La domenica a casa dei nonni era un convivio di tre ore.",
   "curiosita": "Per i Romani il banchetto era soprattutto un'occasione per stare insieme e parlare, non solo per mangiare: lo dice la parola stessa. Dante intitolò *Convivio* un'opera in cui voleva offrire a tutti il «pane» della sapienza.",
   "sinonimi": "banchetto, simposio, agape"
+ },
+ {
+  "id": "s12g1",
+  "parola": "aporia",
+  "accento": "aporìa",
+  "tipo": "sostantivo femminile",
+  "significato": "Un problema o una difficoltà logica che sembra non avere soluzione.",
+  "etimologia": "Dal greco *aporía*, «mancanza di passaggio», da *a-*, «senza», e *póros*, «passaggio, strada».",
+  "esempio": "Il ragionamento finisce in un'aporia: entrambe le soluzioni portano a una contraddizione.",
+  "curiosita": "I dialoghi giovanili di Platone finiscono spesso in un'aporia: Socrate e gli interlocutori scoprono di non sapere che cosa sia il coraggio o la giustizia. Il problema dell'induzione di Hume è una delle aporie più famose della filosofia moderna.",
+  "sinonimi": "impasse, vicolo cieco, contraddizione"
+ },
+ {
+  "id": "s12g2",
+  "parola": "autarchia",
+  "accento": "autarchìa",
+  "tipo": "sostantivo femminile",
+  "significato": "Autosufficienza economica di un paese, che vuole produrre da sé tutto ciò di cui ha bisogno senza importare.",
+  "etimologia": "Dal greco *autárkeia*, «bastare a se stessi», da *autós*, «sé», e *arkéin*, «bastare».",
+  "esempio": "Durante l'autarchia il caffè fu sostituito da surrogati fatti con orzo e cicoria.",
+  "curiosita": "Fu la politica economica del fascismo dopo le sanzioni del 1935: si promossero il lanital, una fibra tessile ricavata dal latte, e il carcadè al posto del tè. Per i filosofi greci, invece, l'autarchia era una virtù: il saggio che basta a se stesso.",
+  "sinonimi": "autosufficienza, protezionismo, chiusura"
+ },
+ {
+  "id": "s12g3",
+  "parola": "reietto",
+  "accento": "reiètto",
+  "tipo": "aggettivo e sostantivo",
+  "significato": "Respinto, emarginato, rifiutato dalla società.",
+  "etimologia": "Dal latino *reiectus*, participio di *reicere*, «gettare indietro, respingere».",
+  "esempio": "Il romanzo dà voce ai reietti, quelli che nessuno vuole vedere.",
+  "curiosita": "Jean Valjean, con il suo passaporto giallo da ex galeotto, è il reietto per eccellenza: tutti gli chiudono la porta in faccia, finché il vescovo Myriel non gliela apre. Dalla stessa radice viene «rigettare».",
+  "sinonimi": "emarginato, escluso, paria"
+ },
+ {
+  "id": "s12g4",
+  "parola": "terribilità",
+  "accento": "terribilità",
+  "tipo": "sostantivo femminile",
+  "significato": "Grandezza potente e quasi sovrumana, che incute stupore e timore; si dice soprattutto dell'arte di Michelangelo.",
+  "etimologia": "Da *terribile*, dal latino *terribilis*, «che fa paura», da *terrere*, «spaventare».",
+  "esempio": "Davanti al Mosè si capisce che cosa intendessero i contemporanei con la terribilità di Michelangelo.",
+  "curiosita": "Già nel Cinquecento si parlava della «terribilità» di Michelangelo e di Giulio II, due caratteri potenti e iracondi che si scontrarono per anni. Non era un difetto: indicava una forza capace di sgomentare.",
+  "sinonimi": "imponenza, grandiosità, veemenza"
+ },
+ {
+  "id": "s12g5",
+  "parola": "atavico",
+  "accento": "atàvico",
+  "tipo": "aggettivo",
+  "significato": "Che viene dagli antenati più lontani, ereditato da tempi antichissimi.",
+  "etimologia": "Dal latino *atavus*, «trisavolo, antenato», da *ad* e *avus*, «nonno».",
+  "esempio": "Ha una paura atavica dei serpenti, come molti esseri umani.",
+  "curiosita": "Si usa spesso per paure, istinti e abitudini così radicati da sembrare scritti nel DNA. A volte lo sono davvero: la genetica ha scoperto che portiamo ancora tracce dei geni dei Neanderthal.",
+  "sinonimi": "ancestrale, primordiale, ereditario"
+ },
+ {
+  "id": "s12g6",
+  "parola": "stentoreo",
+  "accento": "stentòreo",
+  "tipo": "aggettivo",
+  "significato": "Di voce, fortissima e potente.",
+  "etimologia": "Da Stentore, un guerriero greco dell'Iliade, la cui voce era forte come quella di cinquanta uomini.",
+  "esempio": "Con voce stentorea ha zittito tutta la sala.",
+  "curiosita": "Omero racconta che la dea Era prese l'aspetto di Stentore «dalla voce di bronzo» per incitare i Greci. Il contrario di una voce stentorea è una voce flebile, come quella del giovane Demostene prima dei suoi esercizi.",
+  "sinonimi": "tonante, potente, roboante"
+ },
+ {
+  "id": "s12g7",
+  "parola": "eloquio",
+  "accento": "elòquio",
+  "tipo": "sostantivo maschile",
+  "significato": "Il modo di parlare, soprattutto se fluido, curato ed efficace.",
+  "etimologia": "Dal latino *eloquium*, da *eloqui*, «parlare apertamente, esprimersi», composto di *ex* e *loqui*, «parlare».",
+  "esempio": "Il suo eloquio pacato conquistò anche i più scettici.",
+  "curiosita": "Viene dalla stessa radice di «eloquenza» e di «loquace». Un eloquio forbito è elegante e ricercato; un eloquio sciolto è fluido e spontaneo. Demostene e Cicerone sono i modelli antichi di eloquio.",
+  "sinonimi": "parlata, eloquenza, dizione"
  }
 ]

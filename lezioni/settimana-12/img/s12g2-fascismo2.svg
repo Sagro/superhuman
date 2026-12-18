@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Il regime fascista</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1926-1940 · consenso, impero, leggi razziali, guerra</text>
+
+  <text x="540" y="190" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Come si costruisce il consenso</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="210" width="230" height="170" rx="16" fill="#2e5f9a"/><text x="165" y="255" font-size="23" font-weight="bold" fill="#fff">La Chiesa</text><text x="165" y="292" fill="#fff">Patti lateranensi</text><text x="165" y="318" fill="#fff">1929: nasce</text><text x="165" y="344" fill="#fff">il Vaticano</text>
+    <rect x="300" y="210" width="230" height="170" rx="16" fill="#2e5f9a"/><text x="415" y="255" font-size="23" font-weight="bold" fill="#fff">I giovani</text><text x="415" y="292" fill="#fff">Balilla, sabato</text><text x="415" y="318" fill="#fff">fascista, libro</text><text x="415" y="344" fill="#fff">di testo unico</text>
+    <rect x="550" y="210" width="230" height="170" rx="16" fill="#2e5f9a"/><text x="665" y="255" font-size="23" font-weight="bold" fill="#fff">Il tempo libero</text><text x="665" y="292" fill="#fff">dopolavoro,</text><text x="665" y="318" fill="#fff">treni popolari,</text><text x="665" y="344" fill="#fff">colonie estive</text>
+    <rect x="800" y="210" width="230" height="170" rx="16" fill="#2e5f9a"/><text x="915" y="255" font-size="23" font-weight="bold" fill="#fff">La propaganda</text><text x="915" y="292" fill="#fff">radio, Istituto Luce,</text><text x="915" y="318" fill="#fff">«il Duce ha</text><text x="915" y="344" fill="#fff">sempre ragione»</text>
+  </g>
+
+  <text x="540" y="440" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">Le «battaglie» dell'economia</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="485">• battaglia del grano (1925) e della lira, «quota 90» (1927)</text>
+    <text x="70" y="520">• bonifica delle paludi pontine: Littoria (Latina), Sabaudia</text>
+    <text x="70" y="555">• IRI (1933): lo Stato padrone di banche e industrie fino al 2002</text>
+    <text x="70" y="590">• la lingua: il «voi» al posto del «lei», il tramezzino invece del sandwich</text>
+  </g>
+
+  <line x1="130" y1="650" x2="130" y2="1080" stroke="#1f1b16" stroke-width="4"/>
+  <g font-size="23">
+    <circle cx="130" cy="665" r="12" fill="#b8860b"/><text x="165" y="660" font-weight="bold" fill="#1f1b16">1935-36 · la guerra d'Etiopia</text><text x="165" y="690" font-size="21" fill="#6f665a">gas iprite; sanzioni; le fedi d'oro alla patria</text>
+    <circle cx="130" cy="745" r="12" fill="#b8860b"/><text x="165" y="740" font-weight="bold" fill="#1f1b16">9 maggio 1936 · l'impero</text><text x="165" y="770" font-size="21" fill="#6f665a">il massimo del consenso; poi le stragi di Addis Abeba</text>
+    <circle cx="130" cy="825" r="12" fill="#6f665a"/><text x="165" y="820" font-weight="bold" fill="#1f1b16">1936-39 · con Hitler</text><text x="165" y="850" font-size="21" fill="#6f665a">Asse, guerra di Spagna, Patto d'acciaio</text>
+    <circle cx="130" cy="905" r="14" fill="#9a3b1b"/><text x="165" y="900" font-weight="bold" fill="#9a3b1b">1938 · le leggi razziali</text><text x="165" y="930" font-size="21" fill="#6f665a">47.000 ebrei esclusi da scuole e lavoro; Fermi emigra</text>
+    <circle cx="130" cy="985" r="12" fill="#6f665a"/><text x="165" y="980" font-weight="bold" fill="#1f1b16">antifascisti</text><text x="165" y="1010" font-size="21" fill="#6f665a">confino (Carlo Levi), esilio, i Rosselli uccisi (1937)</text>
+    <circle cx="130" cy="1065" r="16" fill="#1f1b16"/><text x="165" y="1060" font-weight="bold" fill="#1f1b16">10 giugno 1940 · in guerra</text><text x="165" y="1090" font-size="21" fill="#6f665a">«qualche migliaio di morti» per sedersi al tavolo della pace</text>
+  </g>
+
+  <rect x="50" y="1140" width="980" height="110" rx="18" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="540" y="1185" text-anchor="middle" font-size="22" fill="#1f1b16">Il giuramento del 1931: su più di 1.200 professori universitari,</text>
+  <text x="540" y="1220" text-anchor="middle" font-size="22" font-weight="bold" fill="#9a3b1b">solo una dozzina rifiuta</text>
+  <text x="540" y="1300" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Paura e consenso insieme: è questo che rese possibile il ventennio</text>
+</svg>

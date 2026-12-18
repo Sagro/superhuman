@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Hume: l'abitudine e il dubbio</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1711-1776 · lo scettico allegro di Edimburgo</text>
+
+  <rect x="50" y="165" width="980" height="125" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="170" y="205" font-weight="bold" fill="#1f1b16">1739</text><text x="170" y="235" fill="#1f1b16">il Trattato</text><text x="170" y="262" fill="#6f665a">«nato morto»</text>
+    <text x="415" y="205" font-weight="bold" fill="#1f1b16">1748</text><text x="415" y="235" fill="#1f1b16">la Ricerca</text><text x="415" y="262" fill="#6f665a">sull'intelletto umano</text>
+    <text x="665" y="205" font-weight="bold" fill="#1f1b16">1763-65</text><text x="665" y="235" fill="#1f1b16">Parigi:</text><text x="665" y="262" fill="#6f665a">«le bon David»</text>
+    <text x="910" y="205" font-weight="bold" fill="#1f1b16">1776</text><text x="910" y="235" fill="#1f1b16">muore sereno</text><text x="910" y="262" fill="#6f665a">scherzando su Caronte</text>
+  </g>
+
+  <!-- causalità -->
+  <text x="540" y="350" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2e5f9a">La causa è un'abitudine</text>
+  <circle cx="160" cy="440" r="42" fill="#9a3b1b"/>
+  <line x1="215" y1="440" x2="330" y2="440" stroke="#9a3b1b" stroke-width="4" stroke-dasharray="10 8"/>
+  <circle cx="380" cy="440" r="42" fill="#b8860b"/>
+  <text x="270" y="515" text-anchor="middle" font-size="21" fill="#1f1b16">vediamo: A, poi B</text>
+  <text x="270" y="545" text-anchor="middle" font-size="21" fill="#6f665a">mai la «forza» tra le due</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="500" y="420">visto mille volte insieme</text>
+    <text x="500" y="452">→ ci aspettiamo B appena vediamo A</text>
+    <text x="500" y="500" font-weight="bold" fill="#2e5f9a">la «necessità» sta nella mente,</text>
+    <text x="500" y="530" font-weight="bold" fill="#2e5f9a">non nelle cose</text>
+  </g>
+  <text x="540" y="600" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«L'abitudine è la grande guida della vita umana»</text>
+
+  <!-- quattro idee -->
+  <g text-anchor="middle">
+    <rect x="50" y="635" width="475" height="200" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="680" font-size="25" font-weight="bold" fill="#fff">Il problema dell'induzione</text>
+    <text x="287" y="718" font-size="20" fill="#fff">nessuna prova logica che</text>
+    <text x="287" y="744" font-size="20" fill="#fff">il sole sorgerà domani</text>
+    <text x="287" y="790" font-size="20" font-style="italic" fill="#fff">il tacchino di Russell,</text>
+    <text x="287" y="816" font-size="20" font-style="italic" fill="#fff">i cigni neri</text>
+    <rect x="555" y="635" width="475" height="200" rx="18" fill="#2f6f4f"/>
+    <text x="792" y="680" font-size="25" font-weight="bold" fill="#fff">L'io</text>
+    <text x="792" y="718" font-size="20" fill="#fff">non una sostanza, ma</text>
+    <text x="792" y="744" font-size="20" fill="#fff">un fascio di percezioni</text>
+    <text x="792" y="790" font-size="20" font-style="italic" fill="#fff">contro il «penso, dunque sono»</text>
+    <text x="792" y="816" font-size="20" font-style="italic" fill="#fff">di Cartesio</text>
+    <rect x="50" y="855" width="475" height="200" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="900" font-size="25" font-weight="bold" fill="#fff">Ragione e passioni</text>
+    <text x="287" y="938" font-size="20" fill="#fff">la ragione è «schiava</text>
+    <text x="287" y="964" font-size="20" fill="#fff">delle passioni»</text>
+    <text x="287" y="1010" font-size="20" font-style="italic" fill="#fff">e da «è» non segue «deve»</text>
+    <rect x="555" y="855" width="475" height="200" rx="18" fill="#b8860b"/>
+    <text x="792" y="900" font-size="25" font-weight="bold" fill="#fff">I miracoli</text>
+    <text x="792" y="938" font-size="20" fill="#fff">la fiducia va proporzionata</text>
+    <text x="792" y="964" font-size="20" fill="#fff">alle prove</text>
+    <text x="792" y="1010" font-size="20" font-style="italic" fill="#fff">affermazioni straordinarie,</text>
+    <text x="792" y="1036" font-size="20" font-style="italic" fill="#fff">prove straordinarie</text>
+  </g>
+
+  <text x="540" y="1125" text-anchor="middle" font-size="22" fill="#1f1b16">Da Locke prende l'empirismo; sveglia Kant dal «sonno dogmatico»;</text>
+  <text x="540" y="1157" text-anchor="middle" font-size="22" fill="#1f1b16">ispira Einstein e Popper</text>
+  <text x="540" y="1250" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Io pranzo, gioco una partita a backgammon e sto allegro con i miei amici»</text>
+</svg>

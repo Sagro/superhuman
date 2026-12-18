@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Michelangelo</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1475-1564 · scultore, pittore, architetto, poeta</text>
+
+  <line x1="90" y1="230" x2="990" y2="230" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="140" cy="230" r="11" fill="#6f665a"/><text x="140" y="205" font-weight="bold" fill="#1f1b16">1488</text><text x="140" y="265" fill="#1f1b16">Firenze</text><text x="140" y="290" fill="#6f665a">dai Medici</text>
+    <circle cx="320" cy="230" r="11" fill="#9a3b1b"/><text x="320" y="205" font-weight="bold" fill="#1f1b16">1499</text><text x="320" y="265" fill="#1f1b16">Roma</text><text x="320" y="290" fill="#6f665a">la Pietà</text>
+    <circle cx="500" cy="230" r="11" fill="#9a3b1b"/><text x="500" y="205" font-weight="bold" fill="#1f1b16">1504</text><text x="500" y="265" fill="#1f1b16">Firenze</text><text x="500" y="290" fill="#6f665a">il David</text>
+    <circle cx="680" cy="230" r="11" fill="#2e5f9a"/><text x="680" y="205" font-weight="bold" fill="#1f1b16">1508-12</text><text x="680" y="265" fill="#1f1b16">Roma</text><text x="680" y="290" fill="#6f665a">la volta Sistina</text>
+    <circle cx="860" cy="230" r="11" fill="#2e5f9a"/><text x="860" y="205" font-weight="bold" fill="#1f1b16">1536-41</text><text x="860" y="265" fill="#1f1b16">Roma</text><text x="860" y="290" fill="#6f665a">il Giudizio</text>
+    <circle cx="980" cy="230" r="11" fill="#1f1b16"/><text x="980" y="205" font-weight="bold" fill="#1f1b16">1564</text><text x="980" y="265" fill="#1f1b16">muore</text><text x="980" y="290" fill="#6f665a">a 88 anni</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="330" width="310" height="420" rx="18" fill="#9a3b1b"/>
+    <text x="205" y="378" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Scultura</text>
+    <text x="205" y="425" font-size="21" font-weight="bold" fill="#fff">Pietà (1499)</text><text x="205" y="453" font-size="19" fill="#fff">a 24 anni; la sola firma</text>
+    <text x="205" y="505" font-size="21" font-weight="bold" fill="#fff">David (1504)</text><text x="205" y="533" font-size="19" fill="#fff">dal «Gigante» rovinato;</text><text x="205" y="557" font-size="19" fill="#fff">prima della lotta</text>
+    <text x="205" y="609" font-size="21" font-weight="bold" fill="#fff">Mosè e Prigioni</text><text x="205" y="637" font-size="19" fill="#fff">la «tragedia della</text><text x="205" y="661" font-size="19" fill="#fff">sepoltura» di Giulio II</text>
+    <rect x="385" y="330" width="310" height="420" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="378" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Pittura</text>
+    <text x="540" y="425" font-size="21" font-weight="bold" fill="#fff">Volta Sistina</text><text x="540" y="453" font-size="19" fill="#fff">quattro anni, in piedi,</text><text x="540" y="477" font-size="19" fill="#fff">più di 300 figure</text>
+    <text x="540" y="529" font-size="21" font-weight="bold" fill="#fff">Creazione di Adamo</text><text x="540" y="557" font-size="19" fill="#fff">le dita che non</text><text x="540" y="581" font-size="19" fill="#fff">si toccano</text>
+    <text x="540" y="633" font-size="21" font-weight="bold" fill="#fff">Giudizio universale</text><text x="540" y="661" font-size="19" fill="#fff">Biagio-Minosse;</text><text x="540" y="685" font-size="19" fill="#fff">il «Braghettone»</text>
+    <rect x="720" y="330" width="310" height="420" rx="18" fill="#2f6f4f"/>
+    <text x="875" y="378" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Architettura</text>
+    <text x="875" y="425" font-size="21" font-weight="bold" fill="#fff">San Lorenzo</text><text x="875" y="453" font-size="19" fill="#fff">Biblioteca e tombe</text><text x="875" y="477" font-size="19" fill="#fff">dei Medici</text>
+    <text x="875" y="529" font-size="21" font-weight="bold" fill="#fff">Campidoglio</text><text x="875" y="557" font-size="19" fill="#fff">la piazza</text><text x="875" y="581" font-size="19" fill="#fff">con la stella</text>
+    <text x="875" y="633" font-size="21" font-weight="bold" fill="#fff">Cupola di San Pietro</text><text x="875" y="661" font-size="19" fill="#fff">a più di 70 anni,</text><text x="875" y="685" font-size="19" fill="#fff">gratis, «per amor di Dio»</text>
+  </g>
+
+  <rect x="50" y="790" width="980" height="160" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="840" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#b8860b">La statua è già nel blocco</text>
+  <text x="540" y="882" text-anchor="middle" font-size="21" fill="#1f1b16">scolpire è togliere, non aggiungere: liberare la figura dal marmo</text>
+  <text x="540" y="916" text-anchor="middle" font-size="21" fill="#6f665a">il «non finito» dei Prigioni: corpi che lottano per uscire dalla pietra</text>
+
+  <text x="540" y="1015" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Quattro storie da raccontare</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="1060">• il latte della balia di Settignano, figlia di scalpellini</text>
+    <text x="70" y="1097">• il naso rotto da Torrigiano, e il naso del David per Soderini</text>
+    <text x="70" y="1134">• Giulio II che sale sul ponteggio: «Quando finisci?» «Quando potrò»</text>
+    <text x="70" y="1171">• il corpo portato a Firenze di nascosto, come una balla di merce</text>
+  </g>
+  <text x="540" y="1265" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Il primo artista chiamato «divino»</text>
+</svg>

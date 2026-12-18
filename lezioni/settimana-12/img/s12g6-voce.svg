@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Voce, pause e ritmo</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">come dici le cose conta quanto cosa dici</text>
+
+  <g font-size="21">
+    <rect x="50" y="165" width="475" height="140" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="75" y="205" font-weight="bold" fill="#1f1b16">Demostene</text>
+    <text x="75" y="240" fill="#1f1b16">sassolini in bocca, discorsi</text>
+    <text x="75" y="270" fill="#6f665a">contro le onde del mare</text>
+    <rect x="555" y="165" width="475" height="140" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="580" y="205" font-weight="bold" fill="#1f1b16">Giorgio VI, 1939</text>
+    <text x="580" y="240" fill="#1f1b16">balbettava: con Logue segnava</text>
+    <text x="580" y="270" fill="#6f665a">pause e respiri sul testo</text>
+  </g>
+
+  <text x="540" y="365" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">I cinque strumenti della voce</text>
+  <g text-anchor="middle">
+    <rect x="50" y="385" width="180" height="190" rx="16" fill="#2e5f9a"/><text x="140" y="430" font-size="22" font-weight="bold" fill="#fff">Velocità</text><text x="140" y="470" font-size="19" fill="#fff">rallenta</text><text x="140" y="496" font-size="19" fill="#fff">e varia;</text><text x="140" y="522" font-size="19" fill="#fff">120-160</text><text x="140" y="548" font-size="19" fill="#fff">parole/minuto</text>
+    <rect x="250" y="385" width="180" height="190" rx="16" fill="#9a3b1b"/><text x="340" y="430" font-size="22" font-weight="bold" fill="#fff">Pause</text><text x="340" y="470" font-size="19" fill="#fff">prima: attesa</text><text x="340" y="496" font-size="19" fill="#fff">dopo: memoria</text><text x="340" y="522" font-size="19" fill="#fff">al posto</text><text x="340" y="548" font-size="19" fill="#fff">degli «ehm»</text>
+    <rect x="450" y="385" width="180" height="190" rx="16" fill="#2f6f4f"/><text x="540" y="430" font-size="22" font-weight="bold" fill="#fff">Enfasi</text><text x="540" y="470" font-size="19" fill="#fff">l'accento</text><text x="540" y="496" font-size="19" fill="#fff">cambia il</text><text x="540" y="522" font-size="19" fill="#fff">significato</text>
+    <rect x="650" y="385" width="180" height="190" rx="16" fill="#b8860b"/><text x="740" y="430" font-size="22" font-weight="bold" fill="#fff">Tono</text><text x="740" y="470" font-size="19" fill="#fff">le affermazioni</text><text x="740" y="496" font-size="19" fill="#fff">scendono</text><text x="740" y="522" font-size="19" fill="#fff">alla fine</text>
+    <rect x="850" y="385" width="180" height="190" rx="16" fill="#6f665a"/><text x="940" y="430" font-size="22" font-weight="bold" fill="#fff">Respiro</text><text x="940" y="470" font-size="19" fill="#fff">dalla pancia;</text><text x="940" y="496" font-size="19" fill="#fff">tre respiri</text><text x="940" y="522" font-size="19" fill="#fff">lenti prima</text><text x="940" y="548" font-size="19" fill="#fff">di parlare</text>
+  </g>
+
+  <!-- enfasi -->
+  <text x="540" y="640" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2f6f4f">Stessa frase, significati diversi</text>
+  <g font-size="22" fill="#1f1b16">
+    <text x="70" y="685"><tspan font-weight="bold" fill="#2f6f4f">Non</tspan> ho detto che lui ha rubato i soldi <tspan fill="#6f665a" font-size="19">(lo nego)</tspan></text>
+    <text x="70" y="722">Non ho detto che <tspan font-weight="bold" fill="#2f6f4f">lui</tspan> ha rubato i soldi <tspan fill="#6f665a" font-size="19">(è stato un altro)</tspan></text>
+    <text x="70" y="759">Non ho detto che lui ha <tspan font-weight="bold" fill="#2f6f4f">rubato</tspan> i soldi <tspan fill="#6f665a" font-size="19">(li ha presi in prestito)</tspan></text>
+  </g>
+
+  <!-- mito -->
+  <rect x="50" y="800" width="980" height="130" rx="18" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="540" y="845" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">Il mito del 7% (Mehrabian)</text>
+  <text x="540" y="880" text-anchor="middle" font-size="20" fill="#1f1b16">valeva solo per singole parole dette con un tono contraddittorio:</text>
+  <text x="540" y="908" text-anchor="middle" font-size="20" fill="#6f665a">le parole contano; ma se tono e parole litigano, crediamo al tono</text>
+
+  <!-- esercizi -->
+  <text x="540" y="990" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Per allenarsi</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="1035">• registrati e conta i riempitivi: «ehm», «cioè», «tipo»</text>
+    <text x="70" y="1072">• segna il testo: / pausa breve, // pausa lunga, parole chiave sottolineate</text>
+    <text x="70" y="1109">• rifai lo stesso racconto più lento del 20%, con tre pause vere</text>
+    <text x="70" y="1146">• alterna frasi lunghe e frasi brevi. Così.</text>
+  </g>
+  <text x="540" y="1245" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Nessuna parola è efficace quanto una pausa al momento giusto» (Mark Twain)</text>
+</svg>
