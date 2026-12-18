@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <defs><marker id="f" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#6f665a"/></marker></defs>
+  <text x="540" y="86" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Prometeo e Pandora</text>
+  <text x="540" y="132" text-anchor="middle" font-size="26" fill="#6f665a">un furto, due punizioni (Esiodo, c. 700 a.C.)</text>
+
+  <!-- 1 -->
+  <rect x="140" y="170" width="800" height="120" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="170" y="215" font-size="24" font-weight="bold" fill="#b8860b">1 · L'INGANNO DI MECONE</text>
+  <text x="170" y="258" font-size="24" fill="#1f1b16">agli uomini la carne, agli dei le ossa coperte di grasso</text>
+  <line x1="540" y1="292" x2="540" y2="326" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+  <!-- 2 -->
+  <rect x="140" y="334" width="800" height="120" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="170" y="379" font-size="24" font-weight="bold" fill="#b8860b">2 · IL FURTO DEL FUOCO</text>
+  <text x="170" y="422" font-size="23" fill="#1f1b16">Zeus toglie il fuoco; Prometeo lo ruba in un ramo di nartece</text>
+
+  <!-- biforcazione -->
+  <line x1="540" y1="456" x2="290" y2="520" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+  <line x1="540" y1="456" x2="790" y2="520" stroke="#6f665a" stroke-width="3" marker-end="url(#f)"/>
+  <text x="540" y="505" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">la vendetta di Zeus</text>
+
+  <!-- punizione Prometeo -->
+  <rect x="50" y="530" width="470" height="300" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="285" y="575" text-anchor="middle" font-size="26" font-weight="bold" fill="#9a3b1b">A PROMETEO</text>
+  <text x="80" y="625" font-size="24" fill="#1f1b16">incatenato a una rupe</text>
+  <text x="80" y="660" font-size="24" fill="#1f1b16">del Caucaso</text>
+  <text x="80" y="710" font-size="24" fill="#1f1b16">un'aquila gli divora il fegato,</text>
+  <text x="80" y="745" font-size="24" fill="#1f1b16">che ricresce ogni notte</text>
+  <text x="80" y="800" font-size="23" font-style="italic" fill="#9a3b1b">lo libera Eracle</text>
+
+  <!-- punizione uomini -->
+  <rect x="560" y="530" width="470" height="300" rx="20" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="795" y="575" text-anchor="middle" font-size="26" font-weight="bold" fill="#2e5f9a">AGLI UOMINI</text>
+  <text x="590" y="625" font-size="24" fill="#1f1b16">Pandora, «tutti i doni»,</text>
+  <text x="590" y="660" font-size="24" fill="#1f1b16">sposa Epimeteo</text>
+  <text x="590" y="710" font-size="24" fill="#1f1b16">apre la giara: escono</text>
+  <text x="590" y="745" font-size="24" fill="#1f1b16">tutti i mali del mondo</text>
+  <text x="590" y="800" font-size="23" font-style="italic" fill="#2e5f9a">dentro resta la speranza</text>
+
+  <!-- fratelli -->
+  <rect x="50" y="865" width="980" height="120" rx="20" fill="#f3ead8"/>
+  <text x="540" y="912" text-anchor="middle" font-size="25" fill="#1f1b16"><tspan font-weight="bold">Pro-meteo</tspan> «pensa prima» · <tspan font-weight="bold">Epi-meteo</tspan> «pensa dopo»</text>
+  <text x="540" y="955" text-anchor="middle" font-size="23" fill="#6f665a">la giara (pithos) divenne «scatola» per un errore di Erasmo</text>
+
+  <!-- eredità -->
+  <text x="540" y="1050" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Il fuoco che passa di mano</text>
+  <g font-size="23" text-anchor="middle">
+    <rect x="50" y="1080" width="300" height="130" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="200" y="1125" font-weight="bold" fill="#1f1b16">Eschilo</text>
+    <text x="200" y="1160" fill="#1f1b16">Prometeo incatenato,</text>
+    <text x="200" y="1190" fill="#1f1b16">il ribelle</text>
+    <rect x="390" y="1080" width="300" height="130" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="540" y="1125" font-weight="bold" fill="#1f1b16">Mary Shelley, 1818</text>
+    <text x="540" y="1160" fill="#1f1b16">Frankenstein,</text>
+    <text x="540" y="1190" fill="#1f1b16">il moderno Prometeo</text>
+    <rect x="730" y="1080" width="300" height="130" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="880" y="1125" font-weight="bold" fill="#1f1b16">Oggi</text>
+    <text x="880" y="1160" fill="#1f1b16">bomba atomica,</text>
+    <text x="880" y="1190" fill="#1f1b16">intelligenza artificiale</text>
+  </g>
+  <text x="540" y="1285" text-anchor="middle" font-size="25" font-style="italic" fill="#6f665a">«un male in cambio del fuoco» (Esiodo)</text>
+</svg>

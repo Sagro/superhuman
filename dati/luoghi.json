@@ -138,5 +138,21 @@
 {"nome": "Rainhill", "lat": 53.42, "lon": -2.76, "testo": "La gara vinta dalla Rocket (1829)", "lezione": "s04g5"},
 {"nome": "Napoli-Portici", "lat": 40.81, "lon": 14.34, "testo": "La prima ferrovia italiana (1839)", "lezione": "s04g5"},
 {"nome": "Londra", "lat": 51.5, "lon": -0.13, "testo": "Le cene di Jennie Jerome con Gladstone e Disraeli", "lezione": "s04g6"},
-{"nome": "Napoli, Museo Archeologico", "lat": 40.853, "lon": 14.25, "testo": "Il busto di Zenone di Cizio", "lezione": "s04g6"}
+{"nome": "Napoli, Museo Archeologico", "lat": 40.853, "lon": 14.25, "testo": "Il busto di Zenone di Cizio", "lezione": "s04g6"},
+{"nome": "Stoà Pecile, Atene", "lat": 37.9763, "lon": 23.7243, "testo": "Il portico dipinto dove insegnava Zenone: da stoà, «stoici»", "lezione": "s05g1"},
+{"nome": "Cizio (Larnaca)", "lat": 34.9167, "lon": 33.6333, "testo": "Città natale di Zenone, sull'isola di Cipro", "lezione": "s05g1"},
+{"nome": "Campidoglio, Roma", "lat": 41.8933, "lon": 12.4828, "testo": "La statua equestre di Marco Aurelio, salvata perché scambiata per Costantino", "lezione": "s05g1"},
+{"nome": "Pavia", "lat": 45.1847, "lon": 9.1582, "testo": "1525: Francesco I sconfitto e catturato dall'esercito di Carlo V", "lezione": "s05g2"},
+{"nome": "Castel Sant'Angelo, Roma", "lat": 41.9031, "lon": 12.4663, "testo": "1527: il papa vi si rifugia durante il sacco di Roma", "lezione": "s05g2"},
+{"nome": "Napoli, piazza del Mercato", "lat": 40.8467, "lon": 14.266, "testo": "1647: la rivolta di Masaniello", "lezione": "s05g2"},
+{"nome": "Reggia di Caserta", "lat": 41.0733, "lon": 14.3266, "testo": "La reggia dei Borbone, progettata da Vanvitelli per rivaleggiare con Versailles", "lezione": "s05g2"},
+{"nome": "Torino", "lat": 45.0703, "lon": 7.6869, "testo": "1563: Emanuele Filiberto vi sposta la capitale dei Savoia", "lezione": "s05g2"},
+{"nome": "Milano", "lat": 45.4642, "lon": 9.19, "testo": "1764: Beccaria pubblica Dei delitti e delle pene", "lezione": "s05g2"},
+{"nome": "Covent Garden, Londra", "lat": 51.5129, "lon": -0.1222, "testo": "1833: Ira Aldridge è Otello", "lezione": "s05g3"},
+{"nome": "Messina", "lat": 38.1938, "lon": 15.554, "testo": "Dove è ambientata Molto rumore per nulla", "lezione": "s05g3"},
+{"nome": "Mecone (Sicione)", "lat": 37.98, "lon": 22.72, "testo": "Il luogo mitico in cui Prometeo ingannò Zeus, identificato con Sicione", "lezione": "s05g4"},
+{"nome": "Villa Diodati, Ginevra", "lat": 46.2297, "lon": 6.1747, "testo": "1816: Mary Shelley vi inventa Frankenstein", "lezione": "s05g4"},
+{"nome": "Madrid, stazione di Atocha", "lat": 40.4065, "lon": -3.6893, "testo": "2004: le bombe sui treni e il caso Mayfield", "lezione": "s05g5"},
+{"nome": "Mount Vernon", "lat": 38.7293, "lon": -77.1073, "testo": "1799: Washington muore dopo i salassi", "lezione": "s05g5"},
+{"nome": "Jefferson Memorial, Washington", "lat": 38.8814, "lon": -77.0365, "testo": "Il racconto dei cinque perché: bastò accendere le luci più tardi", "lezione": "s05g6"}
 ]

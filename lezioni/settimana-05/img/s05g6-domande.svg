@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">L'arte di fare domande</text>
+  <text x="540" y="134" text-anchor="middle" font-size="25" fill="#6f665a">«Hai fatto una buona domanda oggi?» (la madre di Isidor Rabi)</text>
+
+  <!-- aperte / chiuse -->
+  <rect x="50" y="175" width="470" height="230" rx="20" fill="#fff" stroke="#6f665a" stroke-width="3"/>
+  <text x="285" y="220" text-anchor="middle" font-size="27" font-weight="bold" fill="#6f665a">CHIUSE</text>
+  <text x="80" y="265" font-size="24" fill="#1f1b16">sì, no, un dato</text>
+  <text x="80" y="305" font-size="23" font-style="italic" fill="#1f1b16">«Ti è piaciuto il film?»</text>
+  <text x="80" y="360" font-size="22" fill="#6f665a">per verificare e decidere;</text>
+  <text x="80" y="390" font-size="22" fill="#6f665a">troppe sembrano un interrogatorio</text>
+
+  <rect x="560" y="175" width="470" height="230" rx="20" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="795" y="220" text-anchor="middle" font-size="27" font-weight="bold" fill="#2f6f4f">APERTE</text>
+  <text x="590" y="265" font-size="24" fill="#1f1b16">come, che cosa, raccontami</text>
+  <text x="590" y="305" font-size="23" font-style="italic" fill="#1f1b16">«Che cosa ti ha colpito?»</text>
+  <text x="590" y="360" font-size="22" fill="#6f665a">fanno raccontare e portano</text>
+  <text x="590" y="390" font-size="22" fill="#6f665a">dove non ti aspetti</text>
+
+  <!-- approfondimento -->
+  <rect x="50" y="430" width="980" height="150" rx="20" fill="#2f6f4f"/>
+  <text x="80" y="477" font-size="26" font-weight="bold" fill="#fff">LA PIÙ PREZIOSA: la domanda di approfondimento</text>
+  <text x="80" y="520" font-size="24" fill="#fff">«E poi com'è andata?» «Che cosa intendi con difficile?»</text>
+  <text x="80" y="558" font-size="22" fill="#e8f1ec">chi ne fa di più piace di più (Harvard, 2017)</text>
+
+  <!-- suggestive -->
+  <rect x="50" y="605" width="980" height="175" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="650" font-size="26" font-weight="bold" fill="#9a3b1b">ATTENZIONE: le domande suggestive</text>
+  <text x="80" y="695" font-size="24" fill="#1f1b16">«urtate» → 55 km/h          «schiantate» → 65 km/h</text>
+  <text x="80" y="735" font-size="23" fill="#1f1b16">e dopo una settimana si «ricordano» vetri rotti mai visti</text>
+  <text x="80" y="767" font-size="21" fill="#6f665a">Loftus e Palmer, 1974</text>
+
+  <!-- tecniche -->
+  <text x="60" y="845" font-size="24" font-weight="bold" fill="#2e5f9a">TRE TECNICHE</text>
+  <g font-size="23" fill="#1f1b16">
+    <rect x="50" y="860" width="310" height="170" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="2"/>
+    <text x="70" y="900" font-weight="bold">Le cinque W</text>
+    <text x="70" y="935">chi, che cosa,</text>
+    <text x="70" y="968">quando, dove,</text>
+    <text x="70" y="1001">e soprattutto perché</text>
+    <rect x="385" y="860" width="310" height="170" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="2"/>
+    <text x="405" y="900" font-weight="bold">Colombo</text>
+    <text x="405" y="935">la domanda decisiva</text>
+    <text x="405" y="968">alla fine: «Ah, ancora</text>
+    <text x="405" y="1001">una cosa…»</text>
+    <rect x="720" y="860" width="310" height="170" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="2"/>
+    <text x="740" y="900" font-weight="bold">I cinque perché</text>
+    <text x="740" y="935">dal sintomo alla</text>
+    <text x="740" y="968">causa vera</text>
+    <text x="740" y="1001">(Toyota)</text>
+  </g>
+
+  <!-- false domande -->
+  <text x="60" y="1090" font-size="24" font-weight="bold" fill="#6f665a">DA EVITARE</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="60" y="1135">retorica: «Ma ti sembra il modo?» è un rimprovero travestito</text>
+    <text x="60" y="1175">trappola: «Hai smesso di…?» contiene un presupposto falso</text>
+    <text x="60" y="1215">arma: fatta per vincere, non per sapere</text>
+  </g>
+  <text x="540" y="1290" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">Il «perché?» suona come un'accusa: «che cosa ti ha portato a…?» no.</text>
+</svg>

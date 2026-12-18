@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="90" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Chi comandava in Italia</text>
+  <text x="540" y="136" text-anchor="middle" font-size="26" fill="#6f665a">dal 1500 al 1800: tre secoli di padroni stranieri</text>
+
+  <!-- intestazioni -->
+  <text x="405" y="205" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1559-1700</text>
+  <text x="405" y="234" text-anchor="middle" font-size="21" fill="#6f665a">il secolo spagnolo</text>
+  <text x="790" y="205" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">dopo il 1720-1748</text>
+  <text x="790" y="234" text-anchor="middle" font-size="21" fill="#6f665a">dopo le guerre di successione</text>
+
+  <g font-size="25">
+    <!-- righe -->
+    <rect x="40" y="260" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="308" font-weight="bold" fill="#1f1b16">Milano</text>
+    <rect x="290" y="275" width="230" height="46" rx="23" fill="#9a3b1b"/><text x="405" y="306" text-anchor="middle" fill="#fff">Spagna</text>
+    <rect x="675" y="275" width="230" height="46" rx="23" fill="#2e5f9a"/><text x="790" y="306" text-anchor="middle" fill="#fff">Austria</text>
+
+    <rect x="40" y="346" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="394" font-weight="bold" fill="#1f1b16">Napoli e Sicilia</text>
+    <rect x="290" y="361" width="230" height="46" rx="23" fill="#9a3b1b"/><text x="405" y="392" text-anchor="middle" fill="#fff">Spagna</text>
+    <rect x="675" y="361" width="230" height="46" rx="23" fill="#b8860b"/><text x="790" y="392" text-anchor="middle" fill="#fff">Borbone (1734)</text>
+
+    <rect x="40" y="432" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="480" font-weight="bold" fill="#1f1b16">Sardegna</text>
+    <rect x="290" y="447" width="230" height="46" rx="23" fill="#9a3b1b"/><text x="405" y="478" text-anchor="middle" fill="#fff">Spagna</text>
+    <rect x="675" y="447" width="230" height="46" rx="23" fill="#2f6f4f"/><text x="790" y="478" text-anchor="middle" fill="#fff">Savoia (1720)</text>
+
+    <rect x="40" y="518" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="566" font-weight="bold" fill="#1f1b16">Piemonte</text>
+    <rect x="290" y="533" width="230" height="46" rx="23" fill="#2f6f4f"/><text x="405" y="564" text-anchor="middle" fill="#fff">Savoia</text>
+    <rect x="675" y="533" width="230" height="46" rx="23" fill="#2f6f4f"/><text x="790" y="564" text-anchor="middle" fill="#fff">Savoia</text>
+
+    <rect x="40" y="604" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="652" font-weight="bold" fill="#1f1b16">Venezia</text>
+    <rect x="290" y="619" width="230" height="46" rx="23" fill="#6f665a"/><text x="405" y="650" text-anchor="middle" fill="#fff">Repubblica</text>
+    <rect x="675" y="619" width="230" height="46" rx="23" fill="#6f665a"/><text x="790" y="650" text-anchor="middle" fill="#fff">fino al 1797</text>
+
+    <rect x="40" y="690" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="738" font-weight="bold" fill="#1f1b16">Centro</text>
+    <rect x="290" y="705" width="230" height="46" rx="23" fill="#6f665a"/><text x="405" y="736" text-anchor="middle" fill="#fff">Papa</text>
+    <rect x="675" y="705" width="230" height="46" rx="23" fill="#6f665a"/><text x="790" y="736" text-anchor="middle" fill="#fff">Papa</text>
+
+    <rect x="40" y="776" width="1000" height="76" rx="12" fill="#fff"/>
+    <text x="60" y="824" font-weight="bold" fill="#1f1b16">Toscana</text>
+    <rect x="290" y="791" width="230" height="46" rx="23" fill="#6f665a"/><text x="405" y="822" text-anchor="middle" fill="#fff">Medici</text>
+    <rect x="675" y="791" width="230" height="46" rx="23" fill="#2e5f9a"/><text x="790" y="822" text-anchor="middle" fill="#fff">Lorena</text>
+  </g>
+  <text x="540" y="890" text-anchor="middle" font-size="21" fill="#6f665a">rosso Spagna · blu Austria · oro Borbone · verde Savoia · grigio Stati italiani</text>
+
+  <!-- date chiave -->
+  <text x="540" y="965" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Le date da ricordare</text>
+  <line x1="80" y1="1040" x2="1000" y2="1040" stroke="#6f665a" stroke-width="3"/>
+  <g font-size="22" text-anchor="middle">
+    <circle cx="120" cy="1040" r="11" fill="#9a3b1b"/><text x="120" y="1010" font-weight="bold" fill="#1f1b16">1525</text>
+    <text x="120" y="1080" fill="#1f1b16">Pavia</text>
+    <circle cx="260" cy="1040" r="11" fill="#9a3b1b"/><text x="260" y="1010" font-weight="bold" fill="#1f1b16">1527</text>
+    <text x="260" y="1080" fill="#1f1b16">sacco</text><text x="260" y="1108" fill="#1f1b16">di Roma</text>
+    <circle cx="400" cy="1040" r="11" fill="#9a3b1b"/><text x="400" y="1010" font-weight="bold" fill="#1f1b16">1559</text>
+    <text x="400" y="1080" fill="#1f1b16">Cateau-</text><text x="400" y="1108" fill="#1f1b16">Cambrésis</text>
+    <circle cx="540" cy="1040" r="11" fill="#9a3b1b"/><text x="540" y="1010" font-weight="bold" fill="#1f1b16">1647</text>
+    <text x="540" y="1080" fill="#1f1b16">Masaniello</text>
+    <circle cx="680" cy="1040" r="11" fill="#2e5f9a"/><text x="680" y="1010" font-weight="bold" fill="#1f1b16">1764</text>
+    <text x="680" y="1080" fill="#1f1b16">Beccaria</text>
+    <circle cx="820" cy="1040" r="11" fill="#2e5f9a"/><text x="820" y="1010" font-weight="bold" fill="#1f1b16">1786</text>
+    <text x="820" y="1080" fill="#1f1b16">Toscana:</text><text x="820" y="1108" fill="#1f1b16">via la pena</text><text x="820" y="1136" fill="#1f1b16">di morte</text>
+    <circle cx="960" cy="1040" r="11" fill="#6f665a"/><text x="960" y="1010" font-weight="bold" fill="#1f1b16">1797</text>
+    <text x="960" y="1080" fill="#1f1b16">fine di</text><text x="960" y="1108" fill="#1f1b16">Venezia</text>
+  </g>
+  <rect x="160" y="1200" width="760" height="80" rx="40" fill="#b8860b"/>
+  <text x="540" y="1250" text-anchor="middle" font-size="27" font-style="italic" fill="#fff">«Francia o Spagna, purché se magna»</text>
+</svg>

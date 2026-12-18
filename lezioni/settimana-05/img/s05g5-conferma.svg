@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Il bias di conferma</text>
+  <text x="540" y="134" text-anchor="middle" font-size="25" fill="#6f665a">cerchiamo le prove che ci danno ragione, non quelle che ci smentiscono</text>
+
+  <!-- ciclo -->
+  <circle cx="540" cy="360" r="160" fill="none" stroke="#9a3b1b" stroke-width="4" stroke-dasharray="14 10"/>
+  <rect x="400" y="180" width="280" height="64" rx="32" fill="#9a3b1b"/>
+  <text x="540" y="222" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">ho un'idea</text>
+  <rect x="690" y="330" width="330" height="64" rx="32" fill="#9a3b1b"/>
+  <text x="855" y="372" text-anchor="middle" font-size="25" font-weight="bold" fill="#fff">cerco conferme</text>
+  <rect x="400" y="480" width="280" height="64" rx="32" fill="#9a3b1b"/>
+  <text x="540" y="522" text-anchor="middle" font-size="25" font-weight="bold" fill="#fff">le trovo</text>
+  <rect x="60" y="330" width="330" height="64" rx="32" fill="#9a3b1b"/>
+  <text x="225" y="372" text-anchor="middle" font-size="25" font-weight="bold" fill="#fff">ne sono più sicuro</text>
+  <text x="540" y="372" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">e le prove</text>
+  <text x="540" y="400" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">contrarie?</text>
+
+  <!-- 2 4 6 -->
+  <rect x="50" y="590" width="980" height="190" rx="20" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="80" y="635" font-size="24" font-weight="bold" fill="#2e5f9a">IL TEST DI WASON (1960)</text>
+  <text x="80" y="680" font-size="26" fill="#1f1b16">2, 4, 6 rispetta la regola. Quale? Quasi tutti provano 8, 10, 12…</text>
+  <text x="80" y="720" font-size="26" fill="#1f1b16">e concludono «pari che crescono di due». Sbagliato:</text>
+  <text x="80" y="760" font-size="26" font-weight="bold" fill="#1f1b16">bastava «tre numeri crescenti». Andava provato 1, 7, 9.</text>
+
+  <!-- casi -->
+  <text x="60" y="830" font-size="24" font-weight="bold" fill="#9a3b1b">NELLA REALTÀ</text>
+  <g font-size="23" fill="#1f1b16">
+    <rect x="50" y="845" width="310" height="150" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="70" y="885" font-weight="bold">1620 · Bacone</text>
+    <text x="70" y="920">e i naufraghi</text>
+    <text x="70" y="955">che pregarono e</text>
+    <text x="70" y="985">annegarono lo stesso</text>
+    <rect x="385" y="845" width="310" height="150" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="405" y="885" font-weight="bold">1799 · Washington</text>
+    <text x="405" y="920">muore dissanguato:</text>
+    <text x="405" y="955">il salasso «sembrava</text>
+    <text x="405" y="985">funzionare»</text>
+    <rect x="720" y="845" width="310" height="150" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="740" y="885" font-weight="bold">2004 · Mayfield</text>
+    <text x="740" y="920">arrestato per</text>
+    <text x="740" y="955">un'impronta che</text>
+    <text x="740" y="985">non era sua</text>
+  </g>
+
+  <!-- rimedi -->
+  <text x="60" y="1060" font-size="24" font-weight="bold" fill="#2f6f4f">I RIMEDI</text>
+  <g font-size="25" fill="#1f1b16">
+    <circle cx="80" cy="1100" r="9" fill="#2f6f4f"/><text x="105" y="1109">la regola di Darwin: annota subito i fatti contrari</text>
+    <circle cx="80" cy="1150" r="9" fill="#2f6f4f"/><text x="105" y="1159">considera l'opposto: e se i dati dicessero il contrario?</text>
+    <circle cx="80" cy="1200" r="9" fill="#2f6f4f"/><text x="105" y="1209">chiediti quale prova ti farebbe cambiare idea</text>
+  </g>
+  <text x="540" y="1290" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">Se la risposta è «nessuna», non stai ragionando: stai tifando.</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="92" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Come vivere bene</text>
+  <text x="540" y="140" text-anchor="middle" font-size="26" fill="#6f665a">Atene, intorno al 300 a.C.: due risposte alla stessa domanda</text>
+
+  <!-- Epicurei -->
+  <rect x="50" y="185" width="470" height="640" rx="22" fill="#fff" stroke="#2f6f4f" stroke-width="4"/>
+  <rect x="50" y="185" width="470" height="80" rx="22" fill="#2f6f4f"/>
+  <rect x="50" y="235" width="470" height="30" fill="#2f6f4f"/>
+  <text x="285" y="238" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="38" font-weight="bold" fill="#fbf7ef">EPICUREI</text>
+  <text x="80" y="315" font-size="22" fill="#6f665a">FONDATORE</text>
+  <text x="80" y="350" font-size="28" font-weight="bold" fill="#1f1b16">Epicuro, 306 a.C.</text>
+  <text x="80" y="400" font-size="22" fill="#6f665a">DOVE</text>
+  <text x="80" y="435" font-size="28" fill="#1f1b16">il Giardino, un orto</text>
+  <text x="80" y="485" font-size="22" fill="#6f665a">IL BENE</text>
+  <text x="80" y="520" font-size="28" fill="#1f1b16">il piacere sobrio:</text>
+  <text x="80" y="556" font-size="28" fill="#1f1b16">niente dolore, niente paura</text>
+  <text x="80" y="606" font-size="22" fill="#6f665a">IL CONSIGLIO</text>
+  <text x="80" y="641" font-size="28" fill="#1f1b16">desidera poco, coltiva</text>
+  <text x="80" y="677" font-size="28" fill="#1f1b16">gli amici, vivi nascosto</text>
+  <text x="80" y="740" font-size="24" font-style="italic" fill="#2f6f4f">«Quando ci siamo noi la morte</text>
+  <text x="80" y="774" font-size="24" font-style="italic" fill="#2f6f4f">non c'è; quando c'è la morte,</text>
+  <text x="80" y="808" font-size="24" font-style="italic" fill="#2f6f4f">non ci siamo più noi»</text>
+
+  <!-- Stoici -->
+  <rect x="560" y="185" width="470" height="640" rx="22" fill="#fff" stroke="#2e5f9a" stroke-width="4"/>
+  <rect x="560" y="185" width="470" height="80" rx="22" fill="#2e5f9a"/>
+  <rect x="560" y="235" width="470" height="30" fill="#2e5f9a"/>
+  <text x="795" y="238" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="38" font-weight="bold" fill="#fbf7ef">STOICI</text>
+  <text x="590" y="315" font-size="22" fill="#6f665a">FONDATORE</text>
+  <text x="590" y="350" font-size="28" font-weight="bold" fill="#1f1b16">Zenone, c. 300 a.C.</text>
+  <text x="590" y="400" font-size="22" fill="#6f665a">DOVE</text>
+  <text x="590" y="435" font-size="28" fill="#1f1b16">la Stoà, il portico dipinto</text>
+  <text x="590" y="485" font-size="22" fill="#6f665a">IL BENE</text>
+  <text x="590" y="520" font-size="28" fill="#1f1b16">solo la virtù: vivere</text>
+  <text x="590" y="556" font-size="28" fill="#1f1b16">secondo ragione</text>
+  <text x="590" y="606" font-size="22" fill="#6f665a">IL CONSIGLIO</text>
+  <text x="590" y="641" font-size="28" fill="#1f1b16">fai il tuo dovere, accetta</text>
+  <text x="590" y="677" font-size="28" fill="#1f1b16">ciò che non puoi cambiare</text>
+  <text x="590" y="740" font-size="24" font-style="italic" fill="#2e5f9a">«Delle cose, alcune dipendono</text>
+  <text x="590" y="774" font-size="24" font-style="italic" fill="#2e5f9a">da noi, altre non dipendono</text>
+  <text x="590" y="808" font-size="24" font-style="italic" fill="#2e5f9a">da noi» (Epitteto)</text>
+
+  <!-- meta comune -->
+  <rect x="250" y="860" width="580" height="70" rx="35" fill="#b8860b"/>
+  <text x="540" y="905" text-anchor="middle" font-size="28" font-weight="bold" fill="#fff">Stessa meta: la serenità (atarassia)</text>
+
+  <!-- stoici romani -->
+  <text x="540" y="1000" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#1f1b16">Gli stoici di Roma</text>
+  <line x1="110" y1="1080" x2="970" y2="1080" stroke="#6f665a" stroke-width="3"/>
+  <circle cx="200" cy="1080" r="14" fill="#9a3b1b"/>
+  <circle cx="540" cy="1080" r="14" fill="#9a3b1b"/>
+  <circle cx="880" cy="1080" r="14" fill="#9a3b1b"/>
+  <text x="200" y="1045" text-anchor="middle" font-size="22" fill="#6f665a">morto nel 65 d.C.</text>
+  <text x="540" y="1045" text-anchor="middle" font-size="22" fill="#6f665a">c. 50-135 d.C.</text>
+  <text x="880" y="1045" text-anchor="middle" font-size="22" fill="#6f665a">imperatore 161-180</text>
+  <text x="200" y="1130" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f1b16">Seneca</text>
+  <text x="200" y="1166" text-anchor="middle" font-size="22" fill="#1f1b16">il ministro di Nerone</text>
+  <text x="200" y="1198" text-anchor="middle" font-size="22" fill="#1f1b16">Lettere a Lucilio</text>
+  <text x="540" y="1130" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f1b16">Epitteto</text>
+  <text x="540" y="1166" text-anchor="middle" font-size="22" fill="#1f1b16">l'ex schiavo</text>
+  <text x="540" y="1198" text-anchor="middle" font-size="22" fill="#1f1b16">il Manuale</text>
+  <text x="880" y="1130" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f1b16">Marco Aurelio</text>
+  <text x="880" y="1166" text-anchor="middle" font-size="22" fill="#1f1b16">l'imperatore</text>
+  <text x="880" y="1198" text-anchor="middle" font-size="22" fill="#1f1b16">i Pensieri, «A se stesso»</text>
+  <text x="540" y="1285" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«Non è che abbiamo poco tempo: è che ne perdiamo molto» (Seneca)</text>
+</svg>
