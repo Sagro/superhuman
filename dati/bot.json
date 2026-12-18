@@ -1,9 +1,9 @@
 {
  "telegram_offset": 359336317,
  "diagnostica": {
-  "quando": "2026-12-18 07:01",
+  "quando": "2026-12-18 11:05",
   "errori": [
-   "sendPhoto https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Jacques_Louis_David_-_: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
   "messaggi_da_altre_chat": 0
  }
