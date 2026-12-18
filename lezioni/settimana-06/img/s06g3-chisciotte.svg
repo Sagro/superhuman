@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Don Chisciotte</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Miguel de Cervantes, 1605 e 1615: il primo romanzo moderno</text>
+
+  <!-- vita -->
+  <rect x="50" y="170" width="980" height="150" rx="20" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="22" text-anchor="middle">
+    <text x="175" y="215" font-weight="bold" fill="#9a3b1b">1571</text><text x="175" y="250" fill="#1f1b16">Lepanto:</text><text x="175" y="280" fill="#1f1b16">perde la mano</text>
+    <text x="420" y="215" font-weight="bold" fill="#9a3b1b">1575-80</text><text x="420" y="250" fill="#1f1b16">schiavo</text><text x="420" y="280" fill="#1f1b16">ad Algeri</text>
+    <text x="665" y="215" font-weight="bold" fill="#9a3b1b">1597</text><text x="665" y="250" fill="#1f1b16">in carcere</text><text x="665" y="280" fill="#1f1b16">a Siviglia</text>
+    <text x="905" y="215" font-weight="bold" fill="#9a3b1b">1616</text><text x="905" y="250" fill="#1f1b16">muore</text><text x="905" y="280" fill="#1f1b16">a Madrid</text>
+  </g>
+
+  <!-- coppia -->
+  <rect x="50" y="350" width="470" height="330" rx="20" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="285" y="400" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2e5f9a">Don Chisciotte</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="450">Alonso Quijano, 50 anni</text>
+    <text x="80" y="488">impazzito leggendo</text>
+    <text x="80" y="522">romanzi di cavalleria</text>
+    <text x="80" y="565">il sognatore, l'idealista</text>
+    <text x="80" y="610" fill="#6f665a">cavallo: Ronzinante</text>
+    <text x="80" y="645" fill="#6f665a">dama: Dulcinea del Toboso</text>
+  </g>
+  <rect x="560" y="350" width="470" height="330" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="795" y="400" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#b8860b">Sancho Panza</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="590" y="450">contadino, basso, panciuto</text>
+    <text x="590" y="488">segue il cavaliere per</text>
+    <text x="590" y="522">il governo di un'isola</text>
+    <text x="590" y="565">il realista, il buon senso</text>
+    <text x="590" y="610" fill="#6f665a">governerà Barataria</text>
+    <text x="590" y="645" fill="#6f665a">con grande saggezza</text>
+  </g>
+
+  <!-- avventure -->
+  <text x="540" y="745" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Che cosa vede, che cosa c'è</text>
+  <g font-size="24">
+    <rect x="90" y="770" width="400" height="56" rx="28" fill="#2e5f9a"/><text x="290" y="807" text-anchor="middle" fill="#fff">giganti</text>
+    <text x="540" y="807" text-anchor="middle" fill="#6f665a">→</text>
+    <rect x="590" y="770" width="400" height="56" rx="28" fill="#b8860b"/><text x="790" y="807" text-anchor="middle" fill="#fff">mulini a vento</text>
+    <rect x="90" y="840" width="400" height="56" rx="28" fill="#2e5f9a"/><text x="290" y="877" text-anchor="middle" fill="#fff">castelli</text>
+    <text x="540" y="877" text-anchor="middle" fill="#6f665a">→</text>
+    <rect x="590" y="840" width="400" height="56" rx="28" fill="#b8860b"/><text x="790" y="877" text-anchor="middle" fill="#fff">osterie</text>
+    <rect x="90" y="910" width="400" height="56" rx="28" fill="#2e5f9a"/><text x="290" y="947" text-anchor="middle" fill="#fff">eserciti in guerra</text>
+    <text x="540" y="947" text-anchor="middle" fill="#6f665a">→</text>
+    <rect x="590" y="910" width="400" height="56" rx="28" fill="#b8860b"/><text x="790" y="947" text-anchor="middle" fill="#fff">greggi di pecore</text>
+    <rect x="90" y="980" width="400" height="56" rx="28" fill="#2e5f9a"/><text x="290" y="1017" text-anchor="middle" fill="#fff">l'elmo di Mambrino</text>
+    <text x="540" y="1017" text-anchor="middle" fill="#6f665a">→</text>
+    <rect x="590" y="980" width="400" height="56" rx="28" fill="#b8860b"/><text x="790" y="1017" text-anchor="middle" fill="#fff">una catinella</text>
+  </g>
+
+  <!-- moderno -->
+  <rect x="50" y="1070" width="980" height="160" rx="20" fill="#2f6f4f"/>
+  <text x="80" y="1113" font-size="25" font-weight="bold" fill="#fff">PERCHÉ È MODERNO</text>
+  <text x="80" y="1153" font-size="23" fill="#fff">comico e malinconico insieme · tante voci, nessuna ha l'ultima parola</text>
+  <text x="80" y="1190" font-size="23" fill="#fff">nella seconda parte i personaggi hanno letto la prima</text>
+  <text x="540" y="1290" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«dal poco dormire e dal molto leggere gli si prosciugò il cervello»</text>
+</svg>

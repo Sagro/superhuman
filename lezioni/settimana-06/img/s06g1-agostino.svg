@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Agostino d'Ippona</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">354-430: il ponte tra l'antichità e il Medioevo</text>
+
+  <!-- vita -->
+  <line x1="90" y1="245" x2="990" y2="245" stroke="#6f665a" stroke-width="3"/>
+  <g font-size="22" text-anchor="middle">
+    <circle cx="120" cy="245" r="12" fill="#b8860b"/>
+    <text x="120" y="208" font-weight="bold" fill="#1f1b16">354</text>
+    <text x="120" y="285" fill="#1f1b16">Tagaste</text><text x="120" y="312" fill="#6f665a">(Africa)</text>
+    <circle cx="300" cy="245" r="12" fill="#b8860b"/>
+    <text x="300" y="208" font-weight="bold" fill="#1f1b16">371</text>
+    <text x="300" y="285" fill="#1f1b16">Cartagine:</text><text x="300" y="312" fill="#6f665a">studi e amori</text>
+    <circle cx="480" cy="245" r="12" fill="#9a3b1b"/>
+    <text x="480" y="208" font-weight="bold" fill="#1f1b16">386</text>
+    <text x="480" y="285" fill="#1f1b16">Milano:</text><text x="480" y="312" fill="#6f665a">«prendi e leggi»</text>
+    <circle cx="660" cy="245" r="12" fill="#b8860b"/>
+    <text x="660" y="208" font-weight="bold" fill="#1f1b16">c. 400</text>
+    <text x="660" y="285" fill="#1f1b16">Confessioni</text><text x="660" y="312" fill="#6f665a">a Ippona</text>
+    <circle cx="840" cy="245" r="12" fill="#9a3b1b"/>
+    <text x="840" y="208" font-weight="bold" fill="#1f1b16">410</text>
+    <text x="840" y="285" fill="#1f1b16">sacco</text><text x="840" y="312" fill="#6f665a">di Roma</text>
+    <circle cx="980" cy="245" r="12" fill="#6f665a"/>
+    <text x="980" y="208" font-weight="bold" fill="#1f1b16">430</text>
+    <text x="980" y="285" fill="#1f1b16">muore</text><text x="980" y="312" fill="#6f665a">assedio</text>
+  </g>
+
+  <!-- tre idee -->
+  <text x="540" y="395" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#1f1b16">Tre idee</text>
+
+  <rect x="50" y="420" width="980" height="200" rx="20" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="80" y="465" font-size="26" font-weight="bold" fill="#2e5f9a">1 · L'INTERIORITÀ</text>
+  <text x="80" y="508" font-size="25" fill="#1f1b16">«Non uscire fuori di te, rientra in te stesso:</text>
+  <text x="80" y="543" font-size="25" fill="#1f1b16">la verità abita nell'interiorità dell'uomo»</text>
+  <text x="80" y="590" font-size="22" fill="#6f665a">Confessioni: la prima autobiografia dell'anima</text>
+
+  <rect x="50" y="640" width="980" height="250" rx="20" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="80" y="685" font-size="26" font-weight="bold" fill="#2f6f4f">2 · IL TEMPO È NELL'ANIMA</text>
+  <g font-size="24" text-anchor="middle">
+    <rect x="90" y="710" width="270" height="90" rx="16" fill="#e7f0ea"/>
+    <text x="225" y="748" font-weight="bold" fill="#1f1b16">passato</text><text x="225" y="782" fill="#2f6f4f">= memoria</text>
+    <rect x="405" y="710" width="270" height="90" rx="16" fill="#2f6f4f"/>
+    <text x="540" y="748" font-weight="bold" fill="#fff">presente</text><text x="540" y="782" fill="#fff">= attenzione</text>
+    <rect x="720" y="710" width="270" height="90" rx="16" fill="#e7f0ea"/>
+    <text x="855" y="748" font-weight="bold" fill="#1f1b16">futuro</text><text x="855" y="782" fill="#2f6f4f">= attesa</text>
+  </g>
+  <text x="80" y="860" font-size="22" font-style="italic" fill="#6f665a">«Se nessuno me lo chiede, lo so; se devo spiegarlo, non lo so più»</text>
+
+  <rect x="50" y="910" width="980" height="230" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="955" font-size="26" font-weight="bold" fill="#9a3b1b">3 · LE DUE CITTÀ</text>
+  <g font-size="23">
+    <text x="80" y="1000" fill="#1f1b16"><tspan font-weight="bold">città terrena</tspan>: amore di sé fino al disprezzo di Dio</text>
+    <text x="80" y="1040" fill="#1f1b16"><tspan font-weight="bold">città di Dio</tspan>: amore di Dio fino al disprezzo di sé</text>
+    <text x="80" y="1095" fill="#6f665a">dopo il sacco del 410: nessun impero terreno è eterno</text>
+  </g>
+
+  <!-- eredità -->
+  <text x="540" y="1205" text-anchor="middle" font-size="24" fill="#1f1b16"><tspan font-weight="bold">Figli inattesi:</tspan> Lutero (la grazia) · Cartesio («se mi inganno, esisto»)</text>
+  <text x="540" y="1280" text-anchor="middle" font-size="25" font-style="italic" fill="#6f665a">«Il nostro cuore è inquieto finché non riposa in te»</text>
+</svg>

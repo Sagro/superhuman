@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Tre amici a Firenze</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1401-1440: nasce il Rinascimento nell'arte</text>
+
+  <!-- Brunelleschi -->
+  <rect x="50" y="170" width="980" height="300" rx="22" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <rect x="50" y="170" width="18" height="300" rx="9" fill="#9a3b1b"/>
+  <text x="95" y="218" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#1f1b16">Filippo Brunelleschi</text>
+  <text x="95" y="255" font-size="23" fill="#9a3b1b">1377-1446 · architettura</text>
+  <text x="95" y="305" font-size="25" fill="#1f1b16"><tspan font-weight="bold">la prospettiva</tspan>: tavoletta, buco e specchio (c. 1415)</text>
+  <text x="95" y="350" font-size="25" fill="#1f1b16"><tspan font-weight="bold">la cupola</tspan> del Duomo (1420-1436), larga 45 metri</text>
+  <text x="95" y="395" font-size="23" fill="#6f665a">senza armature di legno: due gusci, mattoni a spina di pesce</text>
+  <text x="95" y="438" font-size="23" font-style="italic" fill="#6f665a">e la leggenda dell'uovo</text>
+
+  <!-- Donatello -->
+  <rect x="50" y="495" width="980" height="300" rx="22" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <rect x="50" y="495" width="18" height="300" rx="9" fill="#2e5f9a"/>
+  <text x="95" y="543" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#1f1b16">Donatello</text>
+  <text x="95" y="580" font-size="23" fill="#2e5f9a">1386-1466 · scultura</text>
+  <text x="95" y="630" font-size="25" fill="#1f1b16"><tspan font-weight="bold">il David</tspan> in bronzo (c. 1440): primo nudo dall'antichità</text>
+  <text x="95" y="675" font-size="25" fill="#1f1b16"><tspan font-weight="bold">lo Zuccone</tspan>: «Favella, favella!»</text>
+  <text x="95" y="720" font-size="25" fill="#1f1b16"><tspan font-weight="bold">il Gattamelata</tspan> a Padova: il cavallo di bronzo</text>
+  <text x="95" y="763" font-size="23" fill="#6f665a">ogni materiale, una sola ricerca: corpo ed emozione veri</text>
+
+  <!-- Masaccio -->
+  <rect x="50" y="820" width="980" height="300" rx="22" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <rect x="50" y="820" width="18" height="300" rx="9" fill="#2f6f4f"/>
+  <text x="95" y="868" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#1f1b16">Masaccio</text>
+  <text x="95" y="905" font-size="23" fill="#2f6f4f">1401-1428 · pittura · morto a 26 anni</text>
+  <text x="95" y="955" font-size="25" fill="#1f1b16"><tspan font-weight="bold">la Trinità</tspan>: la cappella dipinta che sfonda il muro</text>
+  <text x="95" y="1000" font-size="25" fill="#1f1b16"><tspan font-weight="bold">la Cappella Brancacci</tspan>: il grido di Eva cacciata</text>
+  <text x="95" y="1045" font-size="23" fill="#6f665a">figure solide, luce naturale, ombre tutte dalla stessa parte</text>
+  <text x="95" y="1088" font-size="23" font-style="italic" fill="#6f665a">la scuola di tutti, Michelangelo compreso</text>
+
+  <rect x="140" y="1160" width="800" height="80" rx="40" fill="#b8860b"/>
+  <text x="540" y="1210" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">Giotto apre la strada, loro la trasformano in metodo</text>
+  <text x="540" y="1295" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">«Io fu' già quel che voi siete, e quel ch'i' son voi anco sarete» (Trinità)</text>
+</svg>

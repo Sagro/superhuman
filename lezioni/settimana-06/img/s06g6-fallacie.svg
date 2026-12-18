@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Tre fallacie da smascherare</text>
+  <text x="540" y="134" text-anchor="middle" font-size="25" fill="#6f665a">ragionamenti che sembrano validi, ma non dimostrano niente</text>
+
+  <!-- ad hominem -->
+  <rect x="50" y="170" width="980" height="320" rx="22" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="220" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#9a3b1b">Ad hominem</text>
+  <text x="330" y="220" font-size="24" fill="#6f665a">attacca la persona, non l'argomento</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="268"><tspan font-weight="bold">insulto:</tspan> «Lo dice uno che non ha nemmeno il diploma»</text>
+    <text x="80" y="306"><tspan font-weight="bold">interessi:</tspan> «Lo dici solo perché ci guadagni»</text>
+    <text x="80" y="344"><tspan font-weight="bold">tu quoque:</tspan> «Mi dici di non fumare, e fumi anche tu»</text>
+  </g>
+  <rect x="80" y="372" width="920" height="92" rx="14" fill="#f6e7e1"/>
+  <text x="105" y="410" font-size="22" fill="#9a3b1b" font-weight="bold">RISPOSTA</text>
+  <text x="105" y="445" font-size="23" fill="#1f1b16">«Lasciamo stare chi lo dice: è vero o no quello che dice?»</text>
+
+  <!-- uomo di paglia -->
+  <rect x="50" y="515" width="980" height="300" rx="22" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="80" y="565" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#b8860b">Uomo di paglia</text>
+  <text x="380" y="565" font-size="24" fill="#6f665a">deforma la tesi per abbatterla</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="613"><tspan font-weight="bold">A:</tspan> «Riduciamo un po' il traffico in centro»</text>
+    <text x="80" y="651"><tspan font-weight="bold">B:</tspan> «Così andiamo tutti a piedi e i negozi chiudono!»</text>
+    <text x="80" y="689" fill="#6f665a">e Darwin «dice che l'uomo discende dalla scimmia»</text>
+  </g>
+  <rect x="80" y="707" width="920" height="88" rx="14" fill="#f7efdb"/>
+  <text x="105" y="744" font-size="22" fill="#b8860b" font-weight="bold">RISPOSTA</text>
+  <text x="105" y="778" font-size="23" fill="#1f1b16">«Non ho detto questo: riassumi la mia tesi, poi rispondi»</text>
+
+  <!-- falso dilemma -->
+  <rect x="50" y="840" width="980" height="300" rx="22" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="80" y="890" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#2e5f9a">Falso dilemma</text>
+  <text x="360" y="890" font-size="24" fill="#6f665a">solo due strade, quando ce ne sono di più</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="938">«O mangi questa minestra o salti questa finestra»</text>
+    <text x="80" y="976">«O siete con noi, o siete con i terroristi» (2001)</text>
+    <text x="80" y="1014">«America: amala o lasciala»</text>
+  </g>
+  <rect x="80" y="1032" width="920" height="88" rx="14" fill="#e8eef6"/>
+  <text x="105" y="1069" font-size="22" fill="#2e5f9a" font-weight="bold">RISPOSTA</text>
+  <text x="105" y="1103" font-size="23" fill="#1f1b16">«Siamo sicuri che non esista una terza possibilità?»</text>
+
+  <rect x="50" y="1170" width="980" height="90" rx="20" fill="#2f6f4f"/>
+  <text x="540" y="1208" text-anchor="middle" font-size="23" fill="#fff"><tspan font-weight="bold">Regola d'oro:</tspan> non usare il nome latino come un'arma,</text>
+  <text x="540" y="1240" text-anchor="middle" font-size="23" fill="#fff">e non rispondere a una fallacia con un'altra fallacia</text>
+  <text x="540" y="1305" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">Stratagemma 38 di Schopenhauer: quando stai perdendo, diventa offensivo</text>
+</svg>

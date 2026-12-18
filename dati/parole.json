@@ -383,5 +383,82 @@
   "esempio": "Sul giornale di domenica c'era un elzeviro bellissimo sulla noia.",
   "curiosita": "È una parola tutta italiana: nasce con la «terza pagina», la pagina della cultura inventata dal Giornale d'Italia nel 1901. Per decenni scrivere l'elzeviro del Corriere fu un onore riservato ai grandi scrittori, da Montale a Calvino.",
   "sinonimi": "articolo di fondo culturale"
+ },
+ {
+  "id": "s06g1",
+  "parola": "teodicea",
+  "accento": "teodicèa",
+  "tipo": "sostantivo femminile",
+  "significato": "Il tentativo di conciliare l'esistenza di un Dio buono con la presenza del male nel mondo.",
+  "etimologia": "Dal francese *théodicée*, parola coniata dal filosofo Leibniz nel 1710 unendo il greco *theós*, «dio», e *díkē*, «giustizia»: la giustificazione di Dio.",
+  "esempio": "Ogni grande catastrofe riapre la teodicea: perché Dio permette tutto questo?",
+  "curiosita": "Agostino ne diede una delle risposte più influenti: il male non è una cosa, ma una mancanza di bene, e nasce dalla libertà dell'uomo. Voltaire prese in giro le teodicee ottimiste nel Candido, dopo il terremoto di Lisbona del 1755.",
+  "sinonimi": "giustificazione di Dio, problema del male"
+ },
+ {
+  "id": "s06g2",
+  "parola": "pusillanime",
+  "accento": "pusillànime",
+  "tipo": "aggettivo",
+  "significato": "Privo di coraggio e di iniziativa, che si tira indietro davanti a ogni rischio.",
+  "etimologia": "Dal latino tardo *pusillanimis*, composto di *pusillus*, «piccolissimo», e *animus*, «animo»: dall'animo piccolo.",
+  "esempio": "Non essere pusillanime: se l'idea è buona, proponila tu in riunione.",
+  "curiosita": "È il contrario esatto di «magnanimo», l'animo grande. Mazzini e i patrioti del Risorgimento accusavano di pusillanimità chi preferiva aspettare tempi migliori invece di agire.",
+  "sinonimi": "vile, codardo, timoroso"
+ },
+ {
+  "id": "s06g3",
+  "parola": "chisciottesco",
+  "accento": "chisciottésco",
+  "tipo": "aggettivo",
+  "significato": "Generoso e idealista fino all'ingenuità, che si batte per cause nobili ma senza speranza o contro nemici immaginari.",
+  "etimologia": "Da Don Chisciotte, il protagonista del romanzo di Cervantes (1605-1615).",
+  "esempio": "La sua battaglia solitaria contro la burocrazia ha qualcosa di chisciottesco, ma la ammiro.",
+  "curiosita": "In molte lingue il personaggio è diventato un aggettivo: *quixotic* in inglese, *quichottesque* in francese. In inglese si pronuncia «quiksòtic», all'inglese, anche se il nome spagnolo si legge «kihòte».",
+  "sinonimi": "donchisciottesco, idealista, velleitario"
+ },
+ {
+  "id": "s06g4",
+  "parola": "sprezzatura",
+  "accento": "sprezzatùra",
+  "tipo": "sostantivo femminile",
+  "significato": "L'arte di fare con naturalezza e apparente facilità una cosa difficile, nascondendo la fatica.",
+  "etimologia": "Parola resa celebre da Baldassarre Castiglione nel Cortegiano (1528), dal verbo *sprezzare*, «disprezzare, non dare importanza».",
+  "esempio": "Suonava il pianoforte con una tale sprezzatura che sembrava stesse chiacchierando.",
+  "curiosita": "Per Castiglione era la qualità principale del perfetto uomo di corte: nascondere l'arte, perché la fatica visibile toglie grazia. La parola è entrata così com'è nell'inglese, nel mondo della moda maschile, per indicare l'eleganza volutamente un po' trascurata.",
+  "sinonimi": "disinvoltura, nonchalance, naturalezza"
+ },
+ {
+  "id": "s06g5",
+  "parola": "eziologia",
+  "accento": "eziologìa",
+  "tipo": "sostantivo femminile",
+  "significato": "Lo studio delle cause di un fenomeno, in particolare delle malattie.",
+  "etimologia": "Dal greco *aitiología*, da *aitía*, «causa», e *-logía*, «studio, discorso».",
+  "esempio": "L'eziologia di questa malattia è ancora in parte sconosciuta.",
+  "curiosita": "In medicina si parla di eziologia di una malattia; in letteratura, di miti eziologici, i racconti che spiegano l'origine di qualcosa, come il mito di Prometeo che spiega perché agli dei si bruciano le ossa.",
+  "sinonimi": "studio delle cause, causalità"
+ },
+ {
+  "id": "s06g6",
+  "parola": "sofisma",
+  "accento": "sofìsma",
+  "tipo": "sostantivo maschile",
+  "significato": "Un ragionamento ingannevole, che sembra corretto ma porta a una conclusione falsa.",
+  "etimologia": "Dal greco *sóphisma*, «trovata ingegnosa, cavillo», da *sophízesthai*, «fare il sapiente», la stessa radice di *sophía*, «sapienza», e di «sofista».",
+  "esempio": "Il suo discorso filava benissimo, ma era un sofisma: nessuna delle premesse dimostrava la conclusione.",
+  "curiosita": "I sofisti erano i maestri di retorica dell'Atene del V secolo a.C., e Platone li accusò di insegnare a far vincere la tesi più debole. Da allora «sofisma» è sinonimo di trucco logico, anche se gli storici oggi rivalutano molti di loro.",
+  "sinonimi": "cavillo, paralogismo, fallacia"
+ },
+ {
+  "id": "s06g7",
+  "parola": "cincischiare",
+  "accento": "cincischiàre",
+  "tipo": "verbo intransitivo",
+  "significato": "Perdere tempo facendo cose inutili o lavorando in modo lento e svogliato.",
+  "etimologia": "Di origine incerta, forse espressiva; in origine significava «tagliuzzare male, sciupare» un tessuto o un oggetto.",
+  "esempio": "Smettila di cincischiare col telefono e vieni a tavola.",
+  "curiosita": "Il significato antico, sciupare tagliando male, si è spostato sul tempo: chi cincischia il tempo lo spreca a pezzetti. È una parola di sapore toscano, molto espressiva: già il suono, con quelle «c» ripetute, sembra imitare un lavoro fatto a pezzetti.",
+  "sinonimi": "gingillarsi, perdere tempo, baloccarsi"
  }
 ]

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Il Risorgimento, prima fase</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1815-1849: tante rivolte sconfitte, un'idea che non muore</text>
+
+  <line x1="160" y1="180" x2="160" y2="1200" stroke="#6f665a" stroke-width="4"/>
+  <g font-size="24">
+    <circle cx="160" cy="200" r="13" fill="#6f665a"/>
+    <text x="40" y="209" font-weight="bold" fill="#1f1b16">1815</text>
+    <text x="195" y="198" font-weight="bold" fill="#1f1b16">Congresso di Vienna: la Restaurazione</text>
+    <text x="195" y="230" font-size="22" fill="#6f665a">l'Italia di nuovo divisa, l'Austria padrona del Nord</text>
+
+    <circle cx="160" cy="305" r="13" fill="#9a3b1b"/>
+    <text x="30" y="314" font-weight="bold" fill="#1f1b16">1820-21</text>
+    <text x="195" y="303" font-weight="bold" fill="#1f1b16">Moti carbonari a Napoli e in Piemonte</text>
+    <text x="195" y="335" font-size="22" fill="#6f665a">schiacciati dall'Austria; Pellico finisce allo Spielberg</text>
+
+    <circle cx="160" cy="410" r="13" fill="#9a3b1b"/>
+    <text x="40" y="419" font-weight="bold" fill="#1f1b16">1831</text>
+    <text x="195" y="408" font-weight="bold" fill="#1f1b16">Moti di Modena e Bologna</text>
+    <text x="195" y="440" font-size="22" fill="#6f665a">Ciro Menotti tradito dal duca e impiccato</text>
+
+    <rect x="185" y="480" width="850" height="230" rx="20" fill="#2f6f4f"/>
+    <circle cx="160" cy="520" r="15" fill="#2f6f4f"/>
+    <text x="40" y="529" font-weight="bold" fill="#1f1b16">1831</text>
+    <text x="215" y="525" font-size="28" font-weight="bold" fill="#fff">Mazzini fonda la Giovine Italia</text>
+    <text x="215" y="568" fill="#fff">Italia una, indipendente, repubblicana,</text>
+    <text x="215" y="602" fill="#fff">fatta dal popolo</text>
+    <text x="215" y="650" font-style="italic" fill="#e7f0ea">«Dio e popolo» · «pensiero e azione»</text>
+    <text x="215" y="688" font-size="21" fill="#e7f0ea">niente riti segreti: un programma pubblico, per i giovani</text>
+
+    <circle cx="160" cy="765" r="13" fill="#9a3b1b"/>
+    <text x="30" y="774" font-weight="bold" fill="#1f1b16">1833-44</text>
+    <text x="195" y="763" font-weight="bold" fill="#1f1b16">Le spedizioni fallite</text>
+    <text x="195" y="795" font-size="22" fill="#6f665a">Savoia (c'è anche Garibaldi), i fratelli Bandiera fucilati</text>
+
+    <rect x="185" y="840" width="850" height="170" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+    <circle cx="160" cy="880" r="15" fill="#b8860b"/>
+    <text x="40" y="889" font-weight="bold" fill="#1f1b16">1848</text>
+    <text x="215" y="885" font-size="27" font-weight="bold" fill="#b8860b">La primavera dei popoli</text>
+    <text x="215" y="925" fill="#1f1b16">Statuto albertino · Cinque giornate di Milano</text>
+    <text x="215" y="960" fill="#1f1b16">prima guerra d'indipendenza: sconfitta a Custoza</text>
+    <text x="215" y="993" font-size="21" fill="#6f665a">«fare un quarantotto» = scatenare il caos</text>
+
+    <circle cx="160" cy="1065" r="13" fill="#9a3b1b"/>
+    <text x="40" y="1074" font-weight="bold" fill="#1f1b16">1849</text>
+    <text x="195" y="1063" font-weight="bold" fill="#1f1b16">Repubblica Romana: Mazzini triumviro</text>
+    <text x="195" y="1095" font-size="22" fill="#6f665a">abolisce la pena di morte; cade dopo cinque mesi</text>
+    <text x="195" y="1127" font-size="22" fill="#6f665a">muore Mameli, l'autore dell'inno, a 21 anni</text>
+
+    <circle cx="160" cy="1185" r="13" fill="#6f665a"/>
+    <text x="40" y="1194" font-weight="bold" fill="#1f1b16">1872</text>
+    <text x="195" y="1193" font-weight="bold" fill="#1f1b16">Mazzini muore a Pisa sotto falso nome</text>
+  </g>
+  <text x="540" y="1285" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">L'Italia per Metternich: «un'espressione geografica»</text>
+</svg>
