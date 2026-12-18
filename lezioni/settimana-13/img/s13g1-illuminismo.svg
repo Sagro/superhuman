@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">L'Illuminismo e Rousseau</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">il secolo dei Lumi e il suo critico più scomodo</text>
+
+  <text x="540" y="190" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#b8860b">I philosophes: la ragione contro il pregiudizio</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="210" width="230" height="170" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="165" y="252" font-size="23" font-weight="bold" fill="#1f1b16">Voltaire</text><text x="165" y="288" fill="#1f1b16">tolleranza:</text><text x="165" y="314" fill="#1f1b16">il caso Calas</text><text x="165" y="350" font-size="19" font-style="italic" fill="#6f665a">«Schiacciate l'infame»</text>
+    <rect x="300" y="210" width="230" height="170" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="415" y="252" font-size="23" font-weight="bold" fill="#1f1b16">Montesquieu</text><text x="415" y="288" fill="#1f1b16">separazione</text><text x="415" y="314" fill="#1f1b16">dei poteri</text><text x="415" y="350" font-size="19" font-style="italic" fill="#6f665a">1748</text>
+    <rect x="550" y="210" width="230" height="170" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="665" y="252" font-size="23" font-weight="bold" fill="#1f1b16">Diderot</text><text x="665" y="288" fill="#1f1b16">l'Enciclopedia,</text><text x="665" y="314" fill="#1f1b16">28 volumi</text><text x="665" y="350" font-size="19" font-style="italic" fill="#6f665a">1751-1772</text>
+    <rect x="800" y="210" width="230" height="170" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="915" y="252" font-size="23" font-weight="bold" fill="#1f1b16">Beccaria</text><text x="915" y="288" fill="#1f1b16">contro tortura</text><text x="915" y="314" fill="#1f1b16">e pena di morte</text><text x="915" y="350" font-size="19" font-style="italic" fill="#6f665a">1764</text>
+  </g>
+
+  <text x="540" y="445" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2e5f9a">Jean-Jacques Rousseau (1712-1778)</text>
+  <line x1="130" y1="475" x2="130" y2="840" stroke="#2e5f9a" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="490" r="12" fill="#6f665a"/><text x="165" y="485" font-weight="bold" fill="#1f1b16">1728 · fugge da Ginevra a 16 anni</text><text x="165" y="514" font-size="20" fill="#6f665a">le porte della città chiuse per la notte</text>
+    <circle cx="130" cy="565" r="12" fill="#b8860b"/><text x="165" y="560" font-weight="bold" fill="#1f1b16">1749 · l'illuminazione di Vincennes</text><text x="165" y="589" font-size="20" fill="#6f665a">«il progresso ha corrotto i costumi»</text>
+    <circle cx="130" cy="640" r="12" fill="#9a3b1b"/><text x="165" y="635" font-weight="bold" fill="#1f1b16">1755 · discorso sulla disuguaglianza</text><text x="165" y="664" font-size="20" fill="#6f665a">«il primo che, recintato un terreno, disse: questo è mio»</text>
+    <circle cx="130" cy="715" r="12" fill="#2e5f9a"/><text x="165" y="710" font-weight="bold" fill="#1f1b16">1762 · Il contratto sociale e l'Emilio</text><text x="165" y="739" font-size="20" fill="#6f665a">libri bruciati, mandato d'arresto, fuga</text>
+    <circle cx="130" cy="790" r="12" fill="#1f1b16"/><text x="165" y="785" font-weight="bold" fill="#1f1b16">1794 · al Panthéon</text><text x="165" y="814" font-size="20" fill="#6f665a">di fronte a Voltaire, il nemico di una vita</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="880" width="310" height="200" rx="18" fill="#2e5f9a"/>
+    <text x="205" y="925" font-size="24" font-weight="bold" fill="#fff">Sovranità</text><text x="205" y="955" font-size="24" font-weight="bold" fill="#fff">popolare</text>
+    <text x="205" y="995" font-size="19" fill="#fff">il popolo è il sovrano;</text><text x="205" y="1021" font-size="19" fill="#fff">le leggi esprimono la</text><text x="205" y="1047" font-size="19" fill="#fff">volontà generale</text>
+    <rect x="385" y="880" width="310" height="200" rx="18" fill="#2f6f4f"/>
+    <text x="540" y="925" font-size="24" font-weight="bold" fill="#fff">L'infanzia</text><text x="540" y="955" font-size="24" font-weight="bold" fill="#fff">ha valore in sé</text>
+    <text x="540" y="995" font-size="19" fill="#fff">imparare facendo</text><text x="540" y="1021" font-size="19" fill="#fff">esperienza: l'Emilio,</text><text x="540" y="1047" font-size="19" fill="#fff">la pedagogia moderna</text>
+    <rect x="720" y="880" width="310" height="200" rx="18" fill="#9a3b1b"/>
+    <text x="875" y="925" font-size="24" font-weight="bold" fill="#fff">Le ombre</text><text x="875" y="955" font-size="24" font-weight="bold" fill="#fff">e i paradossi</text>
+    <text x="875" y="995" font-size="19" fill="#fff">cinque figli lasciati</text><text x="875" y="1021" font-size="19" fill="#fff">ai trovatelli; «costretti</text><text x="875" y="1047" font-size="19" fill="#fff">a essere liberi»</text>
+  </g>
+  <text x="540" y="1150" text-anchor="middle" font-size="24" font-style="italic" fill="#1f1b16">«L'uomo è nato libero, e ovunque è in catene»</text>
+  <text x="540" y="1240" text-anchor="middle" font-size="21" fill="#6f665a">«Buon selvaggio» non è sua; la frase sulla libertà di parola non è di Voltaire</text>
+</svg>

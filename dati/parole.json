@@ -922,5 +922,82 @@
   "esempio": "Il suo eloquio pacato conquistò anche i più scettici.",
   "curiosita": "Viene dalla stessa radice di «eloquenza» e di «loquace». Un eloquio forbito è elegante e ricercato; un eloquio sciolto è fluido e spontaneo. Demostene e Cicerone sono i modelli antichi di eloquio.",
   "sinonimi": "parlata, eloquenza, dizione"
+ },
+ {
+  "id": "s13g1",
+  "parola": "oscurantismo",
+  "accento": "oscurantìsmo",
+  "tipo": "sostantivo maschile",
+  "significato": "L'atteggiamento di chi si oppone alla diffusione della conoscenza e del progresso, per mantenere il popolo nell'ignoranza.",
+  "etimologia": "Dal francese *obscurantisme*, da *obscurant*, «che oscura», dal latino *obscurare*.",
+  "esempio": "Vietare quei libri nelle scuole è puro oscurantismo.",
+  "curiosita": "È il contrario esatto dei Lumi: dove l'Illuminismo voleva portare luce con la ragione, l'oscurantismo vuole spegnerla. La parola nacque proprio nell'Ottocento, nelle polemiche tra progressisti e conservatori.",
+  "sinonimi": "retrogradismo, chiusura mentale, intolleranza"
+ },
+ {
+  "id": "s13g2",
+  "parola": "renitente",
+  "accento": "renitènte",
+  "tipo": "aggettivo",
+  "significato": "Che si rifiuta di obbedire, che resiste a un ordine; in particolare chi non si presenta alla chiamata alle armi.",
+  "etimologia": "Dal latino *renitens*, participio di *reniti*, «puntare i piedi, resistere».",
+  "esempio": "È sempre stato renitente alle regole dell'ufficio.",
+  "curiosita": "Nel 1943-44 la Repubblica di Salò minacciò di morte i giovani «renitenti alla leva» che non si presentavano ai distretti militari. Molti di loro salirono in montagna e diventarono partigiani.",
+  "sinonimi": "riluttante, recalcitrante, restio"
+ },
+ {
+  "id": "s13g3",
+  "parola": "monomania",
+  "accento": "monomanìa",
+  "tipo": "sostantivo femminile",
+  "significato": "Un'idea fissa che domina la mente di una persona e la porta a ignorare tutto il resto.",
+  "etimologia": "Dal greco *mónos*, «unico», e *manía*, «follia»: «follia di una cosa sola». Il termine fu coniato da un medico francese all'inizio dell'Ottocento.",
+  "esempio": "La sua passione per i trenini è diventata una monomania.",
+  "curiosita": "Melville la usa esplicitamente per il capitano Achab, che definisce un «monomaniaco»: tutto il suo essere è concentrato su un solo scopo, uccidere la balena bianca. Oggi si usa spesso in senso scherzoso.",
+  "sinonimi": "ossessione, fissazione, chiodo fisso"
+ },
+ {
+  "id": "s13g4",
+  "parola": "cassandra",
+  "accento": "cassàndra",
+  "tipo": "sostantivo femminile",
+  "significato": "Chi prevede sventure e non viene creduto; per estensione, un pessimista che annuncia disastri.",
+  "etimologia": "Dal nome di Cassandra, la figlia di Priamo re di Troia, a cui Apollo diede il dono della profezia e poi la condanna a non essere mai creduta.",
+  "esempio": "Non fare la cassandra: vedrai che la gita andrà benissimo.",
+  "curiosita": "Cassandra aveva avvertito i troiani che Paride avrebbe portato la rovina, e che il cavallo di legno era una trappola. Nessuno le diede retta. Si dice di uomini e donne: «fare la cassandra», «le solite cassandre».",
+  "sinonimi": "profeta di sventure, uccello del malaugurio, catastrofista"
+ },
+ {
+  "id": "s13g5",
+  "parola": "deterrenza",
+  "accento": "deterrènza",
+  "tipo": "sostantivo femminile",
+  "significato": "La capacità di scoraggiare un'azione ostile mostrando che la risposta sarebbe troppo costosa per chi attacca.",
+  "etimologia": "Dall'inglese *deterrence*, dal latino *deterrere*, «distogliere con la paura», da *de-* e *terrere*, «spaventare».",
+  "esempio": "Le telecamere servono soprattutto come deterrenza contro i furti.",
+  "curiosita": "È la parola chiave della Guerra fredda: le armi nucleari servivano a non essere usate, perché nessuno avrebbe attaccato sapendo di essere distrutto a sua volta. In italiano si è diffusa proprio negli anni Cinquanta.",
+  "sinonimi": "dissuasione, intimidazione, scoraggiamento"
+ },
+ {
+  "id": "s13g6",
+  "parola": "prossemica",
+  "accento": "prossèmica",
+  "tipo": "sostantivo femminile",
+  "significato": "Lo studio di come le persone usano lo spazio e le distanze per comunicare.",
+  "etimologia": "Dall'inglese *proxemics*, termine coniato nel 1963 dall'antropologo Edward Hall, dal latino *proximus*, «vicinissimo».",
+  "esempio": "La prossemica spiega perché ci sentiamo a disagio se uno sconosciuto ci parla a dieci centimetri dal naso.",
+  "curiosita": "Hall notò che le distanze «giuste» cambiano molto da una cultura all'altra: un italiano e un finlandese che parlano possono ritrovarsi a ballare per la stanza, uno che avanza e l'altro che arretra.",
+  "sinonimi": "uso dello spazio, distanze sociali"
+ },
+ {
+  "id": "s13g7",
+  "parola": "esiziale",
+  "accento": "esiziàle",
+  "tipo": "aggettivo",
+  "significato": "Che porta rovina o morte; estremamente dannoso.",
+  "etimologia": "Dal latino *exitialis*, da *exitium*, «rovina, morte», da *exire*, «uscire» (dalla vita).",
+  "esempio": "Quell'errore di calcolo si è rivelato esiziale per l'azienda.",
+  "curiosita": "Ha un tono elevato e un po' drammatico, perfetto per le grandi catastrofi della storia: l'armistizio dell'8 settembre senza ordini fu esiziale per l'esercito italiano, e l'ossessione di Achab per il Pequod.",
+  "sinonimi": "funesto, letale, rovinoso"
  }
 ]

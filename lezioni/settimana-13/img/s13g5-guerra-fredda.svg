@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">La Guerra fredda</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1947-1991 · due blocchi, nessuna guerra diretta</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="160" width="475" height="160" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="205" font-size="27" font-weight="bold" fill="#fff">Stati Uniti</text>
+    <text x="287" y="243" font-size="20" fill="#fff">democrazia, mercato</text>
+    <text x="287" y="273" font-size="20" fill="#fff">NATO (1949), Piano Marshall</text>
+    <rect x="555" y="160" width="475" height="160" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="205" font-size="27" font-weight="bold" fill="#fff">Unione Sovietica</text>
+    <text x="792" y="243" font-size="20" fill="#fff">partito unico, economia pianificata</text>
+    <text x="792" y="273" font-size="20" fill="#fff">Patto di Varsavia (1955)</text>
+  </g>
+
+  <line x1="130" y1="360" x2="130" y2="1000" stroke="#1f1b16" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="375" r="12" fill="#6f665a"/><text x="165" y="370" font-weight="bold" fill="#1f1b16">1946 · la «cortina di ferro»</text><text x="165" y="399" font-size="20" fill="#6f665a">Churchill: da Stettino a Trieste</text>
+    <circle cx="130" cy="450" r="12" fill="#2e5f9a"/><text x="165" y="445" font-weight="bold" fill="#1f1b16">1948-49 · il ponte aereo di Berlino</text><text x="165" y="474" font-size="20" fill="#6f665a">più di 270.000 voli contro il blocco sovietico</text>
+    <circle cx="130" cy="525" r="12" fill="#6f665a"/><text x="165" y="520" font-weight="bold" fill="#1f1b16">1950-53 · Corea</text><text x="165" y="549" font-size="20" fill="#6f665a">la prima guerra per procura; la penisola resta divisa</text>
+    <circle cx="130" cy="600" r="12" fill="#9a3b1b"/><text x="165" y="595" font-weight="bold" fill="#1f1b16">1957-69 · la corsa allo spazio</text><text x="165" y="624" font-size="20" fill="#6f665a">Sputnik, Gagarin, poi l'uomo sulla Luna</text>
+    <circle cx="130" cy="675" r="12" fill="#1f1b16"/><text x="165" y="670" font-weight="bold" fill="#1f1b16">1961 · il muro di Berlino</text><text x="165" y="699" font-size="20" fill="#6f665a">«Ich bin ein Berliner» (Kennedy, 1963)</text>
+    <circle cx="130" cy="755" r="16" fill="#9a3b1b"/><text x="165" y="750" font-weight="bold" fill="#9a3b1b">ottobre 1962 · i missili di Cuba</text><text x="165" y="779" font-size="20" fill="#6f665a">tredici giorni sull'orlo della guerra atomica; Arkhipov dice no</text>
+    <circle cx="130" cy="830" r="12" fill="#6f665a"/><text x="165" y="825" font-weight="bold" fill="#1f1b16">1956, 1968 · Ungheria e Praga</text><text x="165" y="854" font-size="20" fill="#6f665a">le rivolte all'Est schiacciate dai carri armati</text>
+    <circle cx="130" cy="905" r="12" fill="#6f665a"/><text x="165" y="900" font-weight="bold" fill="#1f1b16">Vietnam e Afghanistan</text><text x="165" y="929" font-size="20" fill="#6f665a">ciascuna superpotenza ha la sua guerra persa</text>
+    <circle cx="130" cy="985" r="16" fill="#2f6f4f"/><text x="165" y="980" font-weight="bold" fill="#2f6f4f">9 novembre 1989 · cade il muro</text><text x="165" y="1009" font-size="20" fill="#6f665a">Gorbačëv, glasnost e perestrojka; l'URSS finisce nel 1991</text>
+  </g>
+
+  <rect x="50" y="1060" width="980" height="140" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="1103" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">L'equilibrio del terrore</text>
+  <text x="540" y="1140" text-anchor="middle" font-size="20" fill="#1f1b16">decine di migliaia di testate nucleari: chi attacca viene distrutto anche lui</text>
+  <text x="540" y="1170" text-anchor="middle" font-size="20" fill="#6f665a">(distruzione mutua assicurata, in inglese MAD)</text>
+  <text x="540" y="1270" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">L'Italia: nella NATO, con il partito comunista più grande dell'Occidente</text>
+</svg>

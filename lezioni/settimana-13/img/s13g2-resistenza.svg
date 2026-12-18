@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="44" font-weight="bold" fill="#1f1b16">La guerra e la Resistenza</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Italia 1940-1945</text>
+
+  <text x="540" y="185" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#6f665a">1940-1943: una guerra perduta</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="205" width="310" height="110" rx="16" fill="#6f665a"/><text x="205" y="248" font-weight="bold" fill="#fff">Grecia e Africa</text><text x="205" y="280" fill="#fff">sconfitte; perso l'impero</text>
+    <rect x="385" y="205" width="310" height="110" rx="16" fill="#6f665a"/><text x="540" y="248" font-weight="bold" fill="#fff">Russia, 1942-43</text><text x="540" y="280" fill="#fff">ARMIR: 85.000 non tornano</text>
+    <rect x="720" y="205" width="310" height="110" rx="16" fill="#6f665a"/><text x="875" y="248" font-weight="bold" fill="#fff">25 luglio 1943</text><text x="875" y="280" fill="#fff">Mussolini arrestato</text>
+  </g>
+
+  <rect x="50" y="345" width="980" height="125" rx="18" fill="#1f1b16"/>
+  <text x="540" y="395" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">8 settembre 1943 · l'armistizio</text>
+  <text x="540" y="435" text-anchor="middle" font-size="21" fill="#fff">il re fugge, l'esercito senza ordini si sfalda, i tedeschi occupano mezza Italia</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="500" width="475" height="230" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="545" font-size="26" font-weight="bold" fill="#fff">Centro-Nord</text>
+    <text x="287" y="585" font-size="20" fill="#fff">occupazione tedesca</text>
+    <text x="287" y="615" font-size="20" fill="#fff">Repubblica di Salò (Mussolini)</text>
+    <text x="287" y="660" font-size="20" font-weight="bold" fill="#fff">i partigiani e il CLN</text>
+    <text x="287" y="690" font-size="19" fill="#fff">Garibaldi, Giustizia e Libertà, cattolici</text>
+    <rect x="555" y="500" width="475" height="230" rx="18" fill="#2e5f9a"/>
+    <text x="792" y="545" font-size="26" font-weight="bold" fill="#fff">Sud</text>
+    <text x="792" y="585" font-size="20" fill="#fff">il re, Badoglio</text>
+    <text x="792" y="615" font-size="20" fill="#fff">e gli Alleati che risalgono</text>
+    <text x="792" y="660" font-size="20" font-weight="bold" fill="#fff">Anzio, Montecassino</text>
+    <text x="792" y="690" font-size="19" fill="#fff">Roma libera il 4 giugno 1944</text>
+  </g>
+
+  <text x="540" y="790" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#9a3b1b">Il prezzo</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="835">• Cefalonia: migliaia di soldati della divisione Acqui fucilati</text>
+    <text x="70" y="872">• 600.000 internati militari dicono no ai tedeschi</text>
+    <text x="70" y="909">• 16 ottobre 1943: il ghetto di Roma deportato ad Auschwitz</text>
+    <text x="70" y="946">• Fosse Ardeatine (335), Sant'Anna di Stazzema, Marzabotto</text>
+    <text x="70" y="983">• i fratelli Cervi, le staffette, una guerra anche civile</text>
+  </g>
+
+  <rect x="50" y="1025" width="980" height="150" rx="18" fill="#2f6f4f"/>
+  <text x="540" y="1078" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="36" font-weight="bold" fill="#fff">25 aprile 1945 · la Liberazione</text>
+  <text x="540" y="1118" text-anchor="middle" font-size="21" fill="#fff">l'insurrezione libera Milano, Torino, Genova;</text>
+  <text x="540" y="1148" text-anchor="middle" font-size="21" fill="#fff">Mussolini catturato a Dongo il 27 aprile</text>
+  <text x="540" y="1240" text-anchor="middle" font-size="22" fill="#1f1b16">Circa 450.000 morti italiani, militari e civili</text>
+  <text x="540" y="1290" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Dalla Resistenza nascono la Repubblica e la Costituzione</text>
+</svg>

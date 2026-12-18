@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">La guerra di Troia: le origini</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">da una mela d'oro a mille navi</text>
+
+  <line x1="130" y1="175" x2="130" y2="760" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="190" r="12" fill="#b8860b"/><text x="165" y="185" font-weight="bold" fill="#1f1b16">Le nozze di Peleo e Teti</text><text x="165" y="214" font-size="20" fill="#6f665a">Eris, non invitata, lancia la mela «alla più bella»</text>
+    <circle cx="130" cy="265" r="12" fill="#b8860b"/><text x="165" y="260" font-weight="bold" fill="#1f1b16">Il giudizio di Paride</text><text x="165" y="289" font-size="20" fill="#6f665a">Era offre il potere, Atena la vittoria, Afrodite Elena</text>
+    <circle cx="130" cy="340" r="12" fill="#9a3b1b"/><text x="165" y="335" font-weight="bold" fill="#1f1b16">Il giuramento dei pretendenti</text><text x="165" y="364" font-size="20" fill="#6f665a">l'idea di Odisseo: tutti difenderanno il marito di Elena</text>
+    <circle cx="130" cy="415" r="12" fill="#9a3b1b"/><text x="165" y="410" font-weight="bold" fill="#1f1b16">Paride a Sparta</text><text x="165" y="439" font-size="20" fill="#6f665a">Menelao parte, Elena fugge con lui (o è rapita?)</text>
+    <circle cx="130" cy="490" r="12" fill="#2e5f9a"/><text x="165" y="485" font-weight="bold" fill="#1f1b16">Gli eroi riluttanti</text><text x="165" y="514" font-size="20" fill="#6f665a">Odisseo finge la pazzia, Achille vestito da ragazza a Sciro</text>
+    <circle cx="130" cy="565" r="12" fill="#2e5f9a"/><text x="165" y="560" font-weight="bold" fill="#1f1b16">Aulide: mille navi senza vento</text><text x="165" y="589" font-size="20" fill="#6f665a">Agamennone sacrifica Ifigenia ad Artemide</text>
+    <circle cx="130" cy="640" r="12" fill="#1f1b16"/><text x="165" y="635" font-weight="bold" fill="#1f1b16">Lo sbarco</text><text x="165" y="664" font-size="20" fill="#6f665a">Protesilao, il primo a scendere, è il primo a morire</text>
+    <circle cx="130" cy="730" r="16" fill="#1f1b16"/><text x="165" y="725" font-weight="bold" fill="#1f1b16">Dieci anni di assedio</text><text x="165" y="754" font-size="20" fill="#6f665a">l'Iliade racconta solo poche settimane del decimo anno</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="800" width="475" height="230" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="845" font-size="27" font-weight="bold" fill="#fff">Greci (Achei)</text>
+    <text x="287" y="885" font-size="20" fill="#fff">Agamennone, Menelao,</text>
+    <text x="287" y="913" font-size="20" fill="#fff">Achille, Odisseo, Aiace</text>
+    <text x="287" y="960" font-size="19" font-style="italic" fill="#fff">con loro: Era, Atena,</text>
+    <text x="287" y="986" font-size="19" font-style="italic" fill="#fff">Poseidone</text>
+    <rect x="555" y="800" width="475" height="230" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="845" font-size="27" font-weight="bold" fill="#fff">Troiani</text>
+    <text x="792" y="885" font-size="20" fill="#fff">Priamo, Ecuba,</text>
+    <text x="792" y="913" font-size="20" fill="#fff">Ettore, Paride, Enea</text>
+    <text x="792" y="960" font-size="19" font-style="italic" fill="#fff">con loro: Afrodite,</text>
+    <text x="792" y="986" font-size="19" font-style="italic" fill="#fff">Apollo, Ares</text>
+  </g>
+
+  <rect x="50" y="1060" width="980" height="150" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="1102" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">La Troia vera: Hisarlik, Turchia</text>
+  <text x="540" y="1138" text-anchor="middle" font-size="20" fill="#1f1b16">Schliemann scava dal 1870: nove città sovrapposte; una, intorno al 1200 a.C.,</text>
+  <text x="540" y="1166" text-anchor="middle" font-size="20" fill="#1f1b16">distrutta da un incendio. Nei testi ittiti si chiama forse Wilusa</text>
+  <text x="540" y="1275" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Ci ha lasciato: il pomo della discordia, il tallone d'Achille, il cavallo di Troia</text>
+</svg>

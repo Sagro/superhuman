@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Il linguaggio del corpo</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">pochi segnali universali, molti miti</text>
+
+  <text x="540" y="190" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2e5f9a">Che cosa sappiamo</text>
+  <g font-size="20">
+    <rect x="50" y="210" width="475" height="125" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="75" y="247" font-weight="bold" fill="#1f1b16">Il cavallo Hans (1904)</text><text x="75" y="278" fill="#6f665a">leggeva i movimenti involontari</text><text x="75" y="304" fill="#6f665a">di chi gli faceva le domande</text>
+    <rect x="555" y="210" width="475" height="125" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="247" font-weight="bold" fill="#1f1b16">Il sorriso di Duchenne (1862)</text><text x="580" y="278" fill="#6f665a">quello vero coinvolge</text><text x="580" y="304" fill="#6f665a">anche gli occhi</text>
+    <rect x="50" y="350" width="475" height="125" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="75" y="387" font-weight="bold" fill="#1f1b16">Ekman: sei emozioni di base</text><text x="75" y="418" fill="#6f665a">gioia, tristezza, rabbia, paura,</text><text x="75" y="444" fill="#6f665a">disgusto, sorpresa: quasi universali</text>
+    <rect x="555" y="350" width="475" height="125" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="387" font-weight="bold" fill="#1f1b16">I gesti cambiano</text><text x="580" y="418" fill="#6f665a">pollice alzato, «ok», il sì e il no</text><text x="580" y="444" fill="#6f665a">con la testa: dipende dal paese</text>
+  </g>
+
+  <text x="540" y="535" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2f6f4f">Le distanze di Hall</text>
+  <g text-anchor="middle" font-size="19">
+    <circle cx="540" cy="700" r="150" fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="540" cy="700" r="105" fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="540" cy="700" r="62" fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="540" cy="700" r="24" fill="#2f6f4f"/>
+    <text x="540" y="667" fill="#1f1b16">intima</text>
+    <text x="540" y="626" fill="#1f1b16">personale</text>
+    <text x="540" y="584" fill="#1f1b16">sociale</text>
+  </g>
+  <g font-size="20" fill="#1f1b16">
+    <text x="60" y="640">intima: sotto 45 cm</text>
+    <text x="60" y="675">personale: fino a 1,2 m</text>
+    <text x="60" y="710">sociale: fino a 3,5 m</text>
+    <text x="60" y="745">pubblica: oltre</text>
+    <text x="725" y="660" fill="#6f665a">in Italia</text>
+    <text x="725" y="688" fill="#6f665a">ci si avvicina</text>
+    <text x="725" y="716" fill="#6f665a">più che al Nord</text>
+  </g>
+
+  <text x="540" y="905" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#9a3b1b">Tre miti</text>
+  <g text-anchor="middle" font-size="19">
+    <rect x="50" y="925" width="310" height="120" rx="16" fill="#9a3b1b"/><text x="205" y="965" font-weight="bold" fill="#fff">braccia incrociate</text><text x="205" y="995" fill="#fff">non vuol dire per forza</text><text x="205" y="1019" fill="#fff">«chiuso»</text>
+    <rect x="385" y="925" width="310" height="120" rx="16" fill="#9a3b1b"/><text x="540" y="965" font-weight="bold" fill="#fff">la bugia nel corpo</text><text x="540" y="995" fill="#fff">la riconosciamo nel 54%</text><text x="540" y="1019" fill="#fff">dei casi: quasi a caso</text>
+    <rect x="720" y="925" width="310" height="120" rx="16" fill="#9a3b1b"/><text x="875" y="965" font-weight="bold" fill="#fff">la posa del potere</text><text x="875" y="995" fill="#fff">non cambia gli ormoni</text><text x="875" y="1019" fill="#fff">(studio non replicato)</text>
+  </g>
+
+  <rect x="50" y="1075" width="980" height="165" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="1115" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">La regola: il corpo coerente con le parole</text>
+  <text x="540" y="1152" text-anchor="middle" font-size="20" fill="#1f1b16">sguardo per qualche secondo · postura dritta e rilassata · mani visibili</text>
+  <text x="540" y="1182" text-anchor="middle" font-size="20" fill="#1f1b16">sorriso quando serve · annuire quando ascolti</text>
+  <text x="540" y="1212" text-anchor="middle" font-size="20" fill="#6f665a">in video: telecamera all'altezza degli occhi, luce davanti</text>
+  <text x="540" y="1300" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">1960: Kennedy guarda la telecamera, Nixon suda. La politica cambia</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Moby Dick</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Herman Melville, 1851 · «Chiamatemi Ismaele»</text>
+
+  <text x="540" y="190" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2e5f9a">Dalla vita al romanzo</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="210" width="310" height="130" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/><text x="205" y="252" font-weight="bold" fill="#1f1b16">1820 · la Essex</text><text x="205" y="284" fill="#6f665a">speronata e affondata</text><text x="205" y="310" fill="#6f665a">da un capodoglio</text>
+    <rect x="385" y="210" width="310" height="130" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/><text x="540" y="252" font-weight="bold" fill="#1f1b16">1841-44 · Melville</text><text x="540" y="284" fill="#6f665a">baleniere, disertore,</text><text x="540" y="310" fill="#6f665a">tra i «cannibali»</text>
+    <rect x="720" y="210" width="310" height="130" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/><text x="875" y="252" font-weight="bold" fill="#1f1b16">1850 · Hawthorne</text><text x="875" y="284" fill="#6f665a">l'incontro nel temporale;</text><text x="875" y="310" fill="#6f665a">a lui è dedicato il libro</text>
+  </g>
+
+  <text x="540" y="400" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">L'equipaggio del Pequod</text>
+  <rect x="345" y="425" width="390" height="120" rx="18" fill="#9a3b1b"/>
+  <text x="540" y="472" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Achab</text>
+  <text x="540" y="510" text-anchor="middle" font-size="20" fill="#fff">gamba d'avorio, sete di vendetta</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="425" width="270" height="120" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/><text x="185" y="468" font-weight="bold" fill="#1f1b16">Ismaele</text><text x="185" y="500" fill="#6f665a">il narratore,</text><text x="185" y="524" fill="#6f665a">l'unico superstite</text>
+    <rect x="760" y="425" width="270" height="120" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/><text x="895" y="468" font-weight="bold" fill="#1f1b16">Queequeg</text><text x="895" y="500" fill="#6f665a">l'arpioniere tatuato,</text><text x="895" y="524" fill="#6f665a">l'amico fraterno</text>
+    <rect x="200" y="565" width="320" height="110" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="360" y="605" font-weight="bold" fill="#2f6f4f">Starbuck</text><text x="360" y="637" fill="#6f665a">il primo ufficiale che dice no</text>
+    <rect x="560" y="565" width="320" height="110" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="720" y="605" font-weight="bold" fill="#b8860b">il doblone d'oro</text><text x="720" y="637" fill="#6f665a">a chi avvista la balena</text>
+  </g>
+
+  <text x="540" y="735" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">La caccia</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="780">• più di cento capitoli sulla vita a bordo e sulla balena</text>
+    <text x="70" y="817">• la Rachele cerca un ragazzo disperso: Achab non si ferma</text>
+    <text x="70" y="854">• tre giorni di caccia: Moby Dick sfonda la nave</text>
+    <text x="70" y="891">• Achab trascinato sott'acqua dalla cima del suo arpione</text>
+    <text x="70" y="928">• Ismaele si salva sulla bara di Queequeg</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="970" width="310" height="130" rx="16" fill="#2e5f9a"/><text x="205" y="1015" font-size="22" font-weight="bold" fill="#fff">L'ossessione</text><text x="205" y="1050" font-size="19" fill="#fff">la «balena bianca»</text><text x="205" y="1074" font-size="19" fill="#fff">di ognuno</text>
+    <rect x="385" y="970" width="310" height="130" rx="16" fill="#2e5f9a"/><text x="540" y="1015" font-size="22" font-weight="bold" fill="#fff">L'ignoto</text><text x="540" y="1050" font-size="19" fill="#fff">la bianchezza,</text><text x="540" y="1074" font-size="19" fill="#fff">la natura indifferente</text>
+    <rect x="720" y="970" width="310" height="130" rx="16" fill="#2e5f9a"/><text x="875" y="1015" font-size="22" font-weight="bold" fill="#fff">Il potere</text><text x="875" y="1050" font-size="19" fill="#fff">un capitano che trascina</text><text x="875" y="1074" font-size="19" fill="#fff">tutti verso la rovina</text>
+  </g>
+  <text x="540" y="1170" text-anchor="middle" font-size="22" fill="#1f1b16">In vita: poco più di 3.000 copie, e diciannove anni da doganiere</text>
+  <text x="540" y="1205" text-anchor="middle" font-size="22" fill="#1f1b16">Riscoperto nel 1919; tradotto in italiano da Pavese nel 1932</text>
+  <text x="540" y="1285" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">«Moby Dick non ti cerca. Sei tu che lo cerchi follemente!» (Starbuck)</text>
+</svg>
