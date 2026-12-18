@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Eracle e le dodici fatiche</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">il figlio di Zeus perseguitato da Era</text>
+
+  <!-- nascita -->
+  <rect x="50" y="165" width="980" height="135" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="175" y="205" font-weight="bold" fill="#1f1b16">Zeus + Alcmena</text><text x="175" y="237" fill="#6f665a">Era lo odia</text><text x="175" y="265" fill="#6f665a">fin dalla nascita</text>
+    <text x="420" y="205" font-weight="bold" fill="#1f1b16">I serpenti</text><text x="420" y="237" fill="#6f665a">strangolati</text><text x="420" y="265" fill="#6f665a">nella culla</text>
+    <text x="665" y="205" font-weight="bold" fill="#1f1b16">Il bivio</text><text x="665" y="237" fill="#6f665a">sceglie la Virtù</text><text x="665" y="265" fill="#6f665a">e non il Vizio</text>
+    <text x="910" y="205" font-weight="bold" fill="#9a3b1b">La follia</text><text x="910" y="237" fill="#6f665a">uccide moglie e figli:</text><text x="910" y="265" fill="#6f665a">deve servire Euristeo</text>
+  </g>
+
+  <!-- fatiche -->
+  <text x="290" y="355" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="bold" fill="#2f6f4f">1-6: nel Peloponneso</text>
+  <text x="790" y="355" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="bold" fill="#2e5f9a">7-12: fino ai confini del mondo</text>
+  <g font-size="21">
+    <rect x="50" y="375" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="410" font-weight="bold" fill="#fff">1 · Leone di Nemea</text><text x="70" y="438" font-size="19" fill="#fff">strangolato; la pelle diventa il suo mantello</text>
+    <rect x="50" y="463" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="498" font-weight="bold" fill="#fff">2 · Idra di Lerna</text><text x="70" y="526" font-size="19" fill="#fff">Iolao brucia i colli (non contata)</text>
+    <rect x="50" y="551" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="586" font-weight="bold" fill="#fff">3 · Cerva di Cerinea</text><text x="70" y="614" font-size="19" fill="#fff">inseguita per un anno</text>
+    <rect x="50" y="639" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="674" font-weight="bold" fill="#fff">4 · Cinghiale di Erimanto</text><text x="70" y="702" font-size="19" fill="#fff">catturato vivo nella neve</text>
+    <rect x="50" y="727" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="762" font-weight="bold" fill="#fff">5 · Stalle di Augia</text><text x="70" y="790" font-size="19" fill="#fff">due fiumi deviati (non contata)</text>
+    <rect x="50" y="815" width="480" height="78" rx="14" fill="#2f6f4f"/><text x="70" y="850" font-weight="bold" fill="#fff">6 · Uccelli del lago Stinfalo</text><text x="70" y="878" font-size="19" fill="#fff">spaventati con i sonagli</text>
+
+    <rect x="550" y="375" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="410" font-weight="bold" fill="#fff">7 · Toro di Creta</text><text x="570" y="438" font-size="19" fill="#fff">il padre del Minotauro, secondo alcuni</text>
+    <rect x="550" y="463" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="498" font-weight="bold" fill="#fff">8 · Cavalle di Diomede</text><text x="570" y="526" font-size="19" fill="#fff">mangiavano carne umana</text>
+    <rect x="550" y="551" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="586" font-weight="bold" fill="#fff">9 · Cintura di Ippolita</text><text x="570" y="614" font-size="19" fill="#fff">la regina delle Amazzoni</text>
+    <rect x="550" y="639" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="674" font-weight="bold" fill="#fff">10 · Buoi di Gerione</text><text x="570" y="702" font-size="19" fill="#fff">e le colonne d'Ercole a Gibilterra</text>
+    <rect x="550" y="727" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="762" font-weight="bold" fill="#fff">11 · Pomi delle Esperidi</text><text x="570" y="790" font-size="19" fill="#fff">l'inganno ad Atlante</text>
+    <rect x="550" y="815" width="480" height="78" rx="14" fill="#2e5f9a"/><text x="570" y="850" font-weight="bold" fill="#fff">12 · Cerbero</text><text x="570" y="878" font-size="19" fill="#fff">portato su dagli Inferi</text>
+  </g>
+
+  <!-- morte -->
+  <text x="540" y="955" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">La fine e l'Olimpo</text>
+  <g text-anchor="middle" font-size="21">
+    <rect x="50" y="980" width="290" height="120" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="195" y="1022" font-weight="bold" fill="#9a3b1b">La camicia di Nesso</text><text x="195" y="1054" fill="#1f1b16">Deianira lo avvelena</text><text x="195" y="1080" fill="#1f1b16">senza volerlo</text>
+    <text x="370" y="1048" font-size="34" fill="#9a3b1b">→</text>
+    <rect x="395" y="980" width="290" height="120" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="540" y="1022" font-weight="bold" fill="#9a3b1b">Il rogo sul monte Eta</text><text x="540" y="1054" fill="#1f1b16">acceso da Filottete</text><text x="540" y="1080" fill="#1f1b16">che ne eredita l'arco</text>
+    <text x="715" y="1048" font-size="34" fill="#9a3b1b">→</text>
+    <rect x="740" y="980" width="290" height="120" rx="16" fill="#b8860b"/>
+    <text x="885" y="1022" font-weight="bold" fill="#fff">Dio sull'Olimpo</text><text x="885" y="1054" fill="#fff">Era si riconcilia</text><text x="885" y="1080" fill="#fff">e gli dà in sposa Ebe</text>
+  </g>
+
+  <text x="540" y="1165" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="bold" fill="#1f1b16">Nella nostra lingua</text>
+  <text x="540" y="1210" text-anchor="middle" font-size="22" fill="#1f1b16">una fatica d'Ercole · un'idra · le stalle di Augia</text>
+  <text x="540" y="1245" text-anchor="middle" font-size="22" fill="#1f1b16">le colonne d'Ercole · la Via Lattea · erculeo</text>
+  <text x="540" y="1300" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Il nome Eracle significa «gloria di Era»: non servì a placarla</text>
+</svg>

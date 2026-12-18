@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Einstein e la relatività</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">il tempo non è uguale per tutti, e lo spazio si curva</text>
+
+  <!-- 1905 -->
+  <text x="540" y="190" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#b8860b">1905, l'anno miracoloso dell'impiegato di Berna</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="210" width="230" height="95" rx="14" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="165" y="250" font-weight="bold" fill="#1f1b16">Fotoni</text><text x="165" y="280" fill="#6f665a">effetto fotoelettrico</text>
+    <rect x="300" y="210" width="230" height="95" rx="14" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="415" y="250" font-weight="bold" fill="#1f1b16">Atomi</text><text x="415" y="280" fill="#6f665a">moto browniano</text>
+    <rect x="550" y="210" width="230" height="95" rx="14" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="665" y="250" font-weight="bold" fill="#1f1b16">Relatività</text><text x="665" y="280" fill="#6f665a">ristretta</text>
+    <rect x="800" y="210" width="230" height="95" rx="14" fill="#b8860b"/><text x="915" y="255" font-size="30" font-weight="bold" fill="#fff">E = mc²</text><text x="915" y="285" fill="#fff">massa = energia</text>
+  </g>
+
+  <!-- ristretta -->
+  <text x="540" y="370" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2e5f9a">Relatività ristretta: due regole</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="395" width="480" height="120" rx="16" fill="#2e5f9a"/>
+    <text x="290" y="437" font-weight="bold" fill="#fff">1. Le leggi della fisica</text><text x="290" y="467" fill="#fff">sono uguali per chi si muove</text><text x="290" y="495" fill="#fff">a velocità costante (Galileo)</text>
+    <rect x="550" y="395" width="480" height="120" rx="16" fill="#2e5f9a"/>
+    <text x="790" y="437" font-weight="bold" fill="#fff">2. La velocità della luce</text><text x="790" y="467" fill="#fff">è uguale per tutti:</text><text x="790" y="495" fill="#fff">300.000 km al secondo</text>
+  </g>
+  <text x="540" y="560" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f1b16">Conseguenze</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="80" y="600">• la simultaneità è relativa (il treno e i due fulmini)</text>
+    <text x="80" y="635">• gli orologi in movimento rallentano (muoni, aerei del 1971)</text>
+    <text x="80" y="670">• il paradosso dei gemelli</text>
+    <text x="80" y="705">• niente con una massa raggiunge la velocità della luce</text>
+  </g>
+
+  <!-- generale -->
+  <text x="540" y="775" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2f6f4f">Relatività generale (1915)</text>
+  <text x="540" y="812" text-anchor="middle" font-size="21" fill="#6f665a">dal «pensiero più felice»: chi cade non sente il proprio peso</text>
+  <g stroke="#2f6f4f" stroke-width="2" fill="none">
+    <path d="M60 860 C 200 860, 230 940, 300 940 C 370 940, 400 860, 540 860"/>
+    <path d="M60 895 C 200 895, 230 975, 300 975 C 370 975, 400 895, 540 895"/>
+    <path d="M60 930 C 200 930, 240 1010, 300 1010 C 360 1010, 400 930, 540 930"/>
+  </g>
+  <circle cx="300" cy="915" r="32" fill="#b8860b"/>
+  <circle cx="455" cy="868" r="11" fill="#2e5f9a"/>
+  <text x="300" y="1050" text-anchor="middle" font-size="19" fill="#6f665a">la massa incurva lo spaziotempo</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="580" y="875">La massa curva lo spazio</text>
+    <text x="580" y="905">e il tempo; i corpi seguono</text>
+    <text x="580" y="935">la curvatura.</text>
+    <text x="580" y="980" font-style="italic" fill="#6f665a">La Terra non è «tirata»</text>
+    <text x="580" y="1008" font-style="italic" fill="#6f665a">dal Sole: segue la strada</text>
+    <text x="580" y="1036" font-style="italic" fill="#6f665a">più diritta nello spazio curvo.</text>
+  </g>
+
+  <!-- prove -->
+  <text x="540" y="1110" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#9a3b1b">Le prove</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="1130" width="230" height="110" rx="14" fill="#9a3b1b"/><text x="165" y="1172" font-size="24" font-weight="bold" fill="#fff">1919</text><text x="165" y="1205" fill="#fff">eclissi: la luce</text><text x="165" y="1228" fill="#fff">deviata dal Sole</text>
+    <rect x="300" y="1130" width="230" height="110" rx="14" fill="#9a3b1b"/><text x="415" y="1172" font-size="24" font-weight="bold" fill="#fff">GPS</text><text x="415" y="1205" fill="#fff">+38 milionesimi</text><text x="415" y="1228" fill="#fff">di secondo al giorno</text>
+    <rect x="550" y="1130" width="230" height="110" rx="14" fill="#9a3b1b"/><text x="665" y="1172" font-size="24" font-weight="bold" fill="#fff">2015</text><text x="665" y="1205" fill="#fff">onde</text><text x="665" y="1228" fill="#fff">gravitazionali</text>
+    <rect x="800" y="1130" width="230" height="110" rx="14" fill="#9a3b1b"/><text x="915" y="1172" font-size="24" font-weight="bold" fill="#fff">2019</text><text x="915" y="1205" fill="#fff">la prima immagine</text><text x="915" y="1228" fill="#fff">di un buco nero</text>
+  </g>
+  <text x="540" y="1295" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Nobel 1921: per l'effetto fotoelettrico, non per la relatività</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Cartesio: penso, dunque sono</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dubitare di tutto per trovare una certezza</text>
+
+  <!-- vita -->
+  <rect x="50" y="165" width="980" height="125" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="170" y="205" font-weight="bold" fill="#1f1b16">1596</text><text x="170" y="235" fill="#1f1b16">nasce in Turenna</text><text x="170" y="262" fill="#6f665a">collegio a La Flèche</text>
+    <text x="415" y="205" font-weight="bold" fill="#1f1b16">1619</text><text x="415" y="235" fill="#1f1b16">Ulm: tre sogni</text><text x="415" y="262" fill="#6f665a">la «scienza mirabile»</text>
+    <text x="665" y="205" font-weight="bold" fill="#1f1b16">1628-1649</text><text x="665" y="235" fill="#1f1b16">in Olanda, nascosto</text><text x="665" y="262" fill="#6f665a">Discorso, Meditazioni</text>
+    <text x="910" y="205" font-weight="bold" fill="#1f1b16">1650</text><text x="910" y="235" fill="#1f1b16">muore a Stoccolma</text><text x="910" y="262" fill="#6f665a">lezioni alle 5</text>
+  </g>
+
+  <!-- regole -->
+  <text x="540" y="345" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2e5f9a">Le quattro regole del metodo</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="370" width="230" height="130" rx="16" fill="#2e5f9a"/>
+    <text x="165" y="412" font-size="25" font-weight="bold" fill="#fff">Evidenza</text><text x="165" y="445" fill="#fff">accetta solo ciò</text><text x="165" y="473" fill="#fff">che è chiaro</text>
+    <rect x="300" y="370" width="230" height="130" rx="16" fill="#2e5f9a"/>
+    <text x="415" y="412" font-size="25" font-weight="bold" fill="#fff">Analisi</text><text x="415" y="445" fill="#fff">dividi il problema</text><text x="415" y="473" fill="#fff">in parti piccole</text>
+    <rect x="550" y="370" width="230" height="130" rx="16" fill="#2e5f9a"/>
+    <text x="665" y="412" font-size="25" font-weight="bold" fill="#fff">Sintesi</text><text x="665" y="445" fill="#fff">dal semplice</text><text x="665" y="473" fill="#fff">al complesso</text>
+    <rect x="800" y="370" width="230" height="130" rx="16" fill="#2e5f9a"/>
+    <text x="915" y="412" font-size="25" font-weight="bold" fill="#fff">Enumerazione</text><text x="915" y="445" fill="#fff">controlla di non</text><text x="915" y="473" fill="#fff">dimenticare nulla</text>
+  </g>
+
+  <!-- dubbio: scala -->
+  <text x="540" y="560" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#9a3b1b">I gradini del dubbio</text>
+  <g font-size="22">
+    <rect x="50" y="760" width="250" height="110" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="175" y="800" text-anchor="middle" font-weight="bold" fill="#9a3b1b">1. I sensi</text><text x="175" y="835" text-anchor="middle" font-size="20" fill="#1f1b16">a volte ingannano</text>
+    <rect x="310" y="680" width="250" height="110" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="435" y="720" text-anchor="middle" font-weight="bold" fill="#9a3b1b">2. Il sogno</text><text x="435" y="755" text-anchor="middle" font-size="20" fill="#1f1b16">forse sto sognando</text>
+    <rect x="570" y="600" width="250" height="110" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="695" y="640" text-anchor="middle" font-weight="bold" fill="#9a3b1b">3. Il genio maligno</text><text x="695" y="675" text-anchor="middle" font-size="20" fill="#1f1b16">anche 2+3=5 è dubbio</text>
+  </g>
+  <rect x="840" y="740" width="190" height="150" rx="18" fill="#b8860b"/>
+  <text x="935" y="790" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="bold" fill="#fff">Cogito,</text>
+  <text x="935" y="825" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="bold" fill="#fff">ergo sum</text>
+  <text x="935" y="862" text-anchor="middle" font-size="19" fill="#fff">se dubito, esisto</text>
+  <line x1="820" y1="680" x2="900" y2="738" stroke="#b8860b" stroke-width="4"/>
+  <text x="50" y="925" font-size="21" font-style="italic" fill="#6f665a">Poi: l'idea di un Dio perfetto, che non inganna, riporta al suo posto il mondo esterno</text>
+
+  <!-- dualismo -->
+  <text x="540" y="990" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#2f6f4f">Il dualismo: due sostanze</text>
+  <g text-anchor="middle">
+    <rect x="50" y="1015" width="360" height="160" rx="18" fill="#2f6f4f"/>
+    <text x="230" y="1062" font-size="28" font-weight="bold" font-style="italic" fill="#fff">res cogitans</text>
+    <text x="230" y="1100" font-size="22" fill="#fff">la mente: pensa,</text><text x="230" y="1130" font-size="22" fill="#fff">non occupa spazio</text>
+    <rect x="670" y="1015" width="360" height="160" rx="18" fill="#2f6f4f"/>
+    <text x="850" y="1062" font-size="28" font-weight="bold" font-style="italic" fill="#fff">res extensa</text>
+    <text x="850" y="1100" font-size="22" fill="#fff">la materia: occupa spazio,</text><text x="850" y="1130" font-size="22" fill="#fff">funziona come una macchina</text>
+    <text x="540" y="1078" font-size="21" font-weight="bold" fill="#1f1b16">come si toccano?</text>
+    <text x="540" y="1108" font-size="20" fill="#6f665a">ghiandola pineale</text>
+    <text x="540" y="1136" font-size="20" fill="#6f665a">(Elisabetta dubita)</text>
+  </g>
+  <text x="540" y="1235" text-anchor="middle" font-size="23" fill="#1f1b16">Eredità: il piano cartesiano, il metodo, il problema mente-corpo</text>
+  <text x="540" y="1290" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Il buon senso è la cosa meglio distribuita del mondo»</text>
+</svg>

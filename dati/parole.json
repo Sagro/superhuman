@@ -614,5 +614,82 @@
   "esempio": "La sua risposta fu lapidaria: «No».",
   "curiosita": "Le iscrizioni sulle lapidi e sui monumenti dovevano dire molto in pochissime parole, perché scolpire costava fatica. Il telegramma di Garibaldi, «Obbedisco», è uno degli esempi più lapidari della storia italiana.",
   "sinonimi": "conciso, sintetico, laconico"
+ },
+ {
+  "id": "s09g1",
+  "parola": "cogitabondo",
+  "accento": "cogitabóndo",
+  "tipo": "aggettivo",
+  "significato": "Assorto nei propri pensieri, pensieroso, quasi meditabondo.",
+  "etimologia": "Dal latino *cogitabundus*, da *cogitare*, «pensare», lo stesso verbo del *cogito* di Cartesio.",
+  "esempio": "Dopo la riunione è rimasto cogitabondo alla finestra per dieci minuti.",
+  "curiosita": "Ha un tono lievemente scherzoso, quasi teatrale: si dice di chi è immerso nei pensieri in modo visibile. Cartesio, che restava a letto fino a mezzogiorno a riflettere, era il filosofo cogitabondo per eccellenza.",
+  "sinonimi": "pensieroso, meditabondo, assorto"
+ },
+ {
+  "id": "s09g2",
+  "parola": "gattopardesco",
+  "accento": "gattopardésco",
+  "tipo": "aggettivo",
+  "significato": "Di chi finge di cambiare tutto perché in realtà nulla cambi.",
+  "etimologia": "Da *Il Gattopardo*, il romanzo di Giuseppe Tomasi di Lampedusa pubblicato nel 1958, ambientato in Sicilia durante lo sbarco dei Mille.",
+  "esempio": "La riforma è gattopardesca: hanno cambiato il nome all'ufficio, ma le persone e le regole sono le stesse.",
+  "curiosita": "Nel romanzo il giovane Tancredi dice allo zio, il principe di Salina: «Se vogliamo che tutto rimanga come è, bisogna che tutto cambi». La frase è diventata la descrizione perfetta del trasformismo italiano.",
+  "sinonimi": "trasformista, opportunista, conservatore travestito"
+ },
+ {
+  "id": "s09g3",
+  "parola": "piccato",
+  "accento": "piccàto",
+  "tipo": "aggettivo",
+  "significato": "Offeso, punto sul vivo, risentito per un'osservazione o un torto.",
+  "etimologia": "Participio di *piccare*, «pungere», da *picca*, la lunga lancia con la punta usata dai fanti.",
+  "esempio": "Rispose piccato quando gli fecero notare il ritardo.",
+  "curiosita": "Si usa spesso per chi reagisce con orgoglio ferito, senza arrabbiarsi apertamente: è esattamente lo stato d'animo di Darcy quando Elizabeth lo rifiuta. Dalla stessa famiglia viene anche «ripicca».",
+  "sinonimi": "risentito, offeso, permaloso"
+ },
+ {
+  "id": "s09g4",
+  "parola": "erculeo",
+  "accento": "ercùleo",
+  "tipo": "aggettivo",
+  "significato": "Di forza straordinaria; anche di un'impresa enorme, che richiede uno sforzo immenso.",
+  "etimologia": "Dal latino *Herculeus*, «di Ercole», il nome romano dell'eroe greco Eracle.",
+  "esempio": "Ha fatto uno sforzo erculeo per finire il trasloco in un solo weekend.",
+  "curiosita": "Dallo stesso eroe vengono «una fatica d'Ercole» e, a Napoli, la città di Ercolano, che secondo la leggenda era stata fondata da lui. Un «ercolino sempreverde», nel linguaggio familiare, è una persona robusta e instancabile.",
+  "sinonimi": "poderoso, titanico, immane"
+ },
+ {
+  "id": "s09g5",
+  "parola": "epifania",
+  "accento": "epifanìa",
+  "tipo": "sostantivo femminile",
+  "significato": "Un'improvvisa rivelazione, il momento in cui si capisce di colpo qualcosa di importante.",
+  "etimologia": "Dal greco *epipháneia*, «apparizione, manifestazione», da *epiphaínō*, «mostrarsi».",
+  "esempio": "Leggendo quel libro ho avuto un'epifania: avevo sbagliato tutto sul mio lavoro.",
+  "curiosita": "Nel calendario cristiano l'Epifania, il 6 gennaio, ricorda la «manifestazione» di Gesù ai Magi. Lo scrittore James Joyce usò la parola per indicare le rivelazioni improvvise della vita quotidiana. Il «pensiero più felice» di Einstein, l'uomo che cade dal tetto, fu un'epifania.",
+  "sinonimi": "rivelazione, illuminazione, intuizione"
+ },
+ {
+  "id": "s09g6",
+  "parola": "irenico",
+  "accento": "irènico",
+  "tipo": "aggettivo",
+  "significato": "Che cerca la conciliazione e la pace, che tende a smussare i contrasti.",
+  "etimologia": "Dal greco *eirēnikós*, «pacifico», da *eirḗnē*, «pace»; Irene era la dea greca della pace.",
+  "esempio": "Ha un atteggiamento irenico: in ogni discussione cerca il punto su cui tutti sono d'accordo.",
+  "curiosita": "In origine era un termine della teologia: l'irenismo era lo sforzo di riconciliare le diverse confessioni cristiane. Oggi si usa a volte anche in senso critico, per chi vuole la pace a tutti i costi, perfino ignorando i problemi veri.",
+  "sinonimi": "conciliante, pacifico, distensivo"
+ },
+ {
+  "id": "s09g7",
+  "parola": "florilegio",
+  "accento": "florilègio",
+  "tipo": "sostantivo maschile",
+  "significato": "Una raccolta di brani scelti, di citazioni o di esempi; per estensione, una serie di cose notevoli.",
+  "etimologia": "Dal latino moderno *florilegium*, calco del greco *anthología*: «raccolta di fiori», da *flos*, «fiore», e *legere*, «raccogliere».",
+  "esempio": "Il suo discorso è stato un florilegio di luoghi comuni.",
+  "curiosita": "Nel Medioevo i florilegi erano raccolte di frasi dei Padri della Chiesa e degli autori antichi, usate da chi non poteva permettersi i libri interi. Si usa spesso con ironia: «un florilegio di gaffe».",
+  "sinonimi": "antologia, raccolta, silloge"
  }
 ]

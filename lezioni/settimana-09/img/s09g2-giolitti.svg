@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">L'Italia liberale e Giolitti</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dalla crisi di fine secolo alla Grande guerra</text>
+
+  <!-- crisi -->
+  <text x="540" y="195" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">Un paese difficile da governare</text>
+  <line x1="90" y1="250" x2="990" y2="250" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="21" text-anchor="middle">
+    <circle cx="150" cy="250" r="11" fill="#9a3b1b"/><text x="150" y="228" font-weight="bold" fill="#1f1b16">1876</text><text x="150" y="285" fill="#1f1b16">Depretis:</text><text x="150" y="312" fill="#6f665a">trasformismo</text>
+    <circle cx="400" cy="250" r="11" fill="#9a3b1b"/><text x="400" y="228" font-weight="bold" fill="#1f1b16">1896</text><text x="400" y="285" fill="#1f1b16">Adua:</text><text x="400" y="312" fill="#6f665a">disfatta in Etiopia</text>
+    <circle cx="660" cy="250" r="11" fill="#9a3b1b"/><text x="660" y="228" font-weight="bold" fill="#1f1b16">1898</text><text x="660" y="285" fill="#1f1b16">Milano:</text><text x="660" y="312" fill="#6f665a">i cannoni sulla folla</text>
+    <circle cx="920" cy="250" r="11" fill="#9a3b1b"/><text x="920" y="228" font-weight="bold" fill="#1f1b16">1900</text><text x="920" y="285" fill="#1f1b16">Monza:</text><text x="920" y="312" fill="#6f665a">ucciso Umberto I</text>
+  </g>
+
+  <!-- due facce -->
+  <text x="540" y="385" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Le due facce di Giolitti (1901-1914)</text>
+  <rect x="50" y="410" width="480" height="370" rx="18" fill="#2f6f4f"/>
+  <text x="290" y="455" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">Al Nord: il riformatore</text>
+  <g font-size="21" fill="#fff">
+    <text x="80" y="505">• Stato neutrale negli scioperi</text>
+    <text x="80" y="545">• socialisti dentro il sistema</text>
+    <text x="80" y="585">• leggi su donne e bambini</text>
+    <text x="80" y="625">• ferrovie dello Stato (1905)</text>
+    <text x="80" y="665">• suffragio maschile (1912)</text>
+    <text x="80" y="705">• Fiat, Pirelli, Olivetti:</text>
+    <text x="100" y="738">il triangolo industriale</text>
+  </g>
+  <rect x="550" y="410" width="480" height="370" rx="18" fill="#9a3b1b"/>
+  <text x="790" y="455" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">Al Sud: il «ministro</text>
+  <text x="790" y="488" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">della mala vita»</text>
+  <g font-size="21" fill="#fff">
+    <text x="580" y="540">• accordi con i notabili</text>
+    <text x="580" y="580">• prefetti e polizia ai seggi</text>
+    <text x="580" y="620">• mazzieri contro gli elettori</text>
+    <text x="580" y="660">• terra a pochi proprietari</text>
+    <text x="580" y="700">• così lo accusa Salvemini</text>
+    <text x="580" y="738">  nel libello del 1910</text>
+  </g>
+  <text x="540" y="830" text-anchor="middle" font-size="23" font-style="italic" fill="#1f1b16">«Il sarto che taglia l'abito a un gobbo deve fare la gobba anche all'abito»</text>
+
+  <!-- emigrazione -->
+  <rect x="50" y="870" width="980" height="170" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="250" y="950" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="56" font-weight="bold" fill="#2e5f9a">8-9 milioni</text>
+  <text x="250" y="995" text-anchor="middle" font-size="21" fill="#6f665a">emigrati tra il 1900 e il 1914</text>
+  <g font-size="22" fill="#1f1b16">
+    <text x="500" y="920">• 1913: quasi 900.000 partenze</text>
+    <text x="500" y="960">• Stati Uniti, Argentina, Brasile</text>
+    <text x="500" y="1000">• le rimesse sostengono le famiglie</text>
+  </g>
+
+  <!-- fine -->
+  <g text-anchor="middle">
+    <rect x="50" y="1075" width="480" height="130" rx="18" fill="#b8860b"/>
+    <text x="290" y="1118" font-size="26" font-weight="bold" fill="#fff">1911-12 · Libia</text>
+    <text x="290" y="1152" font-size="21" fill="#fff">«La grande proletaria si è mossa»</text>
+    <text x="290" y="1182" font-size="21" fill="#fff">primo bombardamento aereo</text>
+    <rect x="550" y="1075" width="480" height="130" rx="18" fill="#6f665a"/>
+    <text x="790" y="1118" font-size="26" font-weight="bold" fill="#fff">1915 · la guerra</text>
+    <text x="790" y="1152" font-size="21" fill="#fff">Giolitti neutralista sconfitto</text>
+    <text x="790" y="1182" font-size="21" fill="#fff">dalle piazze di D'Annunzio</text>
+  </g>
+  <text x="540" y="1270" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Cinque volte presidente del Consiglio, tra il 1892 e il 1921</text>
+</svg>

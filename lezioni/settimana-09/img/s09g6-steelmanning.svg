@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Lo steelmanning</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">rispondere alla versione migliore della tesi altrui</text>
+
+  <!-- paglia vs acciaio -->
+  <g text-anchor="middle">
+    <rect x="50" y="165" width="480" height="190" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+    <text x="290" y="210" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#b8860b">Uomo di paglia</text>
+    <text x="290" y="250" font-size="21" fill="#1f1b16">deformi la tesi per</text>
+    <text x="290" y="278" font-size="21" fill="#1f1b16">abbatterla facilmente</text>
+    <text x="290" y="325" font-size="20" font-style="italic" fill="#6f665a">convince solo chi era già convinto</text>
+    <rect x="550" y="165" width="480" height="190" rx="18" fill="#2e5f9a"/>
+    <text x="790" y="210" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#fff">Uomo d'acciaio</text>
+    <text x="790" y="250" font-size="21" fill="#fff">ricostruisci la tesi nella</text>
+    <text x="790" y="278" font-size="21" fill="#fff">sua forma più forte</text>
+    <text x="790" y="325" font-size="20" font-style="italic" fill="#fff">e solo dopo rispondi</text>
+  </g>
+
+  <!-- antenati -->
+  <text x="540" y="415" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">Gli antenati di un'idea</text>
+  <line x1="130" y1="445" x2="130" y2="755" stroke="#6f665a" stroke-width="4"/>
+  <g font-size="21">
+    <circle cx="130" cy="455" r="11" fill="#6f665a"/><text x="165" y="462" fill="#1f1b16"><tspan font-weight="bold">XIII secolo</tspan>  Tommaso: le obiezioni prima delle risposte</text>
+    <circle cx="130" cy="515" r="11" fill="#6f665a"/><text x="165" y="522" fill="#1f1b16"><tspan font-weight="bold">1587</tspan>  l'avvocato del diavolo nei processi dei santi</text>
+    <circle cx="130" cy="575" r="11" fill="#6f665a"/><text x="165" y="582" fill="#1f1b16"><tspan font-weight="bold">1641</tspan>  Cartesio pubblica le obiezioni dei critici</text>
+    <circle cx="130" cy="635" r="11" fill="#6f665a"/><text x="165" y="642" fill="#1f1b16"><tspan font-weight="bold">1859</tspan>  Darwin annota i fatti contrari; Mill: «chi conosce</text>
+    <text x="235" y="670" fill="#1f1b16">solo le proprie ragioni conosce poco anche quelle»</text>
+    <circle cx="130" cy="745" r="11" fill="#6f665a"/><text x="165" y="752" fill="#1f1b16"><tspan font-weight="bold">2011</tspan>  il test di Turing ideologico di Caplan</text>
+    <circle cx="130" cy="695" r="11" fill="#6f665a"/><text x="165" y="707" fill="#1f1b16"><tspan font-weight="bold">Novecento</tspan>  Rogers e Rapoport: riformulare prima</text>
+  </g>
+
+  <!-- regole -->
+  <text x="540" y="825" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">Le quattro regole di Rapoport</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="850" width="230" height="150" rx="16" fill="#2f6f4f"/><text x="165" y="895" font-size="34" font-weight="bold" fill="#fff">1</text><text x="165" y="932" fill="#fff">riformula la tesi:</text><text x="165" y="960" fill="#fff">«avrei voluto dirlo</text><text x="165" y="986" fill="#fff">io così»</text>
+    <rect x="300" y="850" width="230" height="150" rx="16" fill="#2f6f4f"/><text x="415" y="895" font-size="34" font-weight="bold" fill="#fff">2</text><text x="415" y="932" fill="#fff">elenca i punti</text><text x="415" y="960" fill="#fff">di accordo</text>
+    <rect x="550" y="850" width="230" height="150" rx="16" fill="#2f6f4f"/><text x="665" y="895" font-size="34" font-weight="bold" fill="#fff">3</text><text x="665" y="932" fill="#fff">di' che cosa</text><text x="665" y="960" fill="#fff">hai imparato</text>
+    <rect x="800" y="850" width="230" height="150" rx="16" fill="#9a3b1b"/><text x="915" y="895" font-size="34" font-weight="bold" fill="#fff">4</text><text x="915" y="932" fill="#fff">solo adesso</text><text x="915" y="960" fill="#fff">critica</text>
+  </g>
+
+  <!-- trappole -->
+  <text x="540" y="1065" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#9a3b1b">Tre trappole</text>
+  <g font-size="20" text-anchor="middle">
+    <rect x="50" y="1085" width="310" height="115" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="205" y="1128" font-weight="bold" fill="#9a3b1b">Non è dare ragione</text><text x="205" y="1160" fill="#1f1b16">prendi sul serio,</text><text x="205" y="1185" fill="#1f1b16">poi puoi confutare</text>
+    <rect x="385" y="1085" width="310" height="115" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="540" y="1128" font-weight="bold" fill="#9a3b1b">Falso steelmanning</text><text x="540" y="1160" fill="#1f1b16">«capisco, ma...»</text><text x="540" y="1185" fill="#1f1b16">e poi una caricatura</text>
+    <rect x="720" y="1085" width="310" height="115" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="875" y="1128" font-weight="bold" fill="#9a3b1b">Parole in bocca</text><text x="875" y="1160" fill="#1f1b16">se migliori la tesi,</text><text x="875" y="1185" fill="#1f1b16">chiedi: «la sottoscrivi?»</text>
+  </g>
+  <text x="540" y="1270" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">«Se ho capito bene, tu dici che... perché... È così?»</text>
+</svg>

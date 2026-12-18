@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Orgoglio e pregiudizio</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Jane Austen, 1813: chi giudica in fretta deve ricredersi</text>
+
+  <!-- personaggi -->
+  <rect x="330" y="175" width="420" height="120" rx="18" fill="#9a3b1b"/>
+  <text x="540" y="222" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Elizabeth + Darcy</text>
+  <text x="540" y="260" text-anchor="middle" font-size="21" fill="#fff">pregiudizio di lei, orgoglio di lui</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="175" width="250" height="120" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+    <text x="175" y="218" font-weight="bold" fill="#2f6f4f">Jane + Bingley</text><text x="175" y="250" fill="#1f1b16">l'amore semplice,</text><text x="175" y="276" fill="#1f1b16">ostacolato da Darcy</text>
+    <rect x="780" y="175" width="250" height="120" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/>
+    <text x="905" y="218" font-weight="bold" fill="#6f665a">Wickham</text><text x="905" y="250" fill="#1f1b16">affascinante</text><text x="905" y="276" fill="#1f1b16">e bugiardo</text>
+    <rect x="50" y="315" width="470" height="100" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+    <text x="285" y="355" font-weight="bold" fill="#b8860b">Collins + Charlotte Lucas</text><text x="285" y="390" fill="#1f1b16">il matrimonio di convenienza</text>
+    <rect x="560" y="315" width="470" height="100" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="795" y="355" font-weight="bold" fill="#2e5f9a">Lady Catherine de Bourgh</text><text x="795" y="390" fill="#1f1b16">la zia aristocratica di Darcy</text>
+  </g>
+
+  <!-- trama -->
+  <text x="540" y="475" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">La storia in sei tappe</text>
+  <line x1="130" y1="505" x2="130" y2="935" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="520" r="12" fill="#9a3b1b"/><text x="165" y="515" font-weight="bold" fill="#1f1b16">Il ballo</text><text x="165" y="545" font-size="21" fill="#6f665a">«passabile, ma non abbastanza bella da tentarmi»</text>
+    <circle cx="130" cy="600" r="12" fill="#9a3b1b"/><text x="165" y="595" font-weight="bold" fill="#1f1b16">Wickham</text><text x="165" y="625" font-size="21" fill="#6f665a">Elizabeth crede subito alle sue accuse</text>
+    <circle cx="130" cy="680" r="12" fill="#9a3b1b"/><text x="165" y="675" font-weight="bold" fill="#1f1b16">La prima proposta</text><text x="165" y="705" font-size="21" fill="#6f665a">«Ho lottato invano»... e lei lo rifiuta</text>
+    <circle cx="130" cy="760" r="12" fill="#2e5f9a"/><text x="165" y="755" font-weight="bold" fill="#1f1b16">La lettera</text><text x="165" y="785" font-size="21" fill="#6f665a">«Fino a questo momento non mi conoscevo»</text>
+    <circle cx="130" cy="840" r="12" fill="#2e5f9a"/><text x="165" y="835" font-weight="bold" fill="#1f1b16">Pemberley e la fuga di Lydia</text><text x="165" y="865" font-size="21" fill="#6f665a">Darcy salva di nascosto l'onore dei Bennet</text>
+    <circle cx="130" cy="920" r="12" fill="#b8860b"/><text x="165" y="915" font-weight="bold" fill="#1f1b16">La seconda proposta</text><text x="165" y="945" font-size="21" fill="#6f665a">dopo la visita furiosa di Lady Catherine</text>
+  </g>
+
+  <!-- temi -->
+  <text x="540" y="1015" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">I temi</text>
+  <g text-anchor="middle">
+    <rect x="50" y="1040" width="310" height="140" rx="18" fill="#2f6f4f"/>
+    <text x="205" y="1088" font-size="24" font-weight="bold" fill="#fff">Matrimonio</text><text x="205" y="1120" font-size="21" fill="#fff">e denaro: l'entail,</text><text x="205" y="1148" font-size="21" fill="#fff">le doti, la rendita</text>
+    <rect x="385" y="1040" width="310" height="140" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="1088" font-size="24" font-weight="bold" fill="#fff">Prime impressioni</text><text x="540" y="1120" font-size="21" fill="#fff">giudicare in fretta</text><text x="540" y="1148" font-size="21" fill="#fff">e ricredersi</text>
+    <rect x="720" y="1040" width="310" height="140" rx="18" fill="#9a3b1b"/>
+    <text x="875" y="1088" font-size="24" font-weight="bold" fill="#fff">Ironia</text><text x="875" y="1120" font-size="21" fill="#fff">e discorso</text><text x="875" y="1148" font-size="21" fill="#fff">indiretto libero</text>
+  </g>
+  <text x="540" y="1245" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«È una verità universalmente riconosciuta che uno scapolo</text>
+  <text x="540" y="1278" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">in possesso di un ingente patrimonio debba essere in cerca di una moglie»</text>
+</svg>
