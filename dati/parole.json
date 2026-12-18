@@ -537,5 +537,82 @@
   "esempio": "La nonna ha preparato un pranzo luculliano: sette portate e tre dolci.",
   "curiosita": "Plutarco racconta che una sera, cenando da solo, Lucullo trovò in tavola un pasto modesto e rimproverò il cuoco: «Non sapevi che stasera Lucullo cena da Lucullo?». Secondo Plinio fu lui a portare in Italia le ciliegie, dal Mar Nero.",
   "sinonimi": "sontuoso, opulento, pantagruelico"
+ },
+ {
+  "id": "s08g1",
+  "parola": "machiavellico",
+  "accento": "machiavèllico",
+  "tipo": "aggettivo",
+  "significato": "Astuto e senza scrupoli, disposto a qualsiasi mezzo per raggiungere il proprio scopo.",
+  "etimologia": "Dal nome di Niccolò Machiavelli (1469-1527), autore del Principe.",
+  "esempio": "Ha organizzato un piano machiavellico per farsi assegnare il progetto senza che il collega se ne accorgesse.",
+  "curiosita": "C'è una differenza sottile tra «machiavellico», con una sfumatura negativa, e «machiavelliano», che significa semplicemente «relativo a Machiavelli» o «realista in politica». Machiavelli stesso probabilmente non si sarebbe riconosciuto nel primo.",
+  "sinonimi": "subdolo, calcolatore, spregiudicato"
+ },
+ {
+  "id": "s08g2",
+  "parola": "epopea",
+  "accento": "epopèa",
+  "tipo": "sostantivo femminile",
+  "significato": "Una serie di imprese eroiche e memorabili, o il racconto che le celebra.",
+  "etimologia": "Dal greco *epopoiía*, composto di *épos*, «parola, racconto in versi», e *poiéin*, «fare»: la composizione di poemi epici.",
+  "esempio": "Il trasloco con tre bambini e un gatto è stato una vera epopea.",
+  "curiosita": "In origine indicava i poemi come l'Iliade e l'Odissea; poi passò a indicare le imprese stesse. La spedizione dei Mille fu raccontata come un'epopea già dai contemporanei, e Garibaldi curò con attenzione la propria leggenda.",
+  "sinonimi": "saga, impresa, epica"
+ },
+ {
+  "id": "s08g3",
+  "parola": "struggimento",
+  "accento": "struggiménto",
+  "tipo": "sostantivo maschile",
+  "significato": "Un desiderio o una nostalgia così intensi da consumare l'animo.",
+  "etimologia": "Da «struggere», dal latino *destruere*, «distruggere»: come la cera che si scioglie al fuoco.",
+  "esempio": "Guardava le vecchie foto con uno struggimento che non riusciva a nascondere.",
+  "curiosita": "L'immagine originaria è fisica: la neve o la cera che si «struggono», si sciolgono lentamente. È una delle parole più usate per descrivere la poesia di Leopardi, dove la memoria e il desiderio consumano senza mai trovare pace.",
+  "sinonimi": "nostalgia, languore, rimpianto"
+ },
+ {
+  "id": "s08g4",
+  "parola": "venustà",
+  "accento": "venustà",
+  "tipo": "sostantivo femminile",
+  "significato": "Bellezza piena di grazia e di fascino.",
+  "etimologia": "Dal latino *venustas*, da *Venus*, Venere, la dea della bellezza e dell'amore.",
+  "esempio": "La venustà di quel palazzo rinascimentale lascia senza parole chi entra nel cortile.",
+  "curiosita": "Per l'architetto romano Vitruvio, un buon edificio doveva avere tre qualità: *firmitas* (solidità), *utilitas* (utilità) e *venustas* (bellezza). Il Rinascimento riprese questa triade, e la Venere di Botticelli ne è l'incarnazione pittorica.",
+  "sinonimi": "leggiadria, avvenenza, grazia"
+ },
+ {
+  "id": "s08g5",
+  "parola": "tracotanza",
+  "accento": "tracotànza",
+  "tipo": "sostantivo femminile",
+  "significato": "Arroganza superba di chi si crede superiore agli altri e oltre ogni limite.",
+  "etimologia": "Da «tracotante», dal francese antico *outrecuidant*, «che presume troppo di sé», da *outre*, «oltre», e *cuidier*, «pensare, credere».",
+  "esempio": "La tracotanza con cui liquidava ogni obiezione gli costò la fiducia di tutta la squadra.",
+  "curiosita": "È la parola con cui si traduce spesso il greco *hýbris*, la colpa degli eroi tragici che sfidano gli dei e vengono puniti. Nell'effetto Dunning-Kruger c'è una piccola hýbris quotidiana: credersi esperti senza esserlo.",
+  "sinonimi": "arroganza, superbia, presunzione"
+ },
+ {
+  "id": "s08g6",
+  "parola": "specioso",
+  "accento": "speciòso",
+  "tipo": "aggettivo",
+  "significato": "Che sembra vero o giusto, ma in realtà è ingannevole.",
+  "etimologia": "Dal latino *speciosus*, «di bell'aspetto», da *species*, «aspetto, apparenza».",
+  "esempio": "È un argomento specioso: suona convincente, ma non regge a un esame attento.",
+  "curiosita": "In latino significava semplicemente «bello»; con il tempo ha preso il senso di «bello solo all'apparenza». Si usa soprattutto per ragionamenti e scuse: una giustificazione speciosa è una fallacia ben vestita.",
+  "sinonimi": "capzioso, fallace, pretestuoso"
+ },
+ {
+  "id": "s08g7",
+  "parola": "lapidario",
+  "accento": "lapidàrio",
+  "tipo": "aggettivo",
+  "significato": "Breve, conciso e incisivo, come un'iscrizione scolpita nella pietra.",
+  "etimologia": "Dal latino *lapidarius*, «della pietra», da *lapis, lapidis*, «pietra».",
+  "esempio": "La sua risposta fu lapidaria: «No».",
+  "curiosita": "Le iscrizioni sulle lapidi e sui monumenti dovevano dire molto in pochissime parole, perché scolpire costava fatica. Il telegramma di Garibaldi, «Obbedisco», è uno degli esempi più lapidari della storia italiana.",
+  "sinonimi": "conciso, sintetico, laconico"
  }
 ]

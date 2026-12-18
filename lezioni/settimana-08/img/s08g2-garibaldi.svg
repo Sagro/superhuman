@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Garibaldi e l'Unità d'Italia</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dall'eroe dei due mondi alla breccia di Porta Pia</text>
+
+  <!-- vita -->
+  <rect x="50" y="165" width="980" height="125" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="160" y="205" font-weight="bold" fill="#1f1b16">1807</text><text x="160" y="235" fill="#1f1b16">nasce a Nizza,</text><text x="160" y="262" fill="#6f665a">marinaio</text>
+    <text x="400" y="205" font-weight="bold" fill="#1f1b16">1836-48</text><text x="400" y="235" fill="#1f1b16">Sud America:</text><text x="400" y="262" fill="#6f665a">Anita, camicie rosse</text>
+    <text x="660" y="205" font-weight="bold" fill="#1f1b16">1849</text><text x="660" y="235" fill="#1f1b16">Repubblica Romana,</text><text x="660" y="262" fill="#6f665a">muore Anita</text>
+    <text x="900" y="205" font-weight="bold" fill="#1f1b16">1855</text><text x="900" y="235" fill="#1f1b16">Caprera</text><text x="900" y="262" fill="#6f665a">la casa bianca</text>
+  </g>
+
+  <!-- mille -->
+  <text x="540" y="345" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#9a3b1b">La spedizione dei Mille, 1860</text>
+  <line x1="130" y1="380" x2="130" y2="905" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="23">
+    <circle cx="130" cy="395" r="12" fill="#9a3b1b"/><text x="165" y="390" font-weight="bold" fill="#1f1b16">5-6 maggio · Quarto</text><text x="165" y="420" font-size="21" fill="#6f665a">poco più di mille volontari, quasi tutti del Nord</text>
+    <circle cx="130" cy="470" r="12" fill="#9a3b1b"/><text x="165" y="465" font-weight="bold" fill="#1f1b16">11 maggio · Marsala</text><text x="165" y="495" font-size="21" fill="#6f665a">lo sbarco, protetto per caso dalle navi inglesi</text>
+    <circle cx="130" cy="545" r="12" fill="#9a3b1b"/><text x="165" y="540" font-weight="bold" fill="#1f1b16">15 maggio · Calatafimi</text><text x="165" y="570" font-size="21" fill="#6f665a">«Qui si fa l'Italia o si muore»</text>
+    <circle cx="130" cy="620" r="12" fill="#9a3b1b"/><text x="165" y="615" font-weight="bold" fill="#1f1b16">fine maggio · Palermo</text><text x="165" y="645" font-size="21" fill="#6f665a">con l'aiuto della città insorta</text>
+    <circle cx="130" cy="695" r="12" fill="#6f665a"/><text x="165" y="690" font-weight="bold" fill="#1f1b16">agosto · Bronte</text><text x="165" y="720" font-size="21" fill="#6f665a">la rivolta dei contadini repressa da Bixio</text>
+    <circle cx="130" cy="770" r="12" fill="#9a3b1b"/><text x="165" y="765" font-weight="bold" fill="#1f1b16">7 settembre · Napoli</text><text x="165" y="795" font-size="21" fill="#6f665a">in treno; Francesco II si ritira a Gaeta</text>
+    <circle cx="130" cy="845" r="12" fill="#b8860b"/><text x="165" y="840" font-weight="bold" fill="#1f1b16">26 ottobre · Teano</text><text x="165" y="870" font-size="21" fill="#6f665a">«Saluto il primo re d'Italia»; poi a Caprera con un sacco di sementi</text>
+  </g>
+
+  <!-- completamento -->
+  <text x="540" y="965" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">I pezzi che mancavano</text>
+  <g font-size="22" text-anchor="middle">
+    <rect x="50" y="990" width="310" height="160" rx="18" fill="#2f6f4f"/>
+    <text x="205" y="1035" font-size="26" font-weight="bold" fill="#fff">1861</text><text x="205" y="1072" fill="#fff">nasce il</text><text x="205" y="1102" fill="#fff">Regno d'Italia</text>
+    <rect x="385" y="990" width="310" height="160" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="1035" font-size="26" font-weight="bold" fill="#fff">1866</text><text x="540" y="1072" fill="#fff">il Veneto</text><text x="540" y="1102" fill="#fff">e il telegramma</text><text x="540" y="1130" font-style="italic" fill="#fff">«Obbedisco»</text>
+    <rect x="720" y="990" width="310" height="160" rx="18" fill="#9a3b1b"/>
+    <text x="875" y="1035" font-size="26" font-weight="bold" fill="#fff">1870</text><text x="875" y="1072" fill="#fff">Roma, breccia</text><text x="875" y="1102" fill="#fff">di Porta Pia</text><text x="875" y="1130" fill="#fff">(capitale nel 1871)</text>
+  </g>
+  <text x="540" y="1220" text-anchor="middle" font-size="23" fill="#1f1b16">Le eredità difficili: il brigantaggio e la questione meridionale</text>
+  <text x="540" y="1280" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Muore a Caprera il 2 giugno 1882: 64 anni dopo, il 2 giugno, nasce la Repubblica</text>
+</svg>

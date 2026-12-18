@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Botticelli</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">c. 1445-1510 · la grazia della Firenze dei Medici</text>
+
+  <!-- primavera -->
+  <text x="60" y="200" font-size="25" font-weight="bold" fill="#2f6f4f">LA PRIMAVERA (c. 1480) · si legge da destra</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="220" width="180" height="150" rx="16" fill="#e7f0ea"/>
+    <text x="140" y="265" font-weight="bold" fill="#1f1b16">Mercurio</text><text x="140" y="300" fill="#1f1b16">scaccia</text><text x="140" y="330" fill="#1f1b16">le nuvole</text>
+    <rect x="245" y="220" width="180" height="150" rx="16" fill="#e7f0ea"/>
+    <text x="335" y="265" font-weight="bold" fill="#1f1b16">tre Grazie</text><text x="335" y="300" fill="#1f1b16">danzano</text><text x="335" y="330" fill="#1f1b16">in cerchio</text>
+    <rect x="440" y="220" width="200" height="150" rx="16" fill="#2f6f4f"/>
+    <text x="540" y="265" font-weight="bold" fill="#fff">Venere</text><text x="540" y="300" fill="#fff">e Cupido</text><text x="540" y="330" fill="#fff">bendato</text>
+    <rect x="655" y="220" width="180" height="150" rx="16" fill="#e7f0ea"/>
+    <text x="745" y="265" font-weight="bold" fill="#1f1b16">Flora</text><text x="745" y="300" fill="#1f1b16">sparge</text><text x="745" y="330" fill="#1f1b16">le rose</text>
+    <rect x="850" y="220" width="180" height="150" rx="16" fill="#e8eef6"/>
+    <text x="940" y="265" font-weight="bold" fill="#1f1b16">Zefiro</text><text x="940" y="300" fill="#1f1b16">afferra</text><text x="940" y="330" fill="#1f1b16">Clori</text>
+  </g>
+  <line x1="1000" y1="400" x2="80" y2="400" stroke="#2f6f4f" stroke-width="4"/>
+  <polygon points="70,400 92,388 92,412" fill="#2f6f4f"/>
+  <text x="540" y="440" text-anchor="middle" font-size="22" fill="#6f665a">Clori, toccata dal vento, si trasforma in Flora · circa 500 piante dipinte</text>
+  <text x="540" y="475" text-anchor="middle" font-size="22" fill="#6f665a">per Ficino Venere è l'humanitas: gentilezza, cultura, nobiltà d'animo</text>
+
+  <!-- venere -->
+  <rect x="50" y="510" width="980" height="270" rx="22" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="80" y="557" font-size="25" font-weight="bold" fill="#b8860b">LA NASCITA DI VENERE (c. 1485)</text>
+  <g font-size="22" fill="#1f1b16">
+    <text x="80" y="600">i venti la spingono a riva su una conchiglia; un'Ora le porge il mantello</text>
+    <text x="80" y="636">la posa della «Venere pudica», copiata da statue antiche</text>
+    <text x="80" y="672">un corpo impossibile: collo lungo, spalle spioventi, conta la linea</text>
+    <text x="80" y="708">uno dei primi grandi nudi dall'antichità, una dea pagana da sola</text>
+  </g>
+  <text x="80" y="752" font-size="21" font-style="italic" fill="#6f665a">oggi è sulla moneta italiana da 10 centesimi</text>
+
+  <!-- vita -->
+  <g font-size="21">
+    <rect x="50" y="805" width="310" height="250" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="205" y="845" text-anchor="middle" font-weight="bold" fill="#1f1b16">I Medici</text>
+    <text x="70" y="885" fill="#1f1b16">allievo di Filippo Lippi</text>
+    <text x="70" y="917" fill="#1f1b16">1475: la giostra e</text>
+    <text x="70" y="949" fill="#1f1b16">Simonetta, la «senza pari»</text>
+    <text x="70" y="989" fill="#1f1b16">1481: la Cappella Sistina</text>
+    <text x="70" y="1029" fill="#6f665a">il pittore della cerchia</text>
+    <rect x="385" y="805" width="310" height="250" rx="18" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="540" y="845" text-anchor="middle" font-weight="bold" fill="#9a3b1b">Savonarola</text>
+    <text x="405" y="885" fill="#1f1b16">1497: il falò</text>
+    <text x="405" y="917" fill="#1f1b16">delle vanità</text>
+    <text x="405" y="957" fill="#1f1b16">Botticelli «piagnone»:</text>
+    <text x="405" y="989" fill="#1f1b16">solo temi religiosi,</text>
+    <text x="405" y="1021" fill="#1f1b16">figure tormentate</text>
+    <rect x="720" y="805" width="310" height="250" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="875" y="845" text-anchor="middle" font-weight="bold" fill="#2e5f9a">L'oblio e la fama</text>
+    <text x="740" y="885" fill="#1f1b16">1510: muore povero,</text>
+    <text x="740" y="917" fill="#1f1b16">dimenticato per 300 anni</text>
+    <text x="740" y="957" fill="#1f1b16">riscoperto dai</text>
+    <text x="740" y="989" fill="#1f1b16">preraffaelliti inglesi</text>
+    <text x="740" y="1029" fill="#6f665a">oggi un'icona pop</text>
+  </g>
+
+  <rect x="140" y="1095" width="800" height="80" rx="40" fill="#2f6f4f"/>
+  <text x="540" y="1145" text-anchor="middle" font-size="25" font-weight="bold" fill="#fff">Masaccio cercava la solidità, Botticelli la grazia</text>
+  <text x="540" y="1250" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">Il Rinascimento come mitologia: amore, bellezza, filosofia</text>
+</svg>

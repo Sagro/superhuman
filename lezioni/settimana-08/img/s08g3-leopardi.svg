@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Giacomo Leopardi</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1798-1837 · da Recanati a Napoli</text>
+
+  <!-- vita -->
+  <line x1="90" y1="215" x2="990" y2="215" stroke="#6f665a" stroke-width="3"/>
+  <g font-size="21" text-anchor="middle">
+    <circle cx="130" cy="215" r="11" fill="#6f665a"/><text x="130" y="185" font-weight="bold" fill="#1f1b16">1809-16</text><text x="130" y="250" fill="#1f1b16">studio «matto</text><text x="130" y="276" fill="#6f665a">e disperatissimo»</text>
+    <circle cx="340" cy="215" r="11" fill="#2e5f9a"/><text x="340" y="185" font-weight="bold" fill="#1f1b16">1819</text><text x="340" y="250" fill="#1f1b16">L'infinito;</text><text x="340" y="276" fill="#6f665a">fuga fallita</text>
+    <circle cx="550" cy="215" r="11" fill="#2e5f9a"/><text x="550" y="185" font-weight="bold" fill="#1f1b16">1824</text><text x="550" y="250" fill="#1f1b16">Operette</text><text x="550" y="276" fill="#6f665a">morali</text>
+    <circle cx="760" cy="215" r="11" fill="#2e5f9a"/><text x="760" y="185" font-weight="bold" fill="#1f1b16">1828-29</text><text x="760" y="250" fill="#1f1b16">A Silvia, Il sabato</text><text x="760" y="276" fill="#6f665a">del villaggio</text>
+    <circle cx="960" cy="215" r="11" fill="#9a3b1b"/><text x="960" y="185" font-weight="bold" fill="#1f1b16">1836-37</text><text x="960" y="250" fill="#1f1b16">La ginestra;</text><text x="960" y="276" fill="#6f665a">muore a Napoli</text>
+  </g>
+
+  <!-- infinito -->
+  <rect x="50" y="315" width="980" height="270" rx="22" fill="#2e5f9a"/>
+  <text x="80" y="362" font-size="26" font-weight="bold" fill="#fff">L'INFINITO (1819)</text>
+  <g font-size="24" fill="#fff" text-anchor="middle">
+    <rect x="80" y="385" width="200" height="80" rx="14" fill="#fff" fill-opacity="0.15"/><text x="180" y="433">la siepe</text>
+    <text x="305" y="433">→</text>
+    <rect x="330" y="385" width="200" height="80" rx="14" fill="#fff" fill-opacity="0.15"/><text x="430" y="420">nasconde</text><text x="430" y="450">l'orizzonte</text>
+    <text x="555" y="433">→</text>
+    <rect x="580" y="385" width="200" height="80" rx="14" fill="#fff" fill-opacity="0.15"/><text x="680" y="420">la mente</text><text x="680" y="450">«si finge»</text>
+    <text x="805" y="433">→</text>
+    <rect x="830" y="385" width="170" height="80" rx="14" fill="#fff" fill-opacity="0.15"/><text x="915" y="420">l'infinito</text><text x="915" y="450">e l'eterno</text>
+  </g>
+  <text x="540" y="535" text-anchor="middle" font-size="25" font-style="italic" fill="#fff">«e il naufragar m'è dolce in questo mare»</text>
+  <text x="540" y="568" text-anchor="middle" font-size="20" fill="#e8eef6">l'infinito non si vede: si immagina</text>
+
+  <!-- pessimismo -->
+  <text x="540" y="640" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Perché siamo infelici?</text>
+  <g font-size="22">
+    <rect x="50" y="665" width="475" height="200" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+    <text x="287" y="707" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">PRIMA RISPOSTA</text>
+    <text x="75" y="748" fill="#1f1b16">gli antichi erano più felici:</text>
+    <text x="75" y="780" fill="#1f1b16">vivevano di illusioni, che la</text>
+    <text x="75" y="812" fill="#1f1b16">ragione moderna ci ha tolto</text>
+    <text x="75" y="848" fill="#6f665a">colpa della storia</text>
+    <rect x="555" y="665" width="475" height="200" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="792" y="707" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">SECONDA RISPOSTA</text>
+    <text x="580" y="748" fill="#1f1b16">desideriamo un piacere infinito,</text>
+    <text x="580" y="780" fill="#1f1b16">la natura dà solo piaceri brevi:</text>
+    <text x="580" y="812" fill="#1f1b16">è «matrigna», indifferente</text>
+    <text x="580" y="848" fill="#6f665a">la Natura e l'Islandese</text>
+  </g>
+
+  <rect x="50" y="890" width="980" height="150" rx="20" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="80" y="935" font-size="24" font-weight="bold" fill="#1f1b16">IL TEMA DEI CANTI</text>
+  <text x="80" y="975" font-size="22" fill="#1f1b16">la giovinezza che finisce (Silvia), la memoria (Alla luna),</text>
+  <text x="80" y="1010" font-size="22" fill="#1f1b16">l'attesa più dolce dell'evento (Il sabato del villaggio)</text>
+
+  <rect x="50" y="1065" width="980" height="150" rx="20" fill="#2f6f4f"/>
+  <text x="80" y="1110" font-size="24" font-weight="bold" fill="#fff">L'ULTIMA PAROLA: LA GINESTRA (1836)</text>
+  <text x="80" y="1150" font-size="22" fill="#fff">fragili davanti alla natura, gli uomini dovrebbero smettere</text>
+  <text x="80" y="1185" font-size="22" fill="#fff">di combattersi e unirsi in una «social catena»</text>
+
+  <text x="540" y="1285" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«Sempre caro mi fu quest'ermo colle, e questa siepe…»</text>
+</svg>

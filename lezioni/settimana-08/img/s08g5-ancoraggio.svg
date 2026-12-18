@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">Ancoraggio e Dunning-Kruger</text>
+  <text x="540" y="134" text-anchor="middle" font-size="25" fill="#6f665a">due bias che ci ingannano sui numeri e su noi stessi</text>
+
+  <!-- ancoraggio -->
+  <rect x="50" y="170" width="980" height="520" rx="22" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="80" y="220" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#2e5f9a">Ancoraggio</text>
+  <text x="80" y="258" font-size="23" fill="#1f1b16">il primo numero sentito sposta le nostre stime, anche se non c'entra</text>
+  <text x="80" y="305" font-size="22" font-weight="bold" fill="#1f1b16">La ruota truccata (1974): quanti paesi africani all'ONU?</text>
+  <g font-size="22">
+    <text x="80" y="350" fill="#6f665a">la ruota dice 10</text>
+    <rect x="300" y="330" width="250" height="30" rx="6" fill="#2e5f9a"/><text x="560" y="352" fill="#1f1b16">stima: 25%</text>
+    <text x="80" y="395" fill="#6f665a">la ruota dice 65</text>
+    <rect x="300" y="375" width="450" height="30" rx="6" fill="#2e5f9a"/><text x="760" y="397" fill="#1f1b16">stima: 45%</text>
+  </g>
+  <g font-size="22" fill="#1f1b16">
+    <text x="80" y="450"><tspan font-weight="bold">giudici e dadi truccati:</tspan> con il 9, pene più lunghe (8 mesi contro 5)</text>
+    <text x="80" y="488"><tspan font-weight="bold">agenti immobiliari:</tspan> la stima segue il prezzo della scheda</text>
+    <text x="80" y="526"><tspan font-weight="bold">prezzi barrati e iPad:</tspan> 999 dollari mostrati, poi 499</text>
+  </g>
+  <rect x="80" y="555" width="920" height="110" rx="14" fill="#e8eef6"/>
+  <text x="105" y="595" font-size="22" font-weight="bold" fill="#2e5f9a">DIFESA</text>
+  <text x="105" y="630" font-size="21" fill="#1f1b16">fatti un'idea prima di vedere il prezzo · in trattativa fai tu la prima offerta</text>
+  <text x="105" y="656" font-size="21" fill="#1f1b16">se l'ancora è assurda, rifiutala e riparti da zero</text>
+
+  <!-- dunning-kruger -->
+  <rect x="50" y="715" width="980" height="520" rx="22" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="765" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#9a3b1b">Effetto Dunning-Kruger</text>
+  <text x="80" y="803" font-size="23" fill="#1f1b16">chi sa poco si sopravvaluta: non ha gli strumenti per vedere i suoi errori</text>
+  <text x="80" y="845" font-size="21" fill="#6f665a">nato dal rapinatore col succo di limone (Pittsburgh, 1995)</text>
+  <g font-size="22">
+    <text x="80" y="895" fill="#1f1b16" font-weight="bold">I peggiori nei test (1999)</text>
+    <text x="80" y="935" fill="#6f665a">risultato reale</text>
+    <rect x="300" y="915" width="80" height="30" rx="6" fill="#9a3b1b"/><text x="395" y="937" fill="#1f1b16">12° percentile</text>
+    <text x="80" y="980" fill="#6f665a">come si vedevano</text>
+    <rect x="300" y="960" width="400" height="30" rx="6" fill="#e8b4a0"/><text x="715" y="982" fill="#1f1b16">60° percentile</text>
+  </g>
+  <text x="80" y="1032" font-size="21" fill="#1f1b16">i migliori, invece, tendono a sottovalutarsi</text>
+  <text x="80" y="1064" font-size="20" fill="#6f665a">il «monte della stupidità» non è nell'articolo; parte dell'effetto è discussa</text>
+  <rect x="80" y="1090" width="920" height="120" rx="14" fill="#f6e7e1"/>
+  <text x="105" y="1130" font-size="22" font-weight="bold" fill="#9a3b1b">DIFESA</text>
+  <text x="105" y="1163" font-size="21" fill="#1f1b16">chiedi giudizi a chi ne sa di più · scrivi le previsioni e controllale</text>
+  <text x="105" y="1191" font-size="21" fill="#1f1b16">diffida del «ho capito tutto in fretta» · impara a dire «non lo so»</text>
+
+  <text x="540" y="1290" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«L'ignoranza genera fiducia più spesso della conoscenza» (Darwin)</text>
+</svg>

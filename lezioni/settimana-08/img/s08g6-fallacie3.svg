@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Le ultime tre fallacie</text>
+  <text x="540" y="134" text-anchor="middle" font-size="25" fill="#6f665a">quando usiamo male i fatti</text>
+
+  <!-- correlazione -->
+  <rect x="50" y="165" width="980" height="300" rx="22" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="80" y="212" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Correlazione scambiata per causa</text>
+  <text x="80" y="250" font-size="22" font-style="italic" fill="#6f665a">più cicogne, più bambini · il gallo canta, il sole sorge</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="80" y="275" width="215" height="90" rx="14" fill="#2e5f9a"/><text x="187" y="312" fill="#fff">A causa B</text><text x="187" y="340" fill="#e8eef6">(a volte vero)</text>
+    <rect x="310" y="275" width="215" height="90" rx="14" fill="#e8eef6"/><text x="417" y="312" fill="#1f1b16">terzo fattore</text><text x="417" y="340" fill="#6f665a">gelati e bagni</text>
+    <rect x="540" y="275" width="215" height="90" rx="14" fill="#e8eef6"/><text x="647" y="312" fill="#1f1b16">B causa A</text><text x="647" y="340" fill="#6f665a">causalità inversa</text>
+    <rect x="770" y="275" width="215" height="90" rx="14" fill="#e8eef6"/><text x="877" y="312" fill="#1f1b16">il caso</text><text x="877" y="340" fill="#6f665a">Nicolas Cage</text>
+  </g>
+  <text x="80" y="402" font-size="21" fill="#1f1b16">ma una correlazione forte, ripetuta, con dose e meccanismo può indicare</text>
+  <text x="80" y="432" font-size="21" fill="#1f1b16">una causa vera: il fumo e il cancro (Doll e Hill, criteri del 1965)</text>
+
+  <!-- generalizzazione -->
+  <rect x="50" y="485" width="980" height="210" rx="22" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="80" y="532" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#b8860b">Generalizzazione affrettata</text>
+  <text x="80" y="572" font-size="22" font-style="italic" fill="#6f665a">«Mio nonno fumava e ha campato cent'anni»</text>
+  <text x="80" y="612" font-size="21" fill="#1f1b16">un caso vivido pesa più di mille dati: è la prova aneddotica,</text>
+  <text x="80" y="642" font-size="21" fill="#1f1b16">e il meccanismo di stereotipi e pregiudizi</text>
+  <text x="80" y="675" font-size="20" fill="#6f665a">chiedi: quanti casi? che cosa dicono i dati su tutti gli altri?</text>
+
+  <!-- benaltrismo -->
+  <rect x="50" y="715" width="980" height="230" rx="22" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="762" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">Benaltrismo (e whataboutism)</text>
+  <text x="80" y="802" font-size="22" font-style="italic" fill="#6f665a">«Ben altri sono i problemi!» · «E allora voi?»</text>
+  <text x="80" y="842" font-size="21" fill="#1f1b16">cambia argomento invece di rispondere: che esistano problemi più grandi,</text>
+  <text x="80" y="872" font-size="21" fill="#1f1b16">o colpe dell'altro, non rende falsa la critica</text>
+  <text x="80" y="910" font-size="20" fill="#6f665a">rispondi: «D'accordo, ne parliamo. Ma questo è vero o no?»</text>
+
+  <!-- cassetta -->
+  <text x="540" y="1000" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">La cassetta completa: nove fallacie</text>
+  <g font-size="21" text-anchor="middle">
+    <rect x="50" y="1025" width="310" height="175" rx="18" fill="#9a3b1b"/>
+    <text x="205" y="1062" font-weight="bold" fill="#fff">attaccano l'altro</text>
+    <text x="205" y="1100" fill="#fff">ad hominem</text><text x="205" y="1130" fill="#fff">uomo di paglia</text><text x="205" y="1160" fill="#fff">falso dilemma</text>
+    <rect x="385" y="1025" width="310" height="175" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="1062" font-weight="bold" fill="#fff">spinta esterna</text>
+    <text x="540" y="1100" fill="#fff">appello all'autorità</text><text x="540" y="1130" fill="#fff">alla maggioranza</text><text x="540" y="1160" fill="#fff">pendio scivoloso</text>
+    <rect x="720" y="1025" width="310" height="175" rx="18" fill="#2f6f4f"/>
+    <text x="875" y="1062" font-weight="bold" fill="#fff">usano male i fatti</text>
+    <text x="875" y="1100" fill="#fff">correlazione e causa</text><text x="875" y="1130" fill="#fff">generalizzazione</text><text x="875" y="1160" fill="#fff">benaltrismo</text>
+  </g>
+  <text x="540" y="1270" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">La più difficile: riconoscerle nei propri ragionamenti.</text>
+</svg>

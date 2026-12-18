@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Machiavelli e il Principe</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1469-1527 · la politica com'è, non come dovrebbe essere</text>
+
+  <!-- vita -->
+  <line x1="90" y1="215" x2="990" y2="215" stroke="#6f665a" stroke-width="3"/>
+  <g font-size="21" text-anchor="middle">
+    <circle cx="130" cy="215" r="11" fill="#2f6f4f"/><text x="130" y="185" font-weight="bold" fill="#1f1b16">1498</text><text x="130" y="250" fill="#1f1b16">segretario</text><text x="130" y="276" fill="#6f665a">della Repubblica</text>
+    <circle cx="350" cy="215" r="11" fill="#9a3b1b"/><text x="350" y="185" font-weight="bold" fill="#1f1b16">1512-13</text><text x="350" y="250" fill="#1f1b16">tornano i Medici:</text><text x="350" y="276" fill="#6f665a">licenziato, torturato</text>
+    <circle cx="590" cy="215" r="11" fill="#b8860b"/><text x="590" y="185" font-weight="bold" fill="#1f1b16">1513</text><text x="590" y="250" fill="#1f1b16">all'Albergaccio</text><text x="590" y="276" fill="#6f665a">scrive il Principe</text>
+    <circle cx="820" cy="215" r="11" fill="#6f665a"/><text x="820" y="185" font-weight="bold" fill="#1f1b16">1532</text><text x="820" y="250" fill="#1f1b16">pubblicato</text><text x="820" y="276" fill="#6f665a">dopo la morte</text>
+    <circle cx="975" cy="215" r="11" fill="#9a3b1b"/><text x="975" y="185" font-weight="bold" fill="#1f1b16">1559</text><text x="975" y="250" fill="#1f1b16">all'Indice</text>
+  </g>
+
+  <!-- idee -->
+  <rect x="50" y="315" width="980" height="130" rx="20" fill="#2e5f9a"/>
+  <text x="80" y="360" font-size="25" font-weight="bold" fill="#fff">LA VERITÀ EFFETTUALE</text>
+  <text x="80" y="400" font-size="23" fill="#fff">la politica ha regole sue: chi vuole essere buono in tutto,</text>
+  <text x="80" y="430" font-size="23" fill="#fff">in mezzo a chi non lo è, perde lo Stato</text>
+
+  <rect x="50" y="465" width="475" height="250" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="287" y="510" text-anchor="middle" font-size="25" font-weight="bold" fill="#b8860b">LEONE E VOLPE</text>
+  <text x="80" y="555" font-size="22" fill="#1f1b16"><tspan font-weight="bold">volpe:</tspan> per riconoscere</text>
+  <text x="80" y="585" font-size="22" fill="#1f1b16">le trappole</text>
+  <text x="80" y="625" font-size="22" fill="#1f1b16"><tspan font-weight="bold">leone:</tspan> per spaventare</text>
+  <text x="80" y="655" font-size="22" fill="#1f1b16">i lupi</text>
+  <text x="80" y="695" font-size="20" fill="#6f665a">astuzia e forza, insieme</text>
+
+  <rect x="555" y="465" width="475" height="250" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="792" y="510" text-anchor="middle" font-size="25" font-weight="bold" fill="#9a3b1b">AMATO O TEMUTO?</text>
+  <text x="585" y="555" font-size="22" fill="#1f1b16">meglio entrambe le cose;</text>
+  <text x="585" y="585" font-size="22" fill="#1f1b16">se non si può, temuto…</text>
+  <text x="585" y="630" font-size="22" font-weight="bold" fill="#9a3b1b">ma mai odiato:</text>
+  <text x="585" y="660" font-size="22" fill="#1f1b16">non toccare i beni</text>
+  <text x="585" y="690" font-size="22" fill="#1f1b16">e le donne dei sudditi</text>
+
+  <rect x="50" y="735" width="980" height="175" rx="20" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="80" y="780" font-size="25" font-weight="bold" fill="#2f6f4f">VIRTÙ E FORTUNA</text>
+  <text x="80" y="822" font-size="22" fill="#1f1b16">la fortuna è un fiume in piena: decide metà delle nostre azioni;</text>
+  <text x="80" y="856" font-size="22" fill="#1f1b16">la virtù (energia, intelligenza) costruisce gli argini quando è sereno</text>
+  <text x="80" y="890" font-size="20" fill="#6f665a">il modello: Cesare Borgia, il duca Valentino</text>
+
+  <!-- malinteso -->
+  <rect x="50" y="930" width="980" height="200" rx="20" fill="#f6e7e1"/>
+  <text x="80" y="975" font-size="25" font-weight="bold" fill="#9a3b1b">IL MALINTESO</text>
+  <text x="80" y="1017" font-size="23" fill="#1f1b16">«Il fine giustifica i mezzi» nel Principe <tspan font-weight="bold">non c'è</tspan>.</text>
+  <text x="80" y="1052" font-size="23" fill="#1f1b16">C'è: nelle azioni dei principi «si guarda al fine»,</text>
+  <text x="80" y="1087" font-size="23" fill="#1f1b16">cioè la gente giudica dal risultato.</text>
+  <text x="80" y="1117" font-size="20" fill="#6f665a">e nei Discorsi su Tito Livio Machiavelli esalta la repubblica</text>
+
+  <text x="540" y="1215" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">«…entro nelle antique corti delli antiqui uomini…</text>
+  <text x="540" y="1250" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">e per quattro ore di tempo non sento alcuna noia»</text>
+</svg>
