@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">L'Italia nella Grande guerra</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dal maggio radioso alla vittoria mutilata</text>
+
+  <line x1="130" y1="180" x2="130" y2="880" stroke="#6f665a" stroke-width="4"/>
+  <g font-size="23">
+    <circle cx="130" cy="195" r="12" fill="#6f665a"/><text x="165" y="190" font-weight="bold" fill="#1f1b16">agosto 1914 · neutralità</text><text x="165" y="220" font-size="21" fill="#6f665a">Giolitti, socialisti e cattolici contro la guerra</text>
+    <circle cx="130" cy="275" r="12" fill="#2e5f9a"/><text x="165" y="270" font-weight="bold" fill="#1f1b16">aprile-maggio 1915 · Patto di Londra</text><text x="165" y="300" font-size="21" fill="#6f665a">il «maggio radioso»; in guerra il 24 maggio</text>
+    <circle cx="130" cy="355" r="12" fill="#9a3b1b"/><text x="165" y="350" font-weight="bold" fill="#1f1b16">1915-1917 · undici battaglie dell'Isonzo</text><text x="165" y="380" font-size="21" fill="#6f665a">Cadorna: assalti frontali, decimazioni; presa Gorizia</text>
+    <circle cx="130" cy="435" r="12" fill="#9a3b1b"/><text x="165" y="430" font-weight="bold" fill="#1f1b16">luglio 1916 · Cesare Battisti impiccato</text><text x="165" y="460" font-size="21" fill="#6f665a">a Trento, nel castello del Buonconsiglio</text>
+  </g>
+  <rect x="80" y="495" width="950" height="135" rx="18" fill="#1f1b16"/>
+  <text x="555" y="545" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#fff">24 ottobre 1917 · Caporetto</text>
+  <text x="555" y="583" text-anchor="middle" font-size="21" fill="#fff">gas e infiltrazione: il fronte crolla, ritirata fino al Piave</text>
+  <text x="555" y="612" text-anchor="middle" font-size="21" fill="#fff">300.000 prigionieri · Cadorna sostituito da Diaz · i ragazzi del '99</text>
+  <g font-size="23">
+    <circle cx="130" cy="675" r="12" fill="#2f6f4f"/><text x="165" y="670" font-weight="bold" fill="#1f1b16">giugno 1918 · battaglia del Solstizio sul Piave</text><text x="165" y="700" font-size="21" fill="#6f665a">l'ultimo attacco austriaco fallisce; muore Baracca</text>
+    <circle cx="130" cy="755" r="12" fill="#2f6f4f"/><text x="165" y="750" font-weight="bold" fill="#1f1b16">agosto 1918 · D'Annunzio vola su Vienna</text><text x="165" y="780" font-size="21" fill="#6f665a">e lancia volantini invece di bombe</text>
+    <circle cx="130" cy="840" r="16" fill="#b8860b"/><text x="165" y="835" font-weight="bold" fill="#1f1b16">4 novembre 1918 · Vittorio Veneto</text><text x="165" y="865" font-size="21" fill="#6f665a">armistizio di Villa Giusti; Trento e Trieste italiane</text>
+  </g>
+
+  <rect x="50" y="915" width="980" height="125" rx="18" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="270" y="995" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="54" font-weight="bold" fill="#9a3b1b">650.000</text>
+  <g font-size="22" fill="#1f1b16">
+    <text x="500" y="965">soldati italiani morti</text>
+    <text x="500" y="998">quasi un milione di feriti</text>
+    <text x="500" y="1028" fill="#6f665a">un monumento ai caduti in ogni paese</text>
+  </g>
+
+  <text x="540" y="1095" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Dopo la guerra</text>
+  <g text-anchor="middle" font-size="21">
+    <rect x="50" y="1115" width="310" height="120" rx="16" fill="#9a3b1b"/><text x="205" y="1160" font-weight="bold" fill="#fff">«Vittoria mutilata»</text><text x="205" y="1192" fill="#fff">niente Dalmazia</text><text x="205" y="1218" fill="#fff">né Fiume</text>
+    <rect x="385" y="1115" width="310" height="120" rx="16" fill="#b8860b"/><text x="540" y="1160" font-weight="bold" fill="#fff">1919 · Fiume</text><text x="540" y="1192" fill="#fff">occupata da</text><text x="540" y="1218" fill="#fff">D'Annunzio</text>
+    <rect x="720" y="1115" width="310" height="120" rx="16" fill="#1f1b16"/><text x="875" y="1160" font-weight="bold" fill="#fff">1919 · Milano</text><text x="875" y="1192" fill="#fff">Mussolini fonda</text><text x="875" y="1218" fill="#fff">i Fasci di combattimento</text>
+  </g>
+  <text x="540" y="1295" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">1921: il Milite Ignoto, scelto da Maria Bergamas, sepolto all'Altare della Patria</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Le sorelle Brontë</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">tre sorelle, una canonica nella brughiera, il 1847</text>
+
+  <!-- famiglia -->
+  <rect x="340" y="160" width="400" height="70" rx="14" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="540" y="203" text-anchor="middle" font-size="22" fill="#1f1b16"><tspan font-weight="bold">Patrick Brontë</tspan>, pastore a Haworth</text>
+  <line x1="540" y1="230" x2="540" y2="255" stroke="#6f665a" stroke-width="3"/>
+  <line x1="120" y1="255" x2="960" y2="255" stroke="#6f665a" stroke-width="3"/>
+  <g text-anchor="middle" font-size="20">
+    <line x1="120" y1="255" x2="120" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <line x1="288" y1="255" x2="288" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <line x1="456" y1="255" x2="456" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <line x1="624" y1="255" x2="624" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <line x1="792" y1="255" x2="792" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <line x1="960" y1="255" x2="960" y2="275" stroke="#6f665a" stroke-width="3"/>
+    <rect x="42" y="275" width="156" height="95" rx="12" fill="#e8e1d3"/><text x="120" y="312" font-weight="bold" fill="#6f665a">Maria</text><text x="120" y="345" font-size="19" fill="#6f665a">morta a 11 anni</text>
+    <rect x="210" y="275" width="156" height="95" rx="12" fill="#e8e1d3"/><text x="288" y="312" font-weight="bold" fill="#6f665a">Elizabeth</text><text x="288" y="345" font-size="19" fill="#6f665a">morta a 10 anni</text>
+    <rect x="378" y="275" width="156" height="95" rx="12" fill="#9a3b1b"/><text x="456" y="312" font-weight="bold" fill="#fff">Charlotte</text><text x="456" y="345" fill="#fff">1816-1855</text>
+    <rect x="546" y="275" width="156" height="95" rx="12" fill="#6f665a"/><text x="624" y="312" font-weight="bold" fill="#fff">Branwell</text><text x="624" y="345" fill="#fff">1817-1848</text>
+    <rect x="714" y="275" width="156" height="95" rx="12" fill="#2e5f9a"/><text x="792" y="312" font-weight="bold" fill="#fff">Emily</text><text x="792" y="345" fill="#fff">1818-1848</text>
+    <rect x="882" y="275" width="156" height="95" rx="12" fill="#2f6f4f"/><text x="960" y="312" font-weight="bold" fill="#fff">Anne</text><text x="960" y="345" fill="#fff">1820-1849</text>
+  </g>
+  <text x="540" y="415" text-anchor="middle" font-size="21" fill="#1f1b16">I soldatini di Branwell → i regni immaginari di Angria e Gondal</text>
+  <text x="540" y="448" text-anchor="middle" font-size="21" fill="#6f665a">Pseudonimi: Currer, Ellis e Acton Bell · 1846, poesie: vendute due copie</text>
+
+  <!-- romanzi -->
+  <rect x="50" y="480" width="475" height="420" rx="18" fill="#9a3b1b"/>
+  <text x="287" y="527" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Jane Eyre</text>
+  <text x="287" y="560" text-anchor="middle" font-size="20" fill="#fff">Charlotte, 1847</text>
+  <g font-size="20" fill="#fff">
+    <text x="75" y="605">• orfana, il collegio di Lowood</text>
+    <text x="75" y="640">• istitutrice a Thornfield Hall</text>
+    <text x="75" y="675">• il signor Rochester</text>
+    <text x="75" y="710">• la pazza in soffitta: Bertha</text>
+    <text x="75" y="745">• la fuga, l'incendio, il ritorno</text>
+    <text x="75" y="795" font-style="italic">«Credete che, siccome sono</text>
+    <text x="75" y="823" font-style="italic">povera e piccola, io sia</text>
+    <text x="75" y="851" font-style="italic">senz'anima e senza cuore?»</text>
+  </g>
+  <rect x="555" y="480" width="475" height="420" rx="18" fill="#2e5f9a"/>
+  <text x="792" y="527" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Cime tempestose</text>
+  <text x="792" y="560" text-anchor="middle" font-size="20" fill="#fff">Emily, 1847</text>
+  <g font-size="20" fill="#fff">
+    <text x="580" y="605">• la fattoria nella brughiera</text>
+    <text x="580" y="640">• Heathcliff, il trovatello</text>
+    <text x="580" y="675">• Catherine sposa Linton</text>
+    <text x="580" y="710">• la vendetta di vent'anni</text>
+    <text x="580" y="745">• il fantasma alla finestra</text>
+    <text x="580" y="795" font-style="italic">«Di qualunque cosa siano</text>
+    <text x="580" y="823" font-style="italic">fatte le nostre anime, la sua</text>
+    <text x="580" y="851" font-style="italic">e la mia sono uguali»</text>
+  </g>
+
+  <!-- fine -->
+  <text x="540" y="960" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Otto mesi, tre morti</text>
+  <line x1="120" y1="1030" x2="960" y2="1030" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="160" cy="1030" r="11" fill="#6f665a"/><text x="160" y="1005" font-weight="bold" fill="#1f1b16">set. 1848</text><text x="160" y="1065" fill="#1f1b16">Branwell</text><text x="160" y="1090" fill="#6f665a">alcol e oppio</text>
+    <circle cx="400" cy="1030" r="11" fill="#2e5f9a"/><text x="400" y="1005" font-weight="bold" fill="#1f1b16">dic. 1848</text><text x="400" y="1065" fill="#1f1b16">Emily</text><text x="400" y="1090" fill="#6f665a">rifiuta i medici</text>
+    <circle cx="640" cy="1030" r="11" fill="#2f6f4f"/><text x="640" y="1005" font-weight="bold" fill="#1f1b16">mag. 1849</text><text x="640" y="1065" fill="#1f1b16">Anne</text><text x="640" y="1090" fill="#6f665a">a Scarborough</text>
+    <circle cx="900" cy="1030" r="11" fill="#9a3b1b"/><text x="900" y="1005" font-weight="bold" fill="#1f1b16">mar. 1855</text><text x="900" y="1065" fill="#1f1b16">Charlotte</text><text x="900" y="1090" fill="#6f665a">sposata da 9 mesi</text>
+  </g>
+  <text x="540" y="1170" text-anchor="middle" font-size="22" fill="#1f1b16">Il padre Patrick sopravvisse a tutti e sei i figli (morì nel 1861)</text>
+  <text x="540" y="1250" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«Lettore, l'ho sposato»</text>
+</svg>

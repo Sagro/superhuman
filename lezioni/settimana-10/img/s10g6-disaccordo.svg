@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">Disaccordo senza litigio</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">discutere un'idea, non combattere una persona</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="160" width="475" height="130" rx="18" fill="#2f6f4f"/>
+    <text x="287" y="205" font-size="28" font-weight="bold" fill="#fff">Disaccordo</text>
+    <text x="287" y="240" font-size="21" fill="#fff">su un'idea o una decisione</text>
+    <text x="287" y="268" font-size="20" font-style="italic" fill="#fff">«Io andrei al mare»</text>
+    <rect x="555" y="160" width="475" height="130" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="205" font-size="28" font-weight="bold" fill="#fff">Litigio</text>
+    <text x="792" y="240" font-size="21" fill="#fff">contro la persona</text>
+    <text x="792" y="268" font-size="20" font-style="italic" fill="#fff">«Sei il solito egoista»</text>
+  </g>
+
+  <!-- cavalieri -->
+  <text x="540" y="350" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">I quattro cavalieri di Gottman</text>
+  <g font-size="21">
+    <rect x="50" y="370" width="475" height="105" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="75" y="410" font-weight="bold" fill="#9a3b1b">Critica</text><text x="75" y="445" fill="#1f1b16">attaccare la persona, non il fatto</text>
+    <rect x="555" y="370" width="475" height="105" rx="14" fill="#9a3b1b"/>
+    <text x="580" y="410" font-weight="bold" fill="#fff">Disprezzo (il peggiore)</text><text x="580" y="445" fill="#fff">sarcasmo, occhi al cielo</text>
+    <rect x="50" y="490" width="475" height="105" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="75" y="530" font-weight="bold" fill="#9a3b1b">Difesa</text><text x="75" y="565" fill="#1f1b16">«Io? Sei tu che...»</text>
+    <rect x="555" y="490" width="475" height="105" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="580" y="530" font-weight="bold" fill="#9a3b1b">Muro</text><text x="580" y="565" fill="#1f1b16">silenzio, telefono, porta sbattuta</text>
+  </g>
+  <text x="540" y="640" text-anchor="middle" font-size="21" fill="#6f665a">Se il cuore corre (flooding): pausa di almeno 20 minuti, poi si riprende</text>
+
+  <!-- posizioni e interessi -->
+  <text x="540" y="705" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Posizioni e interessi</text>
+  <g text-anchor="middle" font-size="21">
+    <rect x="50" y="725" width="300" height="120" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="200" y="765" font-weight="bold" fill="#2e5f9a">Posizioni</text><text x="200" y="797" fill="#1f1b16">«finestra aperta»</text><text x="200" y="825" fill="#1f1b16">«finestra chiusa»</text>
+    <text x="390" y="795" font-size="34" fill="#2e5f9a">→</text>
+    <rect x="430" y="725" width="300" height="120" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="765" font-weight="bold" fill="#2e5f9a">Interessi</text><text x="580" y="797" fill="#1f1b16">aria fresca /</text><text x="580" y="825" fill="#1f1b16">niente corrente</text>
+    <text x="770" y="795" font-size="34" fill="#2e5f9a">→</text>
+    <rect x="810" y="725" width="220" height="120" rx="16" fill="#2e5f9a"/>
+    <text x="920" y="765" font-weight="bold" fill="#fff">Soluzione</text><text x="920" y="797" fill="#fff">aprire la</text><text x="920" y="825" fill="#fff">stanza accanto</text>
+  </g>
+  <text x="540" y="890" text-anchor="middle" font-size="22" font-style="italic" fill="#1f1b16">La domanda magica: «Perché è importante per te?»</text>
+
+  <!-- attrezzi -->
+  <text x="540" y="955" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2f6f4f">La cassetta degli attrezzi</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="1000">• parla di te: «quando succede, io mi sento...»</text>
+    <text x="70" y="1038">• togli «sempre» e «mai»</text>
+    <text x="70" y="1076">• duro sul problema, gentile con la persona</text>
+    <text x="70" y="1114">• riformula prima di rispondere (steelmanning)</text>
+    <text x="70" y="1152">• cerca i punti d'accordo e ammetti la tua parte</text>
+    <text x="70" y="1190">• parole di Franklin: «mi sembra», «penso che», niente «certamente»</text>
+  </g>
+  <rect x="50" y="1225" width="980" height="80" rx="18" fill="#b8860b"/>
+  <text x="540" y="1275" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">«Su questo la pensiamo diversamente, e va bene così»</text>
+</svg>

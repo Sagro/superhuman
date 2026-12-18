@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Hobbes e Locke</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">due risposte alla domanda: perché obbediamo allo Stato?</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="165" width="475" height="110" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="212" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#fff">Thomas Hobbes</text>
+    <text x="287" y="250" font-size="21" fill="#fff">1588-1679 · Leviatano, 1651</text>
+    <rect x="555" y="165" width="475" height="110" rx="18" fill="#2e5f9a"/>
+    <text x="792" y="212" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#fff">John Locke</text>
+    <text x="792" y="250" font-size="21" fill="#fff">1632-1704 · Due trattati, 1689</text>
+  </g>
+
+  <g font-size="21" text-anchor="middle">
+    <text x="540" y="320" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">STATO DI NATURA</text>
+    <rect x="50" y="335" width="475" height="100" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="287" y="375" fill="#1f1b16">guerra di tutti contro tutti:</text><text x="287" y="405" font-style="italic" fill="#6f665a">homo homini lupus</text>
+    <rect x="555" y="335" width="475" height="100" rx="14" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="792" y="375" fill="#1f1b16">uomini liberi e uguali,</text><text x="792" y="405" fill="#6f665a">guidati dalla legge di natura</text>
+
+    <text x="540" y="480" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">CHE COSA CI GUIDA</text>
+    <rect x="50" y="495" width="475" height="100" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="287" y="535" fill="#1f1b16">la paura della morte</text><text x="287" y="565" fill="#6f665a">violenta</text>
+    <rect x="555" y="495" width="475" height="100" rx="14" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="792" y="535" fill="#1f1b16">i diritti naturali:</text><text x="792" y="565" font-weight="bold" fill="#2e5f9a">vita, libertà, proprietà</text>
+
+    <text x="540" y="640" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">IL CONTRATTO</text>
+    <rect x="50" y="655" width="475" height="100" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="287" y="695" fill="#1f1b16">si cede quasi tutto al sovrano,</text><text x="287" y="725" fill="#6f665a">tranne il diritto alla vita</text>
+    <rect x="555" y="655" width="475" height="100" rx="14" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="792" y="695" fill="#1f1b16">si cede solo il potere</text><text x="792" y="725" fill="#6f665a">di farsi giustizia da soli</text>
+
+    <text x="540" y="800" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">LO STATO</text>
+    <rect x="50" y="815" width="475" height="100" rx="14" fill="#9a3b1b"/>
+    <text x="287" y="855" font-weight="bold" fill="#fff">il Leviatano: potere assoluto</text><text x="287" y="885" fill="#fff">meglio un tiranno dell'anarchia</text>
+    <rect x="555" y="815" width="475" height="100" rx="14" fill="#2e5f9a"/>
+    <text x="792" y="855" font-weight="bold" fill="#fff">governo per consenso</text><text x="792" y="885" fill="#fff">legislativo ed esecutivo divisi</text>
+
+    <text x="540" y="960" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">SE IL POTERE ABUSA</text>
+    <rect x="50" y="975" width="475" height="100" rx="14" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="287" y="1015" fill="#1f1b16">niente ribellione</text><text x="287" y="1045" fill="#6f665a">(solo difendere la propria vita)</text>
+    <rect x="555" y="975" width="475" height="100" rx="14" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="792" y="1015" fill="#1f1b16">diritto di resistenza:</text><text x="792" y="1045" fill="#6f665a">il patto è rotto</text>
+  </g>
+
+  <text x="540" y="1135" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">L'eredità</text>
+  <g font-size="21" text-anchor="middle">
+    <text x="287" y="1180" fill="#1f1b16">sicurezza contro libertà:</text>
+    <text x="287" y="1210" fill="#6f665a">emergenze, sorveglianza</text>
+    <text x="792" y="1180" fill="#1f1b16">Dichiarazione d'indipendenza 1776,</text>
+    <text x="792" y="1210" fill="#6f665a">tabula rasa, tolleranza</text>
+  </g>
+  <text x="540" y="1285" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Mia madre partorì due gemelli: me e la paura» (Hobbes)</text>
+</svg>

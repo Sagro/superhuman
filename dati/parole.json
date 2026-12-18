@@ -691,5 +691,82 @@
   "esempio": "Il suo discorso è stato un florilegio di luoghi comuni.",
   "curiosita": "Nel Medioevo i florilegi erano raccolte di frasi dei Padri della Chiesa e degli autori antichi, usate da chi non poteva permettersi i libri interi. Si usa spesso con ironia: «un florilegio di gaffe».",
   "sinonimi": "antologia, raccolta, silloge"
+ },
+ {
+  "id": "s10g1",
+  "parola": "leviatano",
+  "accento": "leviatàno",
+  "tipo": "sostantivo maschile",
+  "significato": "Un potere o un'organizzazione enorme e opprimente, soprattutto uno Stato onnipotente.",
+  "etimologia": "Dall'ebraico *Liwyatan*, il mostro marino del libro di Giobbe e dei Salmi; Hobbes lo usò come nome dello Stato assoluto.",
+  "esempio": "Per avere un permesso ho dovuto affrontare il leviatano della burocrazia.",
+  "curiosita": "Nella Bibbia il Leviatano è un drago marino così forte che nessuno può domarlo. Dopo Hobbes la parola è diventata un modo per indicare qualsiasi apparato gigantesco e impersonale, dallo Stato alle grandi aziende.",
+  "sinonimi": "colosso, moloch, mostro"
+ },
+ {
+  "id": "s10g2",
+  "parola": "disfattista",
+  "accento": "disfattìsta",
+  "tipo": "sostantivo e aggettivo",
+  "significato": "Chi diffonde sfiducia e pessimismo, prevedendo e quasi augurandosi la sconfitta.",
+  "etimologia": "Da *disfatta*, «sconfitta grave», sul modello del francese *défaitiste*, parola nata durante la Prima guerra mondiale.",
+  "esempio": "Non fare il disfattista: il progetto è difficile, ma possiamo ancora farcela.",
+  "curiosita": "Durante la Grande guerra il «disfattismo» era un reato: chi parlava contro la guerra o diffondeva notizie scoraggianti poteva finire davanti a un tribunale militare. Dopo Caporetto la parola diventò un'accusa infamante.",
+  "sinonimi": "pessimista, catastrofista, menagramo"
+ },
+ {
+  "id": "s10g3",
+  "parola": "uggioso",
+  "accento": "uggióso",
+  "tipo": "aggettivo",
+  "significato": "Grigio, cupo e malinconico, detto soprattutto del tempo; anche noioso, che mette tristezza.",
+  "etimologia": "Da *uggia*, «ombra che dà fastidio, noia», forse dal latino tardo *odium*, «avversione».",
+  "esempio": "Era una domenica uggiosa, perfetta per leggere un romanzo sul divano.",
+  "curiosita": "In origine l'uggia era l'ombra di un albero che impedisce alle piante sotto di crescere. Le brughiere delle Brontë, battute dal vento e dalla pioggia, sono il paesaggio uggioso per eccellenza. «Venire in uggia» significa diventare antipatico, noioso.",
+  "sinonimi": "grigio, tetro, malinconico"
+ },
+ {
+  "id": "s10g4",
+  "parola": "poliedrico",
+  "accento": "poliédrico",
+  "tipo": "aggettivo",
+  "significato": "Che ha interessi e capacità in molti campi diversi.",
+  "etimologia": "Da *poliedro*, il solido geometrico con molte facce, dal greco *polýedros*, «con molte basi».",
+  "esempio": "È un artista poliedrico: dipinge, scrive canzoni e insegna matematica.",
+  "curiosita": "Leonardo è il ritratto perfetto della persona poliedrica: pittore, ingegnere, anatomista, musicista. Curiosamente, i poliedri li disegnò davvero: le illustrazioni del libro di Luca Pacioli *De divina proportione* (1509) sono sue.",
+  "sinonimi": "versatile, eclettico, multiforme"
+ },
+ {
+  "id": "s10g5",
+  "parola": "casus belli",
+  "accento": "càsus bèlli",
+  "tipo": "locuzione latina",
+  "significato": "Il fatto che provoca o giustifica l'inizio di una guerra; per estensione, il pretesto di un litigio.",
+  "etimologia": "Dal latino, letteralmente «caso di guerra», «occasione di guerra».",
+  "esempio": "Il casus belli è stato il parcheggio, ma litigavano da mesi.",
+  "curiosita": "L'attentato di Sarajevo è il casus belli più famoso della storia: non fu la vera causa della Prima guerra mondiale, ma l'occasione che fece esplodere tensioni accumulate da anni. Spesso il casus belli è solo un pretesto.",
+  "sinonimi": "pretesto, motivo scatenante, scintilla"
+ },
+ {
+  "id": "s10g6",
+  "parola": "dirimere",
+  "accento": "dirìmere",
+  "tipo": "verbo",
+  "significato": "Risolvere una controversia, una questione o un dubbio, facendo da arbitro.",
+  "etimologia": "Dal latino *dirimere*, «separare, interrompere», da *dis-* e *emere*, «prendere»: separare due contendenti.",
+  "esempio": "Abbiamo chiesto a un esperto di dirimere la questione.",
+  "curiosita": "È un verbo difettivo: non ha il participio passato, quindi non si può dire «ho dirimuto» né «ho dirimito». Si usa quasi sempre all'infinito o al presente: «per dirimere», «la commissione dirime».",
+  "sinonimi": "risolvere, appianare, comporre"
+ },
+ {
+  "id": "s10g7",
+  "parola": "bastian contrario",
+  "accento": "bastiàn contràrio",
+  "tipo": "locuzione",
+  "significato": "Chi per abitudine sostiene sempre l'opinione opposta a quella degli altri.",
+  "etimologia": "Di origine incerta: si racconta di un Bastiano piemontese, forse un brigante o un personaggio popolare, famoso per fare sempre il contrario.",
+  "esempio": "Con lui non si può decidere niente: fa sempre il bastian contrario.",
+  "curiosita": "Il bastian contrario non va confuso con chi fa l'avvocato del diavolo: questo contraddice per mettere alla prova un'idea, il bastian contrario per carattere. Il giovane Benjamin Franklin, prima di correggersi, era un perfetto bastian contrario.",
+  "sinonimi": "contestatore, polemico, spirito di contraddizione"
  }
 ]

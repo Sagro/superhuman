@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Leonardo da Vinci</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1452-1519 · «omo sanza lettere», genio universale</text>
+
+  <!-- vita -->
+  <line x1="90" y1="230" x2="990" y2="230" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="120" cy="230" r="11" fill="#6f665a"/><text x="120" y="205" font-weight="bold" fill="#1f1b16">1452</text><text x="120" y="265" fill="#1f1b16">Vinci</text><text x="120" y="290" fill="#6f665a">figlio illegittimo</text>
+    <circle cx="290" cy="230" r="11" fill="#6f665a"/><text x="290" y="205" font-weight="bold" fill="#1f1b16">c. 1466</text><text x="290" y="265" fill="#1f1b16">Firenze</text><text x="290" y="290" fill="#6f665a">dal Verrocchio</text>
+    <circle cx="470" cy="230" r="11" fill="#9a3b1b"/><text x="470" y="205" font-weight="bold" fill="#1f1b16">1482-1499</text><text x="470" y="265" fill="#1f1b16">Milano</text><text x="470" y="290" fill="#6f665a">Ludovico il Moro</text>
+    <circle cx="650" cy="230" r="11" fill="#2e5f9a"/><text x="650" y="205" font-weight="bold" fill="#1f1b16">1500-1508</text><text x="650" y="265" fill="#1f1b16">Firenze</text><text x="650" y="290" fill="#6f665a">e Cesare Borgia</text>
+    <circle cx="810" cy="230" r="11" fill="#6f665a"/><text x="810" y="205" font-weight="bold" fill="#1f1b16">1513</text><text x="810" y="265" fill="#1f1b16">Roma</text><text x="810" y="290" fill="#6f665a">poco lavoro</text>
+    <circle cx="960" cy="230" r="11" fill="#b8860b"/><text x="960" y="205" font-weight="bold" fill="#1f1b16">1516-19</text><text x="960" y="265" fill="#1f1b16">Amboise</text><text x="960" y="290" fill="#6f665a">ospite del re</text>
+  </g>
+
+  <!-- capolavori -->
+  <text x="540" y="360" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Tre capolavori</text>
+  <g text-anchor="middle">
+    <rect x="50" y="385" width="310" height="290" rx="18" fill="#9a3b1b"/>
+    <text x="205" y="430" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="bold" fill="#fff">Ultima Cena</text>
+    <text x="205" y="462" font-size="20" fill="#fff">1494-98, Milano</text>
+    <text x="205" y="510" font-size="20" fill="#fff">«Uno di voi</text><text x="205" y="536" font-size="20" fill="#fff">mi tradirà»</text>
+    <text x="205" y="580" font-size="20" fill="#fff">apostoli in gruppi di 3</text>
+    <text x="205" y="610" font-size="20" fill="#fff">dipinta a secco:</text><text x="205" y="638" font-size="20" fill="#fff">si rovina subito</text>
+    <rect x="385" y="385" width="310" height="290" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="430" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="bold" fill="#fff">Gioconda</text>
+    <text x="540" y="462" font-size="20" fill="#fff">c. 1503-19, Louvre</text>
+    <text x="540" y="510" font-size="20" fill="#fff">Lisa Gherardini,</text><text x="540" y="536" font-size="20" fill="#fff">mai consegnata</text>
+    <text x="540" y="580" font-size="20" fill="#fff">sfumato e</text>
+    <text x="540" y="610" font-size="20" fill="#fff">prospettiva aerea</text><text x="540" y="638" font-size="20" fill="#fff">rubata nel 1911</text>
+    <rect x="720" y="385" width="310" height="290" rx="18" fill="#2f6f4f"/>
+    <text x="875" y="430" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="bold" fill="#fff">Uomo vitruviano</text>
+    <text x="875" y="462" font-size="20" fill="#fff">c. 1490, Venezia</text>
+    <text x="875" y="510" font-size="20" fill="#fff">l'uomo nel cerchio</text><text x="875" y="536" font-size="20" fill="#fff">e nel quadrato</text>
+    <text x="875" y="580" font-size="20" fill="#fff">l'uomo misura</text>
+    <text x="875" y="610" font-size="20" fill="#fff">dell'universo</text><text x="875" y="638" font-size="20" fill="#fff">sull'euro italiano</text>
+  </g>
+
+  <!-- quaderni -->
+  <text x="540" y="740" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#b8860b">7.000 pagine di quaderni, scritte a specchio</text>
+  <g text-anchor="middle" font-size="22" fill="#1f1b16">
+    <rect x="50" y="765" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="165" y="805">anatomia</text>
+    <rect x="300" y="765" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="415" y="805">il volo</text>
+    <rect x="550" y="765" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="665" y="805">l'acqua</text>
+    <rect x="800" y="765" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="915" y="805">la luce</text>
+    <rect x="50" y="845" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="165" y="885">armi e ponti</text>
+    <rect x="300" y="845" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="415" y="885">città ideali</text>
+    <rect x="550" y="845" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="665" y="885">piante e rocce</text>
+    <rect x="800" y="845" width="230" height="64" rx="32" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="915" y="885">favole e battute</text>
+  </g>
+  <text x="540" y="965" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Descrivi la lingua del picchio» (da una lista di cose da fare)</text>
+
+  <!-- numeri -->
+  <g text-anchor="middle">
+    <rect x="50" y="1010" width="475" height="150" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="287" y="1080" font-family="Georgia, 'DejaVu Serif', serif" font-size="56" font-weight="bold" fill="#9a3b1b">meno di 20</text>
+    <text x="287" y="1125" font-size="21" fill="#6f665a">dipinti, molti incompiuti</text>
+    <rect x="555" y="1010" width="475" height="150" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="792" y="1080" font-family="Georgia, 'DejaVu Serif', serif" font-size="56" font-weight="bold" fill="#2e5f9a">~30</text>
+    <text x="792" y="1125" font-size="21" fill="#6f665a">corpi sezionati per l'anatomia</text>
+  </g>
+  <text x="540" y="1240" text-anchor="middle" font-size="22" fill="#1f1b16">Arte e scienza, per lui, erano la stessa cosa:</text>
+  <text x="540" y="1275" text-anchor="middle" font-size="22" fill="#1f1b16">per dipingere un sorriso bisogna capire i muscoli delle labbra</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Le due guerre mondiali</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">la «guerra dei trent'anni» del Novecento</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="160" width="475" height="90" rx="18" fill="#6f665a"/>
+    <text x="287" y="218" font-family="Georgia, 'DejaVu Serif', serif" font-size="36" font-weight="bold" fill="#fff">1914-1918</text>
+    <rect x="555" y="160" width="475" height="90" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="218" font-family="Georgia, 'DejaVu Serif', serif" font-size="36" font-weight="bold" fill="#fff">1939-1945</text>
+  </g>
+
+  <g font-size="21" text-anchor="middle">
+    <text x="540" y="292" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">LA SCINTILLA</text>
+    <text x="287" y="325" fill="#1f1b16">Sarajevo, 28 giugno 1914:</text><text x="287" y="353" fill="#6f665a">ucciso l'arciduca</text>
+    <text x="792" y="325" fill="#1f1b16">1° settembre 1939:</text><text x="792" y="353" fill="#6f665a">Hitler invade la Polonia</text>
+
+    <text x="540" y="400" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">COME SI COMBATTE</text>
+    <text x="287" y="433" fill="#1f1b16">trincee, mitragliatrici, gas</text><text x="287" y="461" fill="#6f665a">Verdun e la Somme, 1916</text>
+    <text x="792" y="433" fill="#1f1b16">guerra lampo, aerei, carri</text><text x="792" y="461" fill="#6f665a">città bombardate, sterminio</text>
+
+    <text x="540" y="508" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">LA SVOLTA</text>
+    <text x="287" y="541" fill="#1f1b16">1917: rivoluzione russa,</text><text x="287" y="569" fill="#6f665a">entrano gli Stati Uniti</text>
+    <text x="792" y="541" fill="#1f1b16">1942-43: Stalingrado,</text><text x="792" y="569" fill="#6f665a">El Alamein, Midway</text>
+
+    <text x="540" y="616" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">LA FINE</text>
+    <text x="287" y="649" fill="#1f1b16">11 novembre 1918,</text><text x="287" y="677" fill="#6f665a">vagone di Compiègne</text>
+    <text x="792" y="649" fill="#1f1b16">8 maggio 1945 in Europa,</text><text x="792" y="677" fill="#6f665a">2 settembre dopo Hiroshima</text>
+
+    <text x="540" y="724" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">I MORTI</text>
+    <text x="287" y="767" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#6f665a">~10 milioni</text><text x="287" y="797" fill="#6f665a">di soldati, più la «spagnola»</text>
+    <text x="792" y="767" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#9a3b1b">70-85 milioni</text><text x="792" y="797" fill="#6f665a">più della metà civili; la Shoah</text>
+
+    <text x="540" y="844" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">IL MONDO DOPO</text>
+    <text x="287" y="877" fill="#1f1b16">crollano 4 imperi;</text><text x="287" y="905" fill="#6f665a">Versailles, Società delle Nazioni</text>
+    <text x="792" y="877" fill="#1f1b16">ONU, Norimberga,</text><text x="792" y="905" fill="#6f665a">Guerra fredda, Europa unita</text>
+  </g>
+
+  <!-- tra le due -->
+  <text x="540" y="975" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Dalla prima alla seconda</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="1000" width="230" height="130" rx="16" fill="#2e5f9a"/><text x="165" y="1045" font-size="24" font-weight="bold" fill="#fff">1919</text><text x="165" y="1078" fill="#fff">Versailles:</text><text x="165" y="1104" fill="#fff">Germania umiliata</text>
+    <rect x="300" y="1000" width="230" height="130" rx="16" fill="#2e5f9a"/><text x="415" y="1045" font-size="24" font-weight="bold" fill="#fff">1929</text><text x="415" y="1078" fill="#fff">la grande crisi,</text><text x="415" y="1104" fill="#fff">milioni di disoccupati</text>
+    <rect x="550" y="1000" width="230" height="130" rx="16" fill="#2e5f9a"/><text x="665" y="1045" font-size="24" font-weight="bold" fill="#fff">1933</text><text x="665" y="1078" fill="#fff">Hitler</text><text x="665" y="1104" fill="#fff">cancelliere</text>
+    <rect x="800" y="1000" width="230" height="130" rx="16" fill="#2e5f9a"/><text x="915" y="1045" font-size="24" font-weight="bold" fill="#fff">1938</text><text x="915" y="1078" fill="#fff">Monaco: «pace</text><text x="915" y="1104" fill="#fff">per il nostro tempo»</text>
+  </g>
+  <text x="540" y="1200" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Questa non è una pace, è un armistizio per vent'anni» (Foch, 1919)</text>
+  <text x="540" y="1270" text-anchor="middle" font-size="22" fill="#1f1b16">Due errori opposti: troppa rigidità nel 1914, troppa debolezza nel 1938</text>
+</svg>
