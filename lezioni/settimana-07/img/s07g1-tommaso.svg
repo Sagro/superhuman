@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Tommaso d'Aquino</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">c. 1225-1274 · il bue muto che conciliò fede e ragione</text>
+
+  <!-- problema -->
+  <rect x="50" y="170" width="980" height="190" rx="20" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+  <text x="80" y="215" font-size="25" font-weight="bold" fill="#9a3b1b">IL PROBLEMA DEL DUECENTO</text>
+  <text x="80" y="258" font-size="24" fill="#1f1b16">torna Aristotele, dal mondo arabo (Avicenna, Averroè):</text>
+  <text x="80" y="294" font-size="24" fill="#1f1b16">un sistema completo fatto con la sola ragione…</text>
+  <text x="80" y="330" font-size="24" fill="#1f1b16">che dice il mondo eterno, contro la creazione</text>
+
+  <!-- soluzione -->
+  <text x="540" y="405" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">La soluzione: due ali, una verità</text>
+  <rect x="80" y="430" width="400" height="200" rx="20" fill="#2e5f9a"/>
+  <text x="280" y="475" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">RAGIONE</text>
+  <text x="280" y="518" text-anchor="middle" font-size="22" fill="#fff">arriva da sola a:</text>
+  <text x="280" y="553" text-anchor="middle" font-size="22" fill="#fff">Dio esiste, è uno,</text>
+  <text x="280" y="588" text-anchor="middle" font-size="22" fill="#fff">l'anima è immortale</text>
+  <rect x="600" y="430" width="400" height="200" rx="20" fill="#b8860b"/>
+  <text x="800" y="475" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">FEDE</text>
+  <text x="800" y="518" text-anchor="middle" font-size="22" fill="#fff">completa dove la ragione</text>
+  <text x="800" y="553" text-anchor="middle" font-size="22" fill="#fff">non arriva: Trinità,</text>
+  <text x="800" y="588" text-anchor="middle" font-size="22" fill="#fff">incarnazione</text>
+  <text x="540" y="545" text-anchor="middle" font-size="40" fill="#6f665a">+</text>
+  <text x="540" y="672" text-anchor="middle" font-size="24" font-style="italic" fill="#1f1b16">«La grazia non distrugge la natura, ma la perfeziona»</text>
+
+  <!-- cinque vie -->
+  <rect x="50" y="705" width="980" height="215" rx="20" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="80" y="750" font-size="25" font-weight="bold" fill="#2f6f4f">LE CINQUE VIE PER DIMOSTRARE DIO</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="792">1. il movimento → un primo motore immobile</text>
+    <text x="80" y="826">2. le cause → una causa prima</text>
+    <text x="80" y="860">3. il contingente → un essere necessario</text>
+    <text x="610" y="792">4. i gradi di perfezione</text>
+    <text x="610" y="826">5. l'ordine della natura</text>
+    <text x="610" y="860">    → un'intelligenza</text>
+  </g>
+  <text x="80" y="900" font-size="21" fill="#6f665a">la quinta, l'argomento del «disegno», sarà messa in crisi da Darwin</text>
+
+  <!-- metodo -->
+  <rect x="50" y="945" width="980" height="230" rx="20" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="80" y="990" font-size="25" font-weight="bold" fill="#1f1b16">IL METODO DELLA SUMMA THEOLOGIAE</text>
+  <g font-size="22" text-anchor="middle">
+    <rect x="80" y="1015" width="200" height="110" rx="14" fill="#f3ead8"/><text x="180" y="1062" fill="#1f1b16">domanda</text><text x="180" y="1092" fill="#6f665a">«Se Dio esista»</text>
+    <rect x="310" y="1015" width="210" height="110" rx="14" fill="#f6e7e1"/><text x="415" y="1062" font-weight="bold" fill="#9a3b1b">obiezioni</text><text x="415" y="1092" fill="#9a3b1b">nella forma più forte</text>
+    <rect x="550" y="1015" width="200" height="110" rx="14" fill="#e7f0ea"/><text x="650" y="1062" fill="#1f1b16">risposta</text><text x="650" y="1092" fill="#6f665a">«rispondo che…»</text>
+    <rect x="780" y="1015" width="220" height="110" rx="14" fill="#e8eef6"/><text x="890" y="1062" fill="#1f1b16">replica</text><text x="890" y="1092" fill="#6f665a">a ogni obiezione</text>
+  </g>
+  <text x="80" y="1155" font-size="21" fill="#6f665a">il contrario dell'uomo di paglia: prima si dà forza alle ragioni dell'altro</text>
+
+  <text x="540" y="1250" text-anchor="middle" font-size="24" fill="#1f1b16">1273: «Tutto ciò che ho scritto mi sembra paglia»</text>
+  <text x="540" y="1295" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Dante lo mette nel cielo del Sole, a lodare san Francesco</text>
+</svg>

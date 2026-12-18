@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">Il colonialismo</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1880-1914: l'Europa si spartisce il mondo</text>
+
+  <!-- Africa in percentuale -->
+  <text x="60" y="200" font-size="24" font-weight="bold" fill="#9a3b1b">L'AFRICA IN MANO EUROPEA</text>
+  <text x="60" y="250" font-size="23" fill="#1f1b16">1880</text>
+  <rect x="160" y="226" width="860" height="36" rx="8" fill="#eadfcb"/>
+  <rect x="160" y="226" width="86" height="36" rx="8" fill="#9a3b1b"/>
+  <text x="260" y="252" font-size="22" fill="#1f1b16">circa il 10% (soprattutto le coste)</text>
+  <text x="60" y="310" font-size="23" fill="#1f1b16">1914</text>
+  <rect x="160" y="286" width="860" height="36" rx="8" fill="#eadfcb"/>
+  <rect x="160" y="286" width="774" height="36" rx="8" fill="#9a3b1b"/>
+  <text x="550" y="312" text-anchor="middle" font-size="22" fill="#fff">circa il 90%</text>
+  <text x="60" y="360" font-size="21" fill="#6f665a">indipendenti nel 1914: solo Etiopia e Liberia · conferenza di Berlino 1884-85, nessun africano</text>
+
+  <!-- perché -->
+  <rect x="50" y="395" width="980" height="250" rx="20" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="80" y="440" font-size="24" font-weight="bold" fill="#1f1b16">PERCHÉ ALLORA</text>
+  <g font-size="22" fill="#1f1b16">
+    <text x="80" y="483"><tspan font-weight="bold" fill="#2e5f9a">economia:</tspan> materie prime (gomma, cotone, rame) e nuovi mercati</text>
+    <text x="80" y="521"><tspan font-weight="bold" fill="#2e5f9a">potenza:</tspan> la gara tra Gran Bretagna, Francia e Germania</text>
+    <text x="80" y="559"><tspan font-weight="bold" fill="#2e5f9a">tecnica:</tspan> chinino, battelli a vapore, telegrafo, mitragliatrice</text>
+    <text x="80" y="597"><tspan font-weight="bold" fill="#2e5f9a">ideologia:</tspan> «missione civilizzatrice» e darwinismo sociale</text>
+  </g>
+  <text x="80" y="630" font-size="20" font-style="italic" fill="#6f665a">«Noi abbiamo la mitragliatrice, e loro no» (Belloc, 1898)</text>
+
+  <!-- casi -->
+  <g font-size="21" fill="#1f1b16">
+    <rect x="50" y="675" width="310" height="300" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+    <text x="205" y="718" text-anchor="middle" font-size="25" font-weight="bold" fill="#b8860b">India</text>
+    <text x="70" y="760">la Compagnia delle</text>
+    <text x="70" y="790">Indie, un'azienda</text>
+    <text x="70" y="820">con un esercito</text>
+    <text x="70" y="860">1857 rivolta dei sepoy</text>
+    <text x="70" y="900">1876 Vittoria</text>
+    <text x="70" y="930">imperatrice</text>
+
+    <rect x="385" y="675" width="310" height="300" rx="18" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+    <text x="540" y="718" text-anchor="middle" font-size="25" font-weight="bold" fill="#9a3b1b">Congo</text>
+    <text x="405" y="760">proprietà personale</text>
+    <text x="405" y="790">di Leopoldo II</text>
+    <text x="405" y="830">la gomma a forza:</text>
+    <text x="405" y="860">mani tagliate, milioni</text>
+    <text x="405" y="890">di morti</text>
+    <text x="405" y="930">denunciato da Morel</text>
+
+    <rect x="720" y="675" width="310" height="300" rx="18" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+    <text x="875" y="718" text-anchor="middle" font-size="25" font-weight="bold" fill="#2f6f4f">Italia</text>
+    <text x="740" y="760">Assab, Eritrea,</text>
+    <text x="740" y="790">Somalia</text>
+    <text x="740" y="830">1896 Adua: vince</text>
+    <text x="740" y="860">l'Etiopia di Menelik</text>
+    <text x="740" y="900">1911 la Libia e</text>
+    <text x="740" y="930">il primo bombardamento</text>
+  </g>
+
+  <!-- fine -->
+  <rect x="50" y="1005" width="980" height="150" rx="20" fill="#2e5f9a"/>
+  <text x="80" y="1050" font-size="24" font-weight="bold" fill="#fff">LA FINE DEGLI IMPERI</text>
+  <text x="80" y="1090" font-size="22" fill="#fff">1947 India indipendente (Gandhi) · 1960 «anno dell'Africa»: 17 paesi</text>
+  <text x="80" y="1125" font-size="22" fill="#fff">1954-62 guerra d'Algeria · 1997 Hong Kong torna alla Cina</text>
+
+  <text x="540" y="1220" text-anchor="middle" font-size="24" fill="#1f1b16">Eredità: confini col righello, economie di una sola merce,</text>
+  <text x="540" y="1255" text-anchor="middle" font-size="24" fill="#1f1b16">lingue europee, opere d'arte da restituire</text>
+</svg>

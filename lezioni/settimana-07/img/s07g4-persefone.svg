@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Persefone e le stagioni</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dall'Inno omerico a Demetra (VII-VI secolo a.C.)</text>
+
+  <!-- ciclo -->
+  <circle cx="540" cy="430" r="215" fill="none" stroke="#6f665a" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="380" y="185" width="320" height="100" rx="20" fill="#2f6f4f"/>
+  <text x="540" y="228" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">PRIMAVERA-ESTATE</text>
+  <text x="540" y="264" text-anchor="middle" font-size="22" fill="#fff">Persefone con la madre</text>
+  <rect x="380" y="575" width="320" height="100" rx="20" fill="#2e5f9a"/>
+  <text x="540" y="618" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">INVERNO</text>
+  <text x="540" y="654" text-anchor="middle" font-size="22" fill="#fff">Persefone nell'Ade</text>
+  <text x="540" y="405" text-anchor="middle" font-size="25" font-weight="bold" fill="#9a3b1b">i chicchi di</text>
+  <text x="540" y="440" text-anchor="middle" font-size="25" font-weight="bold" fill="#9a3b1b">melagrana</text>
+  <text x="540" y="475" text-anchor="middle" font-size="21" fill="#6f665a">chi mangia il cibo dei morti</text>
+  <text x="540" y="502" text-anchor="middle" font-size="21" fill="#6f665a">appartiene ai morti</text>
+  <text x="150" y="420" text-anchor="middle" font-size="22" fill="#1f1b16">scende</text>
+  <text x="150" y="450" text-anchor="middle" font-size="22" fill="#1f1b16">come il seme</text>
+  <text x="930" y="420" text-anchor="middle" font-size="22" fill="#1f1b16">risale</text>
+  <text x="930" y="450" text-anchor="middle" font-size="22" fill="#1f1b16">come la spiga</text>
+
+  <!-- trama -->
+  <rect x="50" y="705" width="980" height="175" rx="20" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <g font-size="23" fill="#1f1b16">
+    <text x="80" y="750"><tspan font-weight="bold">1.</tspan> Ade rapisce Core (Persefone) mentre coglie un narciso</text>
+    <text x="80" y="788"><tspan font-weight="bold">2.</tspan> Demetra la cerca con le fiaccole, poi si nasconde a Eleusi</text>
+    <text x="80" y="826"><tspan font-weight="bold">3.</tspan> per il dolore il grano non cresce: gli dei devono cedere</text>
+    <text x="80" y="864" fill="#6f665a">nascono i misteri eleusini, segreti per quasi duemila anni</text>
+  </g>
+
+  <!-- amori -->
+  <text x="540" y="940" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#1f1b16">Le trasformazioni di Zeus</text>
+  <g font-size="22" text-anchor="middle" fill="#1f1b16">
+    <rect x="50" y="965" width="230" height="130" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="165" y="1010" font-weight="bold">cigno</text><text x="165" y="1045">Leda</text><text x="165" y="1075" fill="#6f665a">nasce Elena</text>
+    <rect x="300" y="965" width="230" height="130" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="415" y="1010" font-weight="bold">pioggia d'oro</text><text x="415" y="1045">Danae</text><text x="415" y="1075" fill="#6f665a">nasce Perseo</text>
+    <rect x="550" y="965" width="230" height="130" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="665" y="1010" font-weight="bold">toro bianco</text><text x="665" y="1045">Europa</text><text x="665" y="1075" font-size="20" fill="#6f665a">nome del continente</text>
+    <rect x="800" y="965" width="230" height="130" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="915" y="1010" font-weight="bold">nube</text><text x="915" y="1045">Io</text><text x="915" y="1075" font-size="20" fill="#6f665a">occhi del pavone</text>
+  </g>
+
+  <rect x="50" y="1125" width="980" height="110" rx="20" fill="#2f6f4f"/>
+  <text x="540" y="1170" text-anchor="middle" font-size="25" font-weight="bold" fill="#fff">Apollo e Dafne: la ninfa diventa alloro</text>
+  <text x="540" y="1208" text-anchor="middle" font-size="23" fill="#fff">da laurus vengono la corona dei poeti e la «laurea»</text>
+  <text x="540" y="1295" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">Bernini, Galleria Borghese: il Ratto di Proserpina e Apollo e Dafne</text>
+</svg>

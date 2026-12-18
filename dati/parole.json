@@ -460,5 +460,82 @@
   "esempio": "Smettila di cincischiare col telefono e vieni a tavola.",
   "curiosita": "Il significato antico, sciupare tagliando male, si è spostato sul tempo: chi cincischia il tempo lo spreca a pezzetti. È una parola di sapore toscano, molto espressiva: già il suono, con quelle «c» ripetute, sembra imitare un lavoro fatto a pezzetti.",
   "sinonimi": "gingillarsi, perdere tempo, baloccarsi"
+ },
+ {
+  "id": "s07g1",
+  "parola": "quiddità",
+  "accento": "quiddità",
+  "tipo": "sostantivo femminile",
+  "significato": "L'essenza di una cosa, ciò che la fa essere quello che è.",
+  "etimologia": "Dal latino scolastico *quidditas*, da *quid*, «che cosa»: il «che cos'è» di una cosa.",
+  "esempio": "Al di là dei dettagli, qual è la quiddità di questo progetto? Che cosa vogliamo ottenere davvero?",
+  "curiosita": "È una parola dei filosofi medievali come Tommaso d'Aquino, che distinguevano la quiddità di una cosa (che cosa è) dalla sua esistenza (il fatto che ci sia). Oggi si usa con un pizzico di ironia per «il nocciolo della questione».",
+  "sinonimi": "essenza, natura, sostanza"
+ },
+ {
+  "id": "s07g2",
+  "parola": "sornione",
+  "accento": "sornióne",
+  "tipo": "aggettivo e sostantivo",
+  "significato": "Chi nasconde le proprie intenzioni dietro un'aria tranquilla e un po' distratta, aspettando il momento giusto.",
+  "etimologia": "Di origine incerta; forse collegato al francese *sournois*, «subdolo, chiuso».",
+  "esempio": "Ha ascoltato tutta la riunione con un sorriso sornione, e alla fine ha fatto la proposta che ha messo d'accordo tutti.",
+  "curiosita": "Il gatto è l'animale sornione per eccellenza: sembra dormire, e intanto tiene d'occhio tutto. Non è un insulto: c'è dentro una certa ammirazione per chi sa aspettare, come il tenente Colombo, o come Cavour a un tavolo di diplomatici.",
+  "sinonimi": "furbo, scaltro, dissimulatore"
+ },
+ {
+  "id": "s07g3",
+  "parola": "azzeccagarbugli",
+  "accento": "azzeccagarbùgli",
+  "tipo": "sostantivo maschile invariabile",
+  "significato": "Un avvocato o un consulente poco onesto, abile a complicare le cose e a trovare cavilli per il proprio guadagno.",
+  "etimologia": "Dal nome del dottor Azzeccagarbugli dei Promessi sposi di Manzoni, composto di «azzeccare» e «garbugli»: uno che trova (o crea) i pasticci.",
+  "esempio": "Non fidarti di quel consulente: è un azzeccagarbugli che ti farà pagare tre volte la stessa pratica.",
+  "curiosita": "Nel romanzo riceve Renzo con gentilezza finché non scopre che il nemico è il potente don Rodrigo; allora lo caccia, restituendogli perfino i capponi. Manzoni ha regalato all'italiano diversi nomi comuni: azzeccagarbugli, perpetua, carneade.",
+  "sinonimi": "leguleio, cavillatore, imbroglione"
+ },
+ {
+  "id": "s07g4",
+  "parola": "catabasi",
+  "accento": "catàbasi",
+  "tipo": "sostantivo femminile",
+  "significato": "La discesa nel mondo dei morti, o in profondità, come prova o viaggio di conoscenza.",
+  "etimologia": "Dal greco *katábasis*, «discesa», da *katá*, «giù», e *báinein*, «andare».",
+  "esempio": "Il romanzo racconta una vera catabasi: il protagonista tocca il fondo prima di poter risalire.",
+  "curiosita": "Le catabasi più famose sono quelle di Orfeo, di Ulisse e di Enea, e naturalmente quella di Dante nell'Inferno. Anche la storia di Persefone è una catabasi che si ripete ogni anno, seguita da un ritorno, l'anabasi.",
+  "sinonimi": "discesa agli inferi"
+ },
+ {
+  "id": "s07g5",
+  "parola": "autoctono",
+  "accento": "autòctono",
+  "tipo": "aggettivo e sostantivo",
+  "significato": "Originario del luogo in cui vive, non venuto da fuori.",
+  "etimologia": "Dal greco *autóchthōn*, composto di *autós*, «stesso», e *chthṓn*, «terra»: nato dalla terra stessa.",
+  "esempio": "In questa valle si coltivano ancora vitigni autoctoni che non si trovano da nessun'altra parte.",
+  "curiosita": "Gli ateniesi si vantavano di essere autoctoni, nati letteralmente dal suolo dell'Attica, a differenza di altri greci arrivati da fuori. Oggi la parola si usa per piante, animali, vini e popolazioni, spesso in contrapposizione alle specie «alloctone», introdotte dall'uomo.",
+  "sinonimi": "indigeno, nativo, originario"
+ },
+ {
+  "id": "s07g6",
+  "parola": "gregario",
+  "accento": "gregàrio",
+  "tipo": "aggettivo e sostantivo",
+  "significato": "Chi segue il gruppo senza pensare con la propria testa; nello sport, chi lavora per il capitano.",
+  "etimologia": "Dal latino *gregarius*, «del gregge, comune», da *grex, gregis*, «gregge».",
+  "esempio": "Non essere gregario: se il ragionamento non ti convince, non basta che lo condividano tutti.",
+  "curiosita": "Nel ciclismo il gregario non ha niente di negativo: è il corridore che si sacrifica per il capitano, gli porta le borracce e gli fa da riparo dal vento. Nell'uso comune, invece, indica chi si accoda alla maggioranza: la vittima ideale dell'appello alla maggioranza.",
+  "sinonimi": "conformista, accodato; nello sport, portaborracce"
+ },
+ {
+  "id": "s07g7",
+  "parola": "luculliano",
+  "accento": "lucullìano",
+  "tipo": "aggettivo",
+  "significato": "Sontuoso e abbondantissimo, detto soprattutto di un pranzo o di un banchetto.",
+  "etimologia": "Da Lucio Licinio Lucullo, generale romano del I secolo a.C., famoso per la ricchezza e i banchetti.",
+  "esempio": "La nonna ha preparato un pranzo luculliano: sette portate e tre dolci.",
+  "curiosita": "Plutarco racconta che una sera, cenando da solo, Lucullo trovò in tavola un pasto modesto e rimproverò il cuoco: «Non sapevi che stasera Lucullo cena da Lucullo?». Secondo Plinio fu lui a portare in Italia le ciliegie, dal Mar Nero.",
+  "sinonimi": "sontuoso, opulento, pantagruelico"
  }
 ]

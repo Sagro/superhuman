@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="50" font-weight="bold" fill="#1f1b16">I promessi sposi</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Alessandro Manzoni, 1827 e 1840-42 · Lombardia, 1628-1630</text>
+
+  <!-- personaggi -->
+  <g font-size="22" text-anchor="middle">
+    <rect x="50" y="170" width="300" height="120" rx="16" fill="#2f6f4f"/>
+    <text x="200" y="215" font-size="26" font-weight="bold" fill="#fff">Renzo e Lucia</text>
+    <text x="200" y="250" fill="#fff">i promessi sposi,</text><text x="200" y="276" fill="#fff">filatori di seta</text>
+    <rect x="390" y="170" width="300" height="120" rx="16" fill="#9a3b1b"/>
+    <text x="540" y="215" font-size="26" font-weight="bold" fill="#fff">don Rodrigo</text>
+    <text x="540" y="250" fill="#fff">il signorotto</text><text x="540" y="276" fill="#fff">e la sua scommessa</text>
+    <rect x="730" y="170" width="300" height="120" rx="16" fill="#6f665a"/>
+    <text x="880" y="215" font-size="26" font-weight="bold" fill="#fff">don Abbondio</text>
+    <text x="880" y="250" fill="#fff">vaso di terracotta</text><text x="880" y="276" fill="#fff">tra vasi di ferro</text>
+  </g>
+
+  <!-- tappe -->
+  <line x1="120" y1="330" x2="120" y2="1110" stroke="#b8860b" stroke-width="4"/>
+  <g font-size="23">
+    <circle cx="120" cy="350" r="14" fill="#b8860b"/>
+    <text x="155" y="345" font-weight="bold" fill="#1f1b16">Il lago di Como · novembre 1628</text>
+    <text x="155" y="377" fill="#6f665a">«Questo matrimonio non s'ha da fare»; l'Azzeccagarbugli e i capponi</text>
+    <circle cx="120" cy="450" r="14" fill="#b8860b"/>
+    <text x="155" y="445" font-weight="bold" fill="#1f1b16">La notte degli imbrogli e la fuga</text>
+    <text x="155" y="477" fill="#6f665a">fra Cristoforo li aiuta; «Addio, monti sorgenti dall'acque»</text>
+    <circle cx="120" cy="550" r="14" fill="#b8860b"/>
+    <text x="155" y="545" font-weight="bold" fill="#1f1b16">Lucia a Monza, Renzo a Milano</text>
+    <text x="155" y="577" fill="#6f665a">la monaca: «La sventurata rispose»; la rivolta del pane</text>
+    <circle cx="120" cy="650" r="14" fill="#9a3b1b"/>
+    <text x="155" y="645" font-weight="bold" fill="#1f1b16">Il rapimento e l'Innominato</text>
+    <text x="155" y="677" fill="#6f665a">una notte di angoscia, la conversione con il cardinale Borromeo</text>
+    <circle cx="120" cy="750" r="14" fill="#9a3b1b"/>
+    <text x="155" y="745" font-weight="bold" fill="#1f1b16">La peste del 1630</text>
+    <text x="155" y="777" fill="#6f665a">monatti, untori, la madre di Cecilia, il lazzaretto</text>
+    <circle cx="120" cy="850" r="14" fill="#2f6f4f"/>
+    <text x="155" y="845" font-weight="bold" fill="#1f1b16">Il perdono e le nozze</text>
+    <text x="155" y="877" fill="#6f665a">Renzo perdona don Rodrigo morente; il voto sciolto</text>
+  </g>
+
+  <rect x="155" y="920" width="875" height="190" rx="20" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+  <text x="185" y="965" font-size="24" font-weight="bold" fill="#2e5f9a">PERCHÉ È IMPORTANTE</text>
+  <g font-size="23" fill="#1f1b16">
+    <text x="185" y="1005">due popolani protagonisti di un grande romanzo</text>
+    <text x="185" y="1040">una lingua per tutti: «risciacquare i panni in Arno»</text>
+    <text x="185" y="1075">la storia vera: gride, carestia, guerra, peste</text>
+  </g>
+
+  <text x="540" y="1190" text-anchor="middle" font-size="24" fill="#1f1b16">Nel 1874 Verdi scrive la <tspan font-weight="bold">Messa da Requiem</tspan> in sua memoria</text>
+  <text x="540" y="1265" text-anchor="middle" font-size="24" font-style="italic" fill="#6f665a">«Quel ramo del lago di Como, che volge a mezzogiorno…»</text>
+</svg>
