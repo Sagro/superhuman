@@ -768,5 +768,82 @@
   "esempio": "Con lui non si può decidere niente: fa sempre il bastian contrario.",
   "curiosita": "Il bastian contrario non va confuso con chi fa l'avvocato del diavolo: questo contraddice per mettere alla prova un'idea, il bastian contrario per carattere. Il giovane Benjamin Franklin, prima di correggersi, era un perfetto bastian contrario.",
   "sinonimi": "contestatore, polemico, spirito di contraddizione"
+ },
+ {
+  "id": "s11g1",
+  "parola": "imperturbabile",
+  "accento": "imperturbàbile",
+  "tipo": "aggettivo",
+  "significato": "Che non si lascia turbare da nulla, sempre calmo e padrone di sé.",
+  "etimologia": "Dal latino tardo *imperturbabilis*, da *in-*, «non», e *perturbare*, «sconvolgere».",
+  "esempio": "Anche sotto le critiche più dure è rimasto imperturbabile.",
+  "curiosita": "Era l'ideale degli Stoici e di Spinoza: capire le cause di ciò che accade invece di farsi travolgere dalle passioni. Spinoza perse la calma, si racconta, una sola volta, quando furono linciati i fratelli de Witt.",
+  "sinonimi": "impassibile, calmo, flemmatico"
+ },
+ {
+  "id": "s11g2",
+  "parola": "acquiescente",
+  "accento": "acquiescènte",
+  "tipo": "aggettivo",
+  "significato": "Che accetta passivamente, senza opporsi, ciò che altri decidono o impongono.",
+  "etimologia": "Dal latino *acquiescere*, «riposarsi, adattarsi», da *ad* e *quiescere*, «stare quieto».",
+  "esempio": "Di fronte alle violenze, molti funzionari rimasero acquiescenti.",
+  "curiosita": "Ha la stessa radice di «quiete»: chi è acquiescente sceglie di stare tranquillo invece di reagire. La storia dell'ascesa del fascismo è piena di comportamenti acquiescenti: del re, di molti liberali, di prefetti e giudici.",
+  "sinonimi": "remissivo, arrendevole, accondiscendente"
+ },
+ {
+  "id": "s11g3",
+  "parola": "taccagno",
+  "accento": "taccàgno",
+  "tipo": "aggettivo e sostantivo",
+  "significato": "Avaro in modo meschino, che lesina anche sulle piccole spese.",
+  "etimologia": "Di origine incerta; forse dallo spagnolo *tacaño*, «avaro, furbo», a sua volta di origine discussa.",
+  "esempio": "È così taccagno che divide il conto al centesimo anche con gli amici.",
+  "curiosita": "Scrooge, il protagonista del Canto di Natale, è il taccagno per eccellenza: tanto che in inglese il suo nome è diventato un nome comune, «a scrooge», e in italiano Paperon de' Paperoni si chiama Scrooge McDuck nell'originale.",
+  "sinonimi": "spilorcio, tirchio, avaro"
+ },
+ {
+  "id": "s11g4",
+  "parola": "dedalo",
+  "accento": "dèdalo",
+  "tipo": "sostantivo maschile",
+  "significato": "Un intrico di strade, corridoi o passaggi in cui è facile perdersi; per estensione, una situazione molto complicata.",
+  "etimologia": "Dal nome di Dedalo, il mitico architetto che costruì il Labirinto di Creta; in greco *Daídalos* significa «abilmente lavorato».",
+  "esempio": "Il centro storico di Genova è un dedalo di vicoli.",
+  "curiosita": "Dedalo era l'inventore per eccellenza della mitologia greca: costruì il Labirinto per il Minotauro e poi le ali di cera con cui fuggì da Creta insieme al figlio Icaro. Il suo nome è diventato sinonimo della sua opera.",
+  "sinonimi": "labirinto, groviglio, intrico"
+ },
+ {
+  "id": "s11g5",
+  "parola": "blandire",
+  "accento": "blandìre",
+  "tipo": "verbo",
+  "significato": "Lusingare qualcuno con parole e modi gentili per ottenerne il favore; anche calmare, lenire.",
+  "etimologia": "Dal latino *blandiri*, «accarezzare, lusingare», da *blandus*, «carezzevole».",
+  "esempio": "Ha cercato di blandire il cliente con complimenti e piccoli regali.",
+  "curiosita": "È una delle armi preferite dei venditori, ed è la leva della simpatia di Cialdini. Dallo stesso aggettivo latino viene «blando»: un farmaco blando, un rimprovero blando.",
+  "sinonimi": "lusingare, adulare, ammansire"
+ },
+ {
+  "id": "s11g6",
+  "parola": "loquace",
+  "accento": "loquàce",
+  "tipo": "aggettivo",
+  "significato": "Che parla molto e volentieri.",
+  "etimologia": "Dal latino *loquax, loquacis*, da *loqui*, «parlare».",
+  "esempio": "Il tassista era loquace: in venti minuti mi ha raccontato mezza vita.",
+  "curiosita": "Dalla stessa radice vengono «eloquente», «colloquio», «soliloquio» e «ventriloquo», letteralmente «che parla con la pancia». Il contrario di loquace è «taciturno» o «laconico».",
+  "sinonimi": "chiacchierone, ciarliero, comunicativo"
+ },
+ {
+  "id": "s11g7",
+  "parola": "convivio",
+  "accento": "convìvio",
+  "tipo": "sostantivo maschile",
+  "significato": "Un banchetto, un pranzo tra amici, soprattutto se accompagnato da buona conversazione.",
+  "etimologia": "Dal latino *convivium*, da *cum*, «insieme», e *vivere*: «vivere insieme».",
+  "esempio": "La domenica a casa dei nonni era un convivio di tre ore.",
+  "curiosita": "Per i Romani il banchetto era soprattutto un'occasione per stare insieme e parlare, non solo per mangiare: lo dice la parola stessa. Dante intitolò *Convivio* un'opera in cui voleva offrire a tutti il «pane» della sapienza.",
+  "sinonimi": "banchetto, simposio, agape"
  }
 ]

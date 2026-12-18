@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Small talk e conversazione</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">le chiacchiere non servono a informare, ma a legare</text>
+
+  <g font-size="21">
+    <rect x="50" y="165" width="475" height="160" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="75" y="205" font-weight="bold" fill="#2e5f9a">Malinowski, 1923</text>
+    <text x="75" y="240" fill="#1f1b16">«comunione fàtica»: parole</text>
+    <text x="75" y="270" fill="#1f1b16">che dicono «tra noi va tutto bene»</text>
+    <text x="75" y="300" fill="#6f665a">«che caldo oggi» = un saluto</text>
+    <rect x="555" y="165" width="475" height="160" rx="18" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="205" font-weight="bold" fill="#2e5f9a">Dunbar</text>
+    <text x="580" y="240" fill="#1f1b16">le chiacchiere come lo</text>
+    <text x="580" y="270" fill="#1f1b16">spulciarsi delle scimmie</text>
+    <text x="580" y="300" fill="#6f665a">2/3 delle conversazioni sono sociali</text>
+  </g>
+
+  <text x="540" y="385" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">Che cosa dicono le ricerche</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="430">• <tspan font-weight="bold">treno di Chicago</tspan>: parlare con uno sconosciuto rende il viaggio più bello</text>
+    <text x="70" y="468">• <tspan font-weight="bold">liking gap</tspan>: piacciamo agli altri più di quanto crediamo</text>
+    <text x="70" y="506">• <tspan font-weight="bold">Harvard 2017</tspan>: chi fa domande di approfondimento piace di più</text>
+    <text x="70" y="544">• <tspan font-weight="bold">Granovetter</tspan>: il lavoro arriva spesso dai legami deboli</text>
+  </g>
+
+  <text x="540" y="615" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">Tre momenti</text>
+  <g text-anchor="middle">
+    <rect x="50" y="640" width="310" height="330" rx="18" fill="#2f6f4f"/>
+    <text x="205" y="688" font-size="26" font-weight="bold" fill="#fff">Cominciare</text>
+    <text x="205" y="735" font-size="20" fill="#fff">parti da ciò che</text><text x="205" y="761" font-size="20" fill="#fff">avete in comune</text>
+    <text x="205" y="805" font-size="20" fill="#fff">domande aperte</text>
+    <text x="205" y="849" font-size="20" fill="#fff">ricorda il nome</text>
+    <text x="205" y="905" font-size="19" font-style="italic" fill="#fff">«Come conosci</text><text x="205" y="931" font-size="19" font-style="italic" fill="#fff">gli sposi?»</text>
+    <rect x="385" y="640" width="310" height="330" rx="18" fill="#2e5f9a"/>
+    <text x="540" y="688" font-size="26" font-weight="bold" fill="#fff">Approfondire</text>
+    <text x="540" y="735" font-size="20" fill="#fff">domande di</text><text x="540" y="761" font-size="20" fill="#fff">approfondimento</text>
+    <text x="540" y="805" font-size="20" fill="#fff">informazioni gratuite</text>
+    <text x="540" y="849" font-size="20" fill="#fff">dai fatti alle emozioni</text>
+    <text x="540" y="905" font-size="19" font-style="italic" fill="#fff">«Che cosa ti manca</text><text x="540" y="931" font-size="19" font-style="italic" fill="#fff">di più di quel posto?»</text>
+    <rect x="720" y="640" width="310" height="330" rx="18" fill="#b8860b"/>
+    <text x="875" y="688" font-size="26" font-weight="bold" fill="#fff">Chiudere</text>
+    <text x="875" y="735" font-size="20" fill="#fff">quasi nessuna chiacchiera</text><text x="875" y="761" font-size="20" fill="#fff">finisce al momento giusto</text>
+    <text x="875" y="805" font-size="20" fill="#fff">una frase d'uscita</text>
+    <text x="875" y="849" font-size="20" fill="#fff">che riprende il discorso</text>
+    <text x="875" y="905" font-size="19" font-style="italic" fill="#fff">«Mi segno il titolo</text><text x="875" y="931" font-size="19" font-style="italic" fill="#fff">di quel libro!»</text>
+  </g>
+
+  <text x="540" y="1040" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#9a3b1b">Le trappole</text>
+  <g font-size="21" text-anchor="middle" fill="#1f1b16">
+    <text x="540" y="1085">l'interrogatorio · parlare solo di sé · il telefono in mano</text>
+    <text x="540" y="1120">la storia più grande della tua · consigli non richiesti</text>
+    <text x="540" y="1155" fill="#6f665a">all'inizio, cautela su politica, religione, soldi e salute</text>
+  </g>
+  <text x="540" y="1250" text-anchor="middle" font-size="23" font-style="italic" fill="#6f665a">Lo small talk è l'ingresso della casa: non ci si abita, ma ci si passa</text>
+</svg>

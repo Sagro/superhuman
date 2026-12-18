@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">Le 6 leve della persuasione</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Robert Cialdini, «Le armi della persuasione», 1984</text>
+
+  <rect x="50" y="160" width="980" height="85" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="540" y="195" text-anchor="middle" font-size="21" fill="#1f1b16">Scorciatoie mentali che di solito funzionano, e che si possono innescare apposta.</text>
+  <text x="540" y="226" text-anchor="middle" font-size="21" fill="#6f665a">Le turchesi a prezzo doppio vanno a ruba: «costoso vuol dire buono»</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="270" width="310" height="265" rx="18" fill="#2e5f9a"/>
+    <text x="205" y="315" font-size="26" font-weight="bold" fill="#fff">1 · Reciprocità</text>
+    <text x="205" y="355" font-size="20" fill="#fff">restituiamo ciò</text><text x="205" y="381" font-size="20" fill="#fff">che riceviamo</text>
+    <text x="205" y="430" font-size="19" fill="#fff">fiore Hare Krishna;</text><text x="205" y="456" font-size="19" fill="#fff">«porta in faccia»:</text><text x="205" y="482" font-size="19" fill="#fff">i biglietti dello scout</text>
+
+    <rect x="385" y="270" width="310" height="265" rx="18" fill="#2f6f4f"/>
+    <text x="540" y="315" font-size="26" font-weight="bold" fill="#fff">2 · Coerenza</text>
+    <text x="540" y="355" font-size="20" fill="#fff">restiamo fedeli a ciò</text><text x="540" y="381" font-size="20" fill="#fff">che abbiamo detto</text>
+    <text x="540" y="430" font-size="19" fill="#fff">«piede nella porta»:</text><text x="540" y="456" font-size="19" fill="#fff">prima l'adesivo, poi</text><text x="540" y="482" font-size="19" fill="#fff">il cartellone (76%)</text>
+
+    <rect x="720" y="270" width="310" height="265" rx="18" fill="#b8860b"/>
+    <text x="875" y="315" font-size="26" font-weight="bold" fill="#fff">3 · Riprova sociale</text>
+    <text x="875" y="355" font-size="20" fill="#fff">facciamo quello</text><text x="875" y="381" font-size="20" fill="#fff">che fanno gli altri</text>
+    <text x="875" y="430" font-size="19" fill="#fff">asciugamani in hotel:</text><text x="875" y="456" font-size="19" fill="#fff">«gli ospiti di questa</text><text x="875" y="482" font-size="19" fill="#fff">stanza li riusano»</text>
+
+    <rect x="50" y="555" width="310" height="265" rx="18" fill="#9a3b1b"/>
+    <text x="205" y="600" font-size="26" font-weight="bold" fill="#fff">4 · Simpatia</text>
+    <text x="205" y="640" font-size="20" fill="#fff">diciamo sì</text><text x="205" y="666" font-size="20" fill="#fff">a chi ci piace</text>
+    <text x="205" y="715" font-size="19" fill="#fff">Joe Girard:</text><text x="205" y="741" font-size="19" fill="#fff">«Lei mi piace»;</text><text x="205" y="767" font-size="19" fill="#fff">feste Tupperware</text>
+
+    <rect x="385" y="555" width="310" height="265" rx="18" fill="#1f1b16"/>
+    <text x="540" y="600" font-size="26" font-weight="bold" fill="#fff">5 · Autorità</text>
+    <text x="540" y="640" font-size="20" fill="#fff">obbediamo ai simboli</text><text x="540" y="666" font-size="20" fill="#fff">del potere e del sapere</text>
+    <text x="540" y="715" font-size="19" fill="#fff">21 infermiere su 22</text><text x="540" y="741" font-size="19" fill="#fff">seguono un finto medico;</text><text x="540" y="767" font-size="19" fill="#fff">il camice negli spot</text>
+
+    <rect x="720" y="555" width="310" height="265" rx="18" fill="#6f665a"/>
+    <text x="875" y="600" font-size="26" font-weight="bold" fill="#fff">6 · Scarsità</text>
+    <text x="875" y="640" font-size="20" fill="#fff">ciò che è raro</text><text x="875" y="666" font-size="20" fill="#fff">vale di più</text>
+    <text x="875" y="715" font-size="19" fill="#fff">i biscotti del barattolo</text><text x="875" y="741" font-size="19" fill="#fff">quasi vuoto; la mania</text><text x="875" y="767" font-size="19" fill="#fff">dei tulipani (1637)</text>
+  </g>
+  <text x="540" y="870" text-anchor="middle" font-size="22" fill="#1f1b16"><tspan font-weight="bold">+ 7 · Unità</tspan> (2016): diciamo sì a chi sentiamo parte del nostro «noi»</text>
+
+  <text x="540" y="950" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">Come difendersi</text>
+  <rect x="50" y="975" width="980" height="200" rx="18" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="540" y="1030" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#2f6f4f">«È vero?»</text>
+  <g font-size="21" text-anchor="middle" fill="#1f1b16">
+    <text x="540" y="1075">Il regalo è un regalo o un'esca? L'offerta finisce davvero?</text>
+    <text x="540" y="1107">L'esperto è esperto di questo? La folla ha ragione o copia?</text>
+    <text x="540" y="1145" fill="#6f665a">Leva vera: seguila tranquillo. Leva fabbricata: fermati.</text>
+  </g>
+  <text x="540" y="1255" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Persuasione e manipolazione usano le stesse leve: la differenza è la verità</text>
+</svg>

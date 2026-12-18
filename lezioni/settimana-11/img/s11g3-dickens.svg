@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Charles Dickens</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1812-1870 · il primo scrittore di massa</text>
+
+  <line x1="90" y1="230" x2="990" y2="230" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="140" cy="230" r="11" fill="#9a3b1b"/><text x="140" y="205" font-weight="bold" fill="#1f1b16">1824</text><text x="140" y="265" fill="#1f1b16">a 12 anni</text><text x="140" y="290" fill="#6f665a">fabbrica di lucido</text>
+    <circle cx="350" cy="230" r="11" fill="#6f665a"/><text x="350" y="205" font-weight="bold" fill="#1f1b16">1836</text><text x="350" y="265" fill="#1f1b16">«Boz» e Pickwick:</text><text x="350" y="290" fill="#6f665a">famoso a 24 anni</text>
+    <circle cx="560" cy="230" r="11" fill="#2e5f9a"/><text x="560" y="205" font-weight="bold" fill="#1f1b16">1837-39</text><text x="560" y="265" fill="#1f1b16">Oliver Twist</text><text x="560" y="290" fill="#6f665a">a puntate</text>
+    <circle cx="760" cy="230" r="11" fill="#2f6f4f"/><text x="760" y="205" font-weight="bold" fill="#1f1b16">1843</text><text x="760" y="265" fill="#1f1b16">Canto di Natale</text><text x="760" y="290" fill="#6f665a">in sei settimane</text>
+    <circle cx="950" cy="230" r="11" fill="#1f1b16"/><text x="950" y="205" font-weight="bold" fill="#1f1b16">1870</text><text x="950" y="265" fill="#1f1b16">Westminster</text><text x="950" y="290" fill="#6f665a">Drood incompiuto</text>
+  </g>
+
+  <rect x="50" y="335" width="475" height="500" rx="18" fill="#2e5f9a"/>
+  <text x="287" y="385" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#fff">Oliver Twist</text>
+  <g font-size="21" fill="#fff">
+    <text x="80" y="440">• nato in una workhouse</text>
+    <text x="80" y="477">• «Per favore, signore,</text>
+    <text x="100" y="505">ne voglio ancora»</text>
+    <text x="80" y="542">• fugge a Londra</text>
+    <text x="80" y="579">• Fagin e la banda di</text>
+    <text x="100" y="607">borseggiatori</text>
+    <text x="80" y="644">• Nancy uccisa da Sikes</text>
+    <text x="80" y="681">• il signor Brownlow e</text>
+    <text x="100" y="709">una famiglia ritrovata</text>
+    <text x="80" y="780" font-style="italic">denuncia: la legge sui</text>
+    <text x="80" y="808" font-style="italic">poveri del 1834</text>
+  </g>
+  <rect x="555" y="335" width="475" height="500" rx="18" fill="#2f6f4f"/>
+  <text x="792" y="385" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="34" font-weight="bold" fill="#fff">Canto di Natale</text>
+  <g font-size="21" fill="#fff">
+    <text x="585" y="440">• Scrooge: «Bah! Sciocchezze!»</text>
+    <text x="585" y="477">• Marley e la catena</text>
+    <text x="585" y="514">• spirito dei Natali passati</text>
+    <text x="585" y="551">• spirito del Natale presente:</text>
+    <text x="605" y="579">Tiny Tim, Ignoranza e Miseria</text>
+    <text x="585" y="616">• spirito dei Natali futuri:</text>
+    <text x="605" y="644">la tomba abbandonata</text>
+    <text x="585" y="681">• il risveglio e il tacchino</text>
+    <text x="585" y="780" font-style="italic">denuncia: il lavoro</text>
+    <text x="585" y="808" font-style="italic">dei bambini</text>
+  </g>
+
+  <text x="540" y="900" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#b8860b">Il romanzo a puntate</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="925" width="310" height="130" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="205" y="970" font-weight="bold" fill="#1f1b16">un fascicolo al mese</text><text x="205" y="1002" fill="#6f665a">ogni capitolo finisce</text><text x="205" y="1028" fill="#6f665a">con un colpo di scena</text>
+    <rect x="385" y="925" width="310" height="130" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="540" y="970" font-weight="bold" fill="#1f1b16">lettori ricchi e poveri</text><text x="540" y="1002" fill="#6f665a">letture ad alta voce</text><text x="540" y="1028" fill="#6f665a">per chi non sa leggere</text>
+    <rect x="720" y="925" width="310" height="130" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="875" y="970" font-weight="bold" fill="#1f1b16">«La piccola Nell</text><text x="875" y="1002" fill="#1f1b16">è morta?»</text><text x="875" y="1028" fill="#6f665a">la folla al porto di New York</text>
+  </g>
+  <text x="540" y="1130" text-anchor="middle" font-size="22" fill="#1f1b16">Il tacchino, la famiglia, la generosità: il Natale moderno gli deve molto</text>
+  <text x="540" y="1170" text-anchor="middle" font-size="22" fill="#1f1b16">«Dickensiano»: miseria crudele, nebbia, personaggi stravaganti</text>
+  <text x="540" y="1260" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">1865: dopo il deragliamento di Staplehurst torna a prendere il manoscritto</text>
+</svg>
