@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Raffaello e Tiziano</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">il disegno e il colore del Rinascimento</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="160" width="475" height="110" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="208" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Raffaello</text>
+    <text x="287" y="245" font-size="20" fill="#fff">Urbino 1483 · Roma 1520 (37 anni)</text>
+    <rect x="555" y="160" width="475" height="110" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="208" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Tiziano</text>
+    <text x="792" y="245" font-size="20" fill="#fff">Cadore c. 1488 · Venezia 1576</text>
+  </g>
+
+  <g font-size="21" text-anchor="middle">
+    <text x="540" y="315" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">I MAESTRI</text>
+    <text x="287" y="348" fill="#1f1b16">Perugino, poi Leonardo</text><text x="287" y="376" fill="#6f665a">e Michelangelo a Firenze</text>
+    <text x="792" y="348" fill="#1f1b16">Giovanni Bellini</text><text x="792" y="376" fill="#6f665a">e Giorgione a Venezia</text>
+
+    <text x="540" y="425" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">I CAPOLAVORI</text>
+    <text x="287" y="458" font-weight="bold" fill="#2e5f9a">Sposalizio della Vergine (1504)</text>
+    <text x="287" y="488" font-weight="bold" fill="#2e5f9a">le Madonne</text>
+    <text x="287" y="518" font-weight="bold" fill="#2e5f9a">Scuola di Atene (1509-11)</text>
+    <text x="792" y="458" font-weight="bold" fill="#9a3b1b">Assunta dei Frari (1518)</text>
+    <text x="792" y="488" font-weight="bold" fill="#9a3b1b">Venere di Urbino (1538)</text>
+    <text x="792" y="518" font-weight="bold" fill="#9a3b1b">Carlo V a Mühlberg (1548)</text>
+
+    <text x="540" y="567" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">IL COMMITTENTE</text>
+    <text x="287" y="600" fill="#1f1b16">i papi Giulio II e Leone X:</text><text x="287" y="628" fill="#6f665a">le Stanze, San Pietro</text>
+    <text x="792" y="600" fill="#1f1b16">l'imperatore Carlo V:</text><text x="792" y="628" fill="#6f665a">«degno di essere servito da Cesare»</text>
+
+    <text x="540" y="677" font-size="19" font-weight="bold" letter-spacing="2" fill="#6f665a">IL CARATTERE</text>
+    <text x="287" y="710" fill="#1f1b16">gentile, amato da tutti,</text><text x="287" y="738" fill="#6f665a">una bottega come un'impresa</text>
+    <text x="792" y="710" fill="#1f1b16">longevo, instancabile:</text><text x="792" y="738" fill="#6f665a">da vecchio dipinge con le dita</text>
+  </g>
+
+  <rect x="50" y="780" width="980" height="270" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="825" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#b8860b">La Scuola di Atene: chi è chi</text>
+  <g font-size="20" fill="#1f1b16">
+    <text x="80" y="870">• <tspan font-weight="bold">Platone</tspan> indica il cielo: ha il volto di Leonardo</text>
+    <text x="80" y="905">• <tspan font-weight="bold">Aristotele</tspan> indica la terra: l'esperienza</text>
+    <text x="80" y="940">• <tspan font-weight="bold">Eraclito</tspan>, pensoso in primo piano: Michelangelo</text>
+    <text x="80" y="975">• <tspan font-weight="bold">Euclide</tspan> con il compasso: Bramante</text>
+    <text x="80" y="1010">• all'estrema destra, con il berretto nero, ci guarda Raffaello</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="1080" width="475" height="120" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="1127" font-size="24" font-weight="bold" fill="#fff">Firenze e Roma: disegno</text>
+    <text x="287" y="1162" font-size="20" fill="#fff">prima il contorno, poi il colore</text>
+    <rect x="555" y="1080" width="475" height="120" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="1127" font-size="24" font-weight="bold" fill="#fff">Venezia: colore</text>
+    <text x="792" y="1162" font-size="20" fill="#fff">le forme nascono dalla pennellata</text>
+  </g>
+  <text x="540" y="1275" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Raffaello riposa nel Pantheon, Tiziano ai Frari, la chiesa della sua Assunta</text>
+</svg>

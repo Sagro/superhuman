@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Kant</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1724-1804 · una vita a Königsberg, una rivoluzione nel pensiero</text>
+
+  <rect x="50" y="165" width="980" height="125" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="170" y="205" font-weight="bold" fill="#1f1b16">1770</text><text x="170" y="235" fill="#1f1b16">la cattedra</text><text x="170" y="262" fill="#6f665a">a 46 anni</text>
+    <text x="415" y="205" font-weight="bold" fill="#1f1b16">1781</text><text x="415" y="235" fill="#1f1b16">Critica della</text><text x="415" y="262" fill="#6f665a">ragion pura</text>
+    <text x="665" y="205" font-weight="bold" fill="#1f1b16">1784-88</text><text x="665" y="235" fill="#1f1b16">«Sapere aude»</text><text x="665" y="262" fill="#6f665a">e la ragion pratica</text>
+    <text x="910" y="205" font-weight="bold" fill="#1f1b16">1795</text><text x="910" y="235" fill="#1f1b16">Per la pace</text><text x="910" y="262" fill="#6f665a">perpetua</text>
+  </g>
+
+  <text x="540" y="350" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Che cosa posso conoscere?</text>
+  <g text-anchor="middle">
+    <rect x="50" y="375" width="300" height="190" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="200" y="415" font-size="22" font-weight="bold" fill="#1f1b16">Hume</text>
+    <text x="200" y="450" font-size="19" fill="#6f665a">la causa è solo</text><text x="200" y="476" font-size="19" fill="#6f665a">abitudine:</text><text x="200" y="502" font-size="19" fill="#6f665a">la scienza è</text><text x="200" y="528" font-size="19" fill="#6f665a">senza fondamento?</text>
+    <text x="378" y="480" font-size="36" fill="#2e5f9a">→</text>
+    <rect x="405" y="375" width="625" height="190" rx="16" fill="#2e5f9a"/>
+    <text x="717" y="415" font-size="23" font-weight="bold" fill="#fff">La rivoluzione copernicana</text>
+    <text x="717" y="452" font-size="20" fill="#fff">la mente non riflette il mondo: lo organizza</text>
+    <text x="717" y="482" font-size="20" fill="#fff">con spazio, tempo e categorie (come la causa)</text>
+    <text x="717" y="520" font-size="19" font-style="italic" fill="#fff">come occhiali azzurri che non si tolgono mai</text>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="590" width="475" height="110" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="287" y="632" font-weight="bold" fill="#1f1b16">fenomeno</text><text x="287" y="664" fill="#6f665a">la cosa come ci appare: conoscibile</text>
+    <rect x="555" y="590" width="475" height="110" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/>
+    <text x="792" y="632" font-weight="bold" fill="#1f1b16">cosa in sé</text><text x="792" y="664" fill="#6f665a">com'è senza di noi: inconoscibile</text>
+  </g>
+  <text x="540" y="740" text-anchor="middle" font-size="20" fill="#6f665a">Dio, l'anima, la libertà: la ragione non può dimostrarli né negarli</text>
+
+  <text x="540" y="805" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">Che cosa devo fare?</text>
+  <g text-anchor="middle">
+    <rect x="50" y="830" width="475" height="200" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="873" font-size="22" font-weight="bold" fill="#fff">1. La legge universale</text>
+    <text x="287" y="912" font-size="20" fill="#fff">agisci solo secondo una regola</text>
+    <text x="287" y="940" font-size="20" fill="#fff">che possa valere per tutti</text>
+    <text x="287" y="985" font-size="19" font-style="italic" fill="#fff">e se lo facessero tutti?</text>
+    <rect x="555" y="830" width="475" height="200" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="873" font-size="22" font-weight="bold" fill="#fff">2. Le persone come fini</text>
+    <text x="792" y="912" font-size="20" fill="#fff">tratta l'umanità sempre anche</text>
+    <text x="792" y="940" font-size="20" fill="#fff">come fine, mai solo come mezzo</text>
+    <text x="792" y="985" font-size="19" font-style="italic" fill="#fff">dignità, non prezzo</text>
+  </g>
+  <text x="540" y="1075" text-anchor="middle" font-size="20" fill="#1f1b16">Imperativo categorico: vale sempre, per tutti, senza condizioni</text>
+
+  <rect x="50" y="1110" width="980" height="110" rx="18" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+  <text x="540" y="1152" text-anchor="middle" font-size="22" font-weight="bold" fill="#2f6f4f">Pace perpetua: repubbliche, federazione di popoli, ospitalità</text>
+  <text x="540" y="1186" text-anchor="middle" font-size="20" fill="#6f665a">un'idea che ispirerà la Società delle Nazioni e l'ONU</text>
+  <text x="540" y="1280" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Il cielo stellato sopra di me, e la legge morale in me»</text>
+</svg>

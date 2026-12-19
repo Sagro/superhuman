@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Madame Bovary</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Gustave Flaubert, 1856 · il primo romanzo moderno</text>
+
+  <rect x="360" y="165" width="360" height="110" rx="18" fill="#9a3b1b"/>
+  <text x="540" y="210" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#fff">Emma</text>
+  <text x="540" y="246" text-anchor="middle" font-size="20" fill="#fff">sogna la vita dei romanzi</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="165" width="290" height="110" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/><text x="195" y="207" font-weight="bold" fill="#1f1b16">Charles</text><text x="195" y="239" fill="#6f665a">il marito buono e noioso</text>
+    <rect x="740" y="165" width="290" height="110" rx="16" fill="#fff" stroke="#6f665a" stroke-width="3"/><text x="885" y="207" font-weight="bold" fill="#1f1b16">Homais</text><text x="885" y="239" fill="#6f665a">il farmacista vanitoso</text>
+    <rect x="50" y="295" width="310" height="110" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/><text x="205" y="337" font-weight="bold" fill="#9a3b1b">Rodolphe</text><text x="205" y="369" fill="#6f665a">il seduttore cinico</text>
+    <rect x="385" y="295" width="310" height="110" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/><text x="540" y="337" font-weight="bold" fill="#9a3b1b">Léon</text><text x="540" y="369" fill="#6f665a">il giovane romantico</text>
+    <rect x="720" y="295" width="310" height="110" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/><text x="875" y="337" font-weight="bold" fill="#9a3b1b">Lheureux</text><text x="875" y="369" fill="#6f665a">il mercante dei debiti</text>
+  </g>
+
+  <text x="540" y="465" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#1f1b16">La vita di Emma</text>
+  <line x1="130" y1="495" x2="130" y2="905" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="510" r="12" fill="#6f665a"/><text x="165" y="505" font-weight="bold" fill="#1f1b16">i romanzi del convento</text><text x="165" y="534" font-size="20" fill="#6f665a">un'idea dell'amore presa dai libri</text>
+    <circle cx="130" cy="590" r="12" fill="#b8860b"/><text x="165" y="585" font-weight="bold" fill="#1f1b16">il ballo della Vaubyessard</text><text x="165" y="614" font-size="20" fill="#6f665a">una notte di lusso che diventa la misura di tutto</text>
+    <circle cx="130" cy="670" r="12" fill="#9a3b1b"/><text x="165" y="665" font-weight="bold" fill="#1f1b16">i comizi agricoli e Rodolphe</text><text x="165" y="694" font-size="20" fill="#6f665a">parole d'amore e premi per il letame; poi la finta lacrima</text>
+    <circle cx="130" cy="750" r="12" fill="#9a3b1b"/><text x="165" y="745" font-weight="bold" fill="#1f1b16">Léon e il fiacre di Rouen</text><text x="165" y="774" font-size="20" fill="#6f665a">la carrozza con le tendine chiuse che gira per ore</text>
+    <circle cx="130" cy="830" r="12" fill="#6f665a"/><text x="165" y="825" font-weight="bold" fill="#1f1b16">i debiti con Lheureux</text><text x="165" y="854" font-size="20" fill="#6f665a">cambiali, interessi, il pignoramento</text>
+    <circle cx="130" cy="905" r="16" fill="#1f1b16"/><text x="165" y="900" font-weight="bold" fill="#1f1b16">l'arsenico</text><text x="165" y="929" font-size="20" fill="#6f665a">e Homais che riceve la Legion d'onore</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="975" width="475" height="180" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="1018" font-size="23" font-weight="bold" fill="#fff">Lo stile</text>
+    <text x="287" y="1055" font-size="20" fill="#fff">«le mot juste» e il gridatoio</text>
+    <text x="287" y="1085" font-size="20" fill="#fff">narratore impassibile</text>
+    <text x="287" y="1115" font-size="20" fill="#fff">discorso indiretto libero</text>
+    <rect x="555" y="975" width="475" height="180" rx="18" fill="#6f665a"/>
+    <text x="792" y="1018" font-size="23" font-weight="bold" fill="#fff">Il processo, 1857</text>
+    <text x="792" y="1055" font-size="20" fill="#fff">oltraggio alla morale</text>
+    <text x="792" y="1085" font-size="20" fill="#fff">assolto il 7 febbraio</text>
+    <text x="792" y="1115" font-size="20" fill="#fff">e il libro diventa un caso</text>
+  </g>
+  <text x="540" y="1220" text-anchor="middle" font-size="22" fill="#1f1b16">Bovarismo: vivere inseguendo un'immagine di sé presa in prestito</text>
+  <text x="540" y="1290" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Cinque anni di lavoro, a volte una settimana per una pagina</text>
+</svg>

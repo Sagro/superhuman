@@ -999,5 +999,82 @@
   "esempio": "Quell'errore di calcolo si è rivelato esiziale per l'azienda.",
   "curiosita": "Ha un tono elevato e un po' drammatico, perfetto per le grandi catastrofi della storia: l'armistizio dell'8 settembre senza ordini fu esiziale per l'esercito italiano, e l'ossessione di Achab per il Pequod.",
   "sinonimi": "funesto, letale, rovinoso"
+ },
+ {
+  "id": "s14g1",
+  "parola": "inderogabile",
+  "accento": "inderogàbile",
+  "tipo": "aggettivo",
+  "significato": "Che non ammette eccezioni né rinvii; che va rispettato in ogni caso.",
+  "etimologia": "Da *in-*, «non», e *derogare*, dal latino *derogare*, «togliere qualcosa a una legge», da *de* e *rogare*, «proporre una legge».",
+  "esempio": "La scadenza è inderogabile: il progetto va consegnato venerdì.",
+  "curiosita": "Per Kant il dovere morale è inderogabile: l'imperativo categorico vale sempre, senza eccezioni, persino davanti all'assassino che chiede dove si nasconde un amico. Nel linguaggio giuridico, una norma inderogabile non può essere cambiata nemmeno da un contratto.",
+  "sinonimi": "tassativo, imprescindibile, perentorio"
+ },
+ {
+  "id": "s14g2",
+  "parola": "plebiscito",
+  "accento": "plebiscìto",
+  "tipo": "sostantivo maschile",
+  "significato": "Un voto con cui il popolo decide direttamente su una questione; per estensione, un consenso larghissimo.",
+  "etimologia": "Dal latino *plebiscitum*, «decisione della plebe», da *plebs*, «plebe», e *scitum*, «decreto».",
+  "esempio": "La sua rielezione è stata un plebiscito: più del novanta per cento dei voti.",
+  "curiosita": "Nell'antica Roma i plebisciti erano le delibere dell'assemblea della plebe. Nel Risorgimento le annessioni al Regno d'Italia furono approvate con plebisciti. Il voto del 1946, invece, si chiama referendum: la parola plebiscito era stata screditata dai voti senza scelta del fascismo.",
+  "sinonimi": "referendum, consultazione, trionfo"
+ },
+ {
+  "id": "s14g3",
+  "parola": "bovarismo",
+  "accento": "bovarìsmo",
+  "tipo": "sostantivo maschile",
+  "significato": "La tendenza a immaginarsi diversi da come si è, e a vivere inseguendo un'immagine di sé presa da libri, modelli o sogni.",
+  "etimologia": "Dal nome di Emma Bovary, la protagonista del romanzo di Flaubert; il termine fu reso celebre dal filosofo francese Jules de Gaultier nel 1902.",
+  "esempio": "Quel continuo mettersi in posa sui social ha qualcosa di bovarismo.",
+  "curiosita": "È uno dei pochi casi in cui un personaggio di romanzo è diventato il nome di un tratto psicologico, come «donchisciottesco» da Don Chisciotte. Emma e il cavaliere della Mancia, del resto, sono parenti: entrambi rovinati dai libri.",
+  "sinonimi": "velleitarismo, illusione, autoinganno"
+ },
+ {
+  "id": "s14g4",
+  "parola": "mecenate",
+  "accento": "mecenàte",
+  "tipo": "sostantivo maschile e femminile",
+  "significato": "Chi protegge e finanzia artisti, scrittori e scienziati.",
+  "etimologia": "Da Gaio Cilnio Mecenate, consigliere dell'imperatore Augusto, che protesse poeti come Virgilio e Orazio.",
+  "esempio": "Senza un mecenate, il festival non sarebbe mai nato.",
+  "curiosita": "Papi come Giulio II e Leone X, e sovrani come Carlo V, furono i grandi mecenati del Rinascimento: senza di loro non avremmo le Stanze di Raffaello né i ritratti di Tiziano. Il nome di un singolo romano è diventato una parola in quasi tutte le lingue europee.",
+  "sinonimi": "protettore, benefattore, finanziatore"
+ },
+ {
+  "id": "s14g5",
+  "parola": "pretestuoso",
+  "accento": "pretestuóso",
+  "tipo": "aggettivo",
+  "significato": "Che si basa su un pretesto, cioè su una ragione falsa o di comodo usata per nascondere quella vera.",
+  "etimologia": "Da *pretesto*, dal latino *praetextus*, «ciò che si mette davanti», da *praetexere*, «tessere davanti, coprire».",
+  "esempio": "La scusa del traffico era pretestuosa: semplicemente non aveva voglia di venire.",
+  "curiosita": "Le giustificazioni con cui riduciamo la dissonanza cognitiva sono spesso pretestuose, anche se ci crediamo sinceramente. In latino la *toga praetexta* era la toga orlata di porpora: il pretesto è, alla lettera, l'orlo che copre.",
+  "sinonimi": "capzioso, fittizio, strumentale"
+ },
+ {
+  "id": "s14g6",
+  "parola": "tremebondo",
+  "accento": "tremebóndo",
+  "tipo": "aggettivo",
+  "significato": "Che trema per la paura; timoroso, pieno di spavento.",
+  "etimologia": "Dal latino *tremebundus*, da *tremere*, «tremare».",
+  "esempio": "Si è presentato al colloquio tremebondo, ma poi ha parlato benissimo.",
+  "curiosita": "Ha un tono letterario e un po' scherzoso. Cicerone, all'inizio dei discorsi, confessava di essere tremebondo in tutto il corpo. Ha la stessa formazione di «moribondo» e «furibondo».",
+  "sinonimi": "tremante, timoroso, pavido"
+ },
+ {
+  "id": "s14g7",
+  "parola": "ponderato",
+  "accento": "ponderàto",
+  "tipo": "aggettivo",
+  "significato": "Riflettuto con cura, valutato attentamente prima di decidere.",
+  "etimologia": "Dal latino *ponderare*, «pesare», da *pondus*, «peso».",
+  "esempio": "È stata una decisione ponderata: ci abbiamo pensato per settimane.",
+  "curiosita": "Ponderare significa, alla lettera, pesare le idee come si pesano le merci su una bilancia. Il contrario è «avventato». Kant avrebbe aggiunto: pesare le proprie scelte chiedendosi che cosa succederebbe se tutti facessero lo stesso.",
+  "sinonimi": "meditato, riflessivo, oculato"
  }
 ]

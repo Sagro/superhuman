@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">La dissonanza cognitiva</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">Leon Festinger, 1957</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="165" width="400" height="110" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="250" y="210" font-size="22" font-weight="bold" fill="#1f1b16">«fumare fa male»</text><text x="250" y="245" font-size="19" fill="#6f665a">una convinzione</text>
+    <rect x="630" y="165" width="400" height="110" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="830" y="210" font-size="22" font-weight="bold" fill="#1f1b16">«io fumo»</text><text x="830" y="245" font-size="19" fill="#6f665a">un comportamento</text>
+    <text x="540" y="232" font-size="40" font-weight="bold" fill="#9a3b1b">≠</text>
+    <text x="540" y="320" font-size="22" font-weight="bold" fill="#9a3b1b">disagio da eliminare</text>
+  </g>
+
+  <text x="540" y="380" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Tre strade</text>
+  <g text-anchor="middle" font-size="19">
+    <rect x="50" y="400" width="310" height="150" rx="16" fill="#2f6f4f"/><text x="205" y="443" font-size="22" font-weight="bold" fill="#fff">cambiare</text><text x="205" y="470" font-size="22" font-weight="bold" fill="#fff">comportamento</text><text x="205" y="510" fill="#fff">«smetto di fumare»</text><text x="205" y="534" fill="#fff">(la più faticosa)</text>
+    <rect x="385" y="400" width="310" height="150" rx="16" fill="#b8860b"/><text x="540" y="443" font-size="22" font-weight="bold" fill="#fff">cambiare</text><text x="540" y="470" font-size="22" font-weight="bold" fill="#fff">convinzione</text><text x="540" y="510" fill="#fff">«i rischi</text><text x="540" y="534" fill="#fff">sono esagerati»</text>
+    <rect x="720" y="400" width="310" height="150" rx="16" fill="#9a3b1b"/><text x="875" y="443" font-size="22" font-weight="bold" fill="#fff">aggiungere</text><text x="875" y="470" font-size="22" font-weight="bold" fill="#fff">giustificazioni</text><text x="875" y="510" fill="#fff">«mio nonno fumava</text><text x="875" y="534" fill="#fff">e ha vissuto 90 anni»</text>
+  </g>
+
+  <text x="540" y="610" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2e5f9a">Gli esperimenti</text>
+  <g font-size="20">
+    <rect x="50" y="630" width="475" height="140" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="75" y="667" font-weight="bold" fill="#1f1b16">1954 · la profezia fallita</text><text x="75" y="700" fill="#6f665a">nessun diluvio: il gruppo</text><text x="75" y="728" fill="#6f665a">crede ancora di più</text>
+    <rect x="555" y="630" width="475" height="140" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="667" font-weight="bold" fill="#1f1b16">1959 · un dollaro contro venti</text><text x="580" y="700" fill="#6f665a">pagati poco per mentire,</text><text x="580" y="728" fill="#6f665a">si convincono della bugia</text>
+    <rect x="50" y="785" width="475" height="140" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="75" y="822" font-weight="bold" fill="#1f1b16">1959 · l'iniziazione</text><text x="75" y="855" fill="#6f665a">più costa entrare in un gruppo,</text><text x="75" y="883" fill="#6f665a">più lo si apprezza</text>
+    <rect x="555" y="785" width="475" height="140" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+    <text x="580" y="822" font-weight="bold" fill="#1f1b16">l'effetto Franklin</text><text x="580" y="855" fill="#6f665a">chi ti fa un favore</text><text x="580" y="883" fill="#6f665a">finisce per stimarti</text>
+  </g>
+
+  <rect x="50" y="955" width="980" height="120" rx="18" fill="#b8860b"/>
+  <text x="540" y="1003" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">La volpe e l'uva: «Tanto è acerba»</text>
+  <text x="540" y="1042" text-anchor="middle" font-size="20" fill="#fff">sminuiamo ciò che non possiamo avere, gonfiamo ciò che abbiamo scelto</text>
+
+  <text x="540" y="1130" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="bold" fill="#1f1b16">Come difendersi</text>
+  <g font-size="20" text-anchor="middle" fill="#1f1b16">
+    <text x="540" y="1172">accorgersi del fastidio quando qualcuno ci contraddice</text>
+    <text x="540" y="1204">separare l'errore dalla persona · diffidare quando abbiamo investito molto</text>
+  </g>
+  <text x="540" y="1285" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">«Sono stati commessi errori (ma non da me)»</text>
+</svg>

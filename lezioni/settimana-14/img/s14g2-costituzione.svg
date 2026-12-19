@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">Il 1946 e la Costituzione</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dalla monarchia alla Repubblica</text>
+
+  <rect x="50" y="160" width="980" height="120" rx="18" fill="#1f1b16"/>
+  <text x="540" y="210" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">2 giugno 1946</text>
+  <text x="540" y="250" text-anchor="middle" font-size="21" fill="#fff">votano per la prima volta le donne · affluenza quasi del 90%</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="305" width="475" height="170" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="355" font-size="26" font-weight="bold" fill="#fff">Repubblica 54%</text>
+    <text x="287" y="395" font-size="20" fill="#fff">circa 12,7 milioni di voti</text>
+    <text x="287" y="428" font-size="20" fill="#fff">vince nel Centro-Nord</text>
+    <rect x="555" y="305" width="475" height="170" rx="18" fill="#6f665a"/>
+    <text x="792" y="355" font-size="26" font-weight="bold" fill="#fff">Monarchia 46%</text>
+    <text x="792" y="395" font-size="20" fill="#fff">circa 10,7 milioni di voti</text>
+    <text x="792" y="428" font-size="20" fill="#fff">vince nel Sud e nelle isole</text>
+  </g>
+  <text x="540" y="515" text-anchor="middle" font-size="20" fill="#6f665a">Umberto II, «il re di maggio», regna 34 giorni e parte per l'esilio il 13 giugno</text>
+
+  <text x="540" y="580" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">L'Assemblea costituente</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="600" width="310" height="130" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="205" y="650" font-size="34" font-weight="bold" fill="#2f6f4f">556</text><text x="205" y="690" fill="#1f1b16">deputati</text>
+    <rect x="385" y="600" width="310" height="130" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="540" y="650" font-size="34" font-weight="bold" fill="#2f6f4f">21</text><text x="540" y="690" fill="#1f1b16">«madri costituenti»</text>
+    <rect x="720" y="600" width="310" height="130" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="875" y="650" font-size="34" font-weight="bold" fill="#2f6f4f">1° gen. 1948</text><text x="875" y="690" fill="#1f1b16">entra in vigore</text>
+  </g>
+  <text x="540" y="770" text-anchor="middle" font-size="20" fill="#6f665a">DC, socialisti, comunisti, liberali: divisi su tutto, uniti dall'antifascismo</text>
+
+  <text x="540" y="835" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">I principi</text>
+  <g font-size="21" fill="#1f1b16">
+    <text x="70" y="880"><tspan font-weight="bold" fill="#9a3b1b">Art. 1</tspan>  Repubblica democratica fondata sul lavoro; sovranità al popolo</text>
+    <text x="70" y="918"><tspan font-weight="bold" fill="#9a3b1b">Art. 3</tspan>  uguali «senza distinzione di razza»; rimuovere gli ostacoli</text>
+    <text x="70" y="956"><tspan font-weight="bold" fill="#9a3b1b">Art. 7</tspan>  i Patti lateranensi (votati anche dai comunisti)</text>
+    <text x="70" y="994"><tspan font-weight="bold" fill="#9a3b1b">Art. 11</tspan>  l'Italia «ripudia» la guerra</text>
+    <text x="70" y="1032"><tspan font-weight="bold" fill="#9a3b1b">XII disp.</tspan>  vietato ricostituire il partito fascista</text>
+    <text x="70" y="1070"><tspan font-weight="bold" fill="#9a3b1b">Art. 139</tspan>  la forma repubblicana non si può cambiare</text>
+  </g>
+
+  <rect x="50" y="1105" width="980" height="120" rx="18" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+  <text x="540" y="1150" text-anchor="middle" font-size="22" font-weight="bold" fill="#b8860b">Una Costituzione rigida</text>
+  <text x="540" y="1186" text-anchor="middle" font-size="20" fill="#1f1b16">si cambia solo con procedure speciali · Corte costituzionale · poteri divisi</text>
+  <text x="540" y="1285" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Calamandrei: la Costituzione va rifornita ogni giorno, come una macchina</text>
+</svg>

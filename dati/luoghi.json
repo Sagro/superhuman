@@ -328,5 +328,20 @@
 {"nome": "Aeroporto di Tempelhof, Berlino", "lat": 52.473, "lon": 13.403, "testo": "Il ponte aereo del 1948-49", "lezione": "s13g5"},
 {"nome": "Porta di Brandeburgo", "lat": 52.5163, "lon": 13.3777, "testo": "Il simbolo della Berlino divisa e riunita", "lezione": "s13g5"},
 {"nome": "L'Avana", "lat": 23.1136, "lon": -82.3666, "testo": "1962: la crisi dei missili", "lezione": "s13g5"},
-{"nome": "Prenzlauer Berg, Berlino", "lat": 52.539, "lon": 13.424, "testo": "Il cortile del cavallo Hans", "lezione": "s13g6"}
+{"nome": "Prenzlauer Berg, Berlino", "lat": 52.539, "lon": 13.424, "testo": "Il cortile del cavallo Hans", "lezione": "s13g6"},
+{"nome": "Kaliningrad (Königsberg)", "lat": 54.7104, "lon": 20.4522, "testo": "La città di Kant, e la sua tomba", "lezione": "s14g1"},
+{"nome": "Montecitorio, Roma", "lat": 41.901, "lon": 12.4785, "testo": "Dove lavorò l'Assemblea costituente", "lezione": "s14g2"},
+{"nome": "Ciampino", "lat": 41.7994, "lon": 12.5949, "testo": "13 giugno 1946: Umberto II parte per l'esilio", "lezione": "s14g2"},
+{"nome": "Napoli", "lat": 40.8518, "lon": 14.2681, "testo": "Quasi l'80% per la monarchia; gli scontri di via Medina", "lezione": "s14g2"},
+{"nome": "Croisset", "lat": 49.472, "lon": 1.032, "testo": "La casa sulla Senna dove Flaubert scrisse Madame Bovary", "lezione": "s14g3"},
+{"nome": "Ry", "lat": 49.472, "lon": 1.344, "testo": "Il paese che ispirò Yonville", "lezione": "s14g3"},
+{"nome": "Rouen", "lat": 49.4432, "lon": 1.0999, "testo": "Città natale di Flaubert; il fiacre di Emma e Léon", "lezione": "s14g3"},
+{"nome": "Urbino", "lat": 43.7262, "lon": 12.6365, "testo": "Città natale di Raffaello", "lezione": "s14g4"},
+{"nome": "Stanza della Segnatura, Vaticano", "lat": 41.9066, "lon": 12.4545, "testo": "La Scuola di Atene", "lezione": "s14g4"},
+{"nome": "Pantheon, Roma", "lat": 41.8986, "lon": 12.4769, "testo": "La tomba di Raffaello", "lezione": "s14g4"},
+{"nome": "Pieve di Cadore", "lat": 46.427, "lon": 12.373, "testo": "Paese natale di Tiziano", "lezione": "s14g4"},
+{"nome": "Basilica dei Frari, Venezia", "lat": 45.437, "lon": 12.3266, "testo": "L'Assunta e la tomba di Tiziano", "lezione": "s14g4"},
+{"nome": "Uffizi, Firenze", "lat": 43.7678, "lon": 11.2553, "testo": "La Venere di Urbino", "lezione": "s14g4"},
+{"nome": "Oak Park, Chicago", "lat": 41.885, "lon": -87.7845, "testo": "1954: l'attesa del disco volante", "lezione": "s14g5"},
+{"nome": "Foro Romano", "lat": 41.8925, "lon": 12.4853, "testo": "52 a.C.: Cicerone difende Milone circondato dai soldati", "lezione": "s14g6"}
 ]
