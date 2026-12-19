@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">L'Iliade</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">«Cantami, o Diva, del Pelide Achille l'ira funesta»</text>
+
+  <rect x="50" y="160" width="980" height="120" rx="18" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+  <text x="540" y="200" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f1b16">Omero, VIII secolo a.C. · 24 libri · circa 15.700 versi</text>
+  <text x="540" y="236" text-anchor="middle" font-size="20" fill="#6f665a">nata dal canto orale: esametri e formule («piè veloce Achille»)</text>
+  <text x="540" y="264" text-anchor="middle" font-size="19" fill="#6f665a">Milman Parry lo dimostrò ascoltando i cantori dei Balcani</text>
+
+  <text x="540" y="335" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#9a3b1b">Cinquanta giorni del decimo anno</text>
+  <line x1="130" y1="365" x2="130" y2="910" stroke="#9a3b1b" stroke-width="4"/>
+  <g font-size="22">
+    <circle cx="130" cy="380" r="12" fill="#6f665a"/><text x="165" y="375" font-weight="bold" fill="#1f1b16">la peste di Apollo</text><text x="165" y="404" font-size="20" fill="#6f665a">Agamennone deve restituire Criseide</text>
+    <circle cx="130" cy="460" r="12" fill="#9a3b1b"/><text x="165" y="455" font-weight="bold" fill="#1f1b16">l'ira di Achille</text><text x="165" y="484" font-size="20" fill="#6f665a">gli tolgono Briseide: si ritira nella tenda</text>
+    <circle cx="130" cy="540" r="12" fill="#2e5f9a"/><text x="165" y="535" font-weight="bold" fill="#1f1b16">Ettore e Andromaca</text><text x="165" y="564" font-size="20" fill="#6f665a">il figlio spaventato dall'elmo</text>
+    <circle cx="130" cy="620" r="12" fill="#9a3b1b"/><text x="165" y="615" font-weight="bold" fill="#1f1b16">la morte di Patroclo</text><text x="165" y="644" font-size="20" fill="#6f665a">con le armi di Achille, ucciso da Ettore</text>
+    <circle cx="130" cy="700" r="12" fill="#b8860b"/><text x="165" y="695" font-weight="bold" fill="#1f1b16">lo scudo di Efesto</text><text x="165" y="724" font-size="20" fill="#6f665a">il mondo intero, in pace e in guerra</text>
+    <circle cx="130" cy="780" r="12" fill="#9a3b1b"/><text x="165" y="775" font-weight="bold" fill="#1f1b16">il duello</text><text x="165" y="804" font-size="20" fill="#6f665a">tre giri intorno alle mura; il corpo trascinato</text>
+    <circle cx="130" cy="880" r="16" fill="#2f6f4f"/><text x="165" y="870" font-weight="bold" fill="#2f6f4f">Priamo nella tenda di Achille</text><text x="165" y="899" font-size="20" fill="#6f665a">bacia le mani dell'assassino del figlio; piangono insieme</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="950" width="475" height="200" rx="18" fill="#2e5f9a"/>
+    <text x="287" y="995" font-size="25" font-weight="bold" fill="#fff">Greci</text>
+    <text x="287" y="1032" font-size="20" fill="#fff">Achille, Patroclo,</text>
+    <text x="287" y="1060" font-size="20" fill="#fff">Agamennone, Odisseo</text>
+    <text x="287" y="1104" font-size="19" font-style="italic" fill="#fff">Achille: vita breve e gloriosa</text>
+    <rect x="555" y="950" width="475" height="200" rx="18" fill="#9a3b1b"/>
+    <text x="792" y="995" font-size="25" font-weight="bold" fill="#fff">Troiani</text>
+    <text x="792" y="1032" font-size="20" fill="#fff">Ettore, Andromaca,</text>
+    <text x="792" y="1060" font-size="20" fill="#fff">Priamo, Paride, Elena</text>
+    <text x="792" y="1104" font-size="19" font-style="italic" fill="#fff">Ettore: combatte per la città</text>
+  </g>
+  <text x="540" y="1215" text-anchor="middle" font-size="21" fill="#1f1b16">Per Simone Weil, il vero protagonista è la forza, che trasforma gli uomini in cose</text>
+  <text x="540" y="1285" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">«Così onoravano la sepoltura di Ettore domatore di cavalli»</text>
+</svg>

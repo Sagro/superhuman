@@ -1076,5 +1076,82 @@
   "esempio": "È stata una decisione ponderata: ci abbiamo pensato per settimane.",
   "curiosita": "Ponderare significa, alla lettera, pesare le idee come si pesano le merci su una bilancia. Il contrario è «avventato». Kant avrebbe aggiunto: pesare le proprie scelte chiedendosi che cosa succederebbe se tutti facessero lo stesso.",
   "sinonimi": "meditato, riflessivo, oculato"
+ },
+ {
+  "id": "s15g1",
+  "parola": "palingenesi",
+  "accento": "palingènesi",
+  "tipo": "sostantivo femminile",
+  "significato": "Rinascita, rinnovamento radicale di una persona, di una società o di un'epoca.",
+  "etimologia": "Dal greco *palingénesis*, «nuova nascita», da *pálin*, «di nuovo», e *génesis*, «nascita».",
+  "esempio": "Dopo la guerra molti sognavano una palingenesi del paese.",
+  "curiosita": "Per gli Stoici indicava la rinascita ciclica del mondo dopo la conflagrazione universale; per i cristiani la rinascita spirituale. Nell'Ottocento, con Hegel e i romantici, diventò l'idea di una storia che si rinnova superando se stessa.",
+  "sinonimi": "rinascita, rigenerazione, rinnovamento"
+ },
+ {
+  "id": "s15g2",
+  "parola": "farraginoso",
+  "accento": "farraginóso",
+  "tipo": "aggettivo",
+  "significato": "Confuso, ingarbugliato, appesantito da troppe cose messe insieme senza ordine.",
+  "etimologia": "Dal latino *farrago*, «miscuglio di biade per il bestiame», da *far*, «farro».",
+  "esempio": "La procedura per il rimborso è così farraginosa che molti rinunciano.",
+  "curiosita": "In origine la farragine era un mangime fatto di cereali diversi mescolati alla rinfusa. Oggi la parola si usa soprattutto per la burocrazia e le leggi: un iter farraginoso, un decreto farraginoso.",
+  "sinonimi": "macchinoso, contorto, intricato"
+ },
+ {
+  "id": "s15g3",
+  "parola": "ascetico",
+  "accento": "ascètico",
+  "tipo": "aggettivo",
+  "significato": "Che rinuncia ai piaceri e alle comodità per una vita austera, spirituale o morale.",
+  "etimologia": "Dal greco *askētikós*, da *áskēsis*, «esercizio», usato per l'allenamento degli atleti e poi per la disciplina spirituale.",
+  "esempio": "Da vecchio scelse una vita ascetica: pane, verdure e lunghe passeggiate.",
+  "curiosita": "Tolstoj, dopo la conversione, provò a vivere in modo ascetico: niente carne, alcol e tabacco, abiti da contadino, scarpe fatte da sé. All'origine la parola non aveva niente di religioso: l'*askētḗs* era chi si allenava.",
+  "sinonimi": "austero, sobrio, spartano"
+ },
+ {
+  "id": "s15g4",
+  "parola": "omerico",
+  "accento": "omèrico",
+  "tipo": "aggettivo",
+  "significato": "Di Omero; per estensione, grandioso, epico, smisurato.",
+  "etimologia": "Dal greco *Homērikós*, da *Hómēros*, il nome del poeta dell'Iliade e dell'Odissea.",
+  "esempio": "Tra i due fratelli è scoppiata una lite omerica per l'eredità.",
+  "curiosita": "L'espressione «risata omerica» viene dall'Iliade, dove gli dei dell'Olimpo scoppiano in una risata «inestinguibile» vedendo Efesto zoppicare mentre serve il vino. Una lotta omerica è una battaglia epica e senza esclusione di colpi.",
+  "sinonimi": "epico, grandioso, colossale"
+ },
+ {
+  "id": "s15g5",
+  "parola": "verosimile",
+  "accento": "verosìmile",
+  "tipo": "aggettivo",
+  "significato": "Che sembra vero o probabile, anche se non è detto che lo sia.",
+  "etimologia": "Dal latino *verisimilis*, «simile al vero», da *verus*, «vero», e *similis*, «simile».",
+  "esempio": "La sua scusa era verosimile, ma nessuno l'ha verificata.",
+  "curiosita": "È la parola perfetta per le «allucinazioni» dell'intelligenza artificiale: risposte verosimili, non necessariamente vere. Manzoni distingueva il «vero storico» dal «verosimile» del romanzo, e ci ragionò per anni.",
+  "sinonimi": "plausibile, credibile, probabile"
+ },
+ {
+  "id": "s15g6",
+  "parola": "estemporaneo",
+  "accento": "estemporàneo",
+  "tipo": "aggettivo",
+  "significato": "Fatto lì per lì, senza preparazione; improvvisato.",
+  "etimologia": "Dal latino tardo *extemporaneus*, da *ex tempore*, «sul momento».",
+  "esempio": "Ha fatto un discorso estemporaneo che ha commosso tutti.",
+  "curiosita": "Nell'Ottocento erano famosi in Italia i «poeti estemporanei», che improvvisavano versi su un tema proposto dal pubblico, nei teatri e nei salotti. A volte la parola ha anche un senso critico: un'idea estemporanea è poco meditata.",
+  "sinonimi": "improvvisato, immediato, spontaneo"
+ },
+ {
+  "id": "s15g7",
+  "parola": "laconico",
+  "accento": "lacònico",
+  "tipo": "aggettivo",
+  "significato": "Che si esprime con pochissime parole, in modo conciso e asciutto.",
+  "etimologia": "Dal greco *lakōnikós*, «della Laconia», la regione di Sparta, i cui abitanti erano famosi per parlare poco.",
+  "esempio": "Alla mia lunga mail ha dato una risposta laconica: «Va bene».",
+  "curiosita": "Si racconta che Filippo di Macedonia avesse minacciato gli Spartani: «Se entro in Laconia, distruggerò Sparta». Gli Spartani risposero con una sola parola: «Se». È il modello di tutte le risposte laconiche, come il discorso di Lincoln a Gettysburg.",
+  "sinonimi": "conciso, stringato, telegrafico"
  }
 ]

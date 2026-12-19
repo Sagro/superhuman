@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="44" font-weight="bold" fill="#1f1b16">Il discorso improvvisato</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">un minuto, un'idea, una chiusura</text>
+
+  <g font-size="20">
+    <rect x="50" y="160" width="475" height="150" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="75" y="198" font-weight="bold" fill="#1f1b16">Martin Luther King, 1963</text>
+    <text x="75" y="232" fill="#6f665a">«Parlagli del sogno!»: lascia il foglio</text>
+    <text x="75" y="260" fill="#6f665a">e improvvisa con ciò che aveva</text>
+    <text x="75" y="288" fill="#6f665a">già usato altre volte</text>
+    <rect x="555" y="160" width="475" height="150" rx="16" fill="#fff" stroke="#6f665a" stroke-width="2"/>
+    <text x="580" y="198" font-weight="bold" fill="#1f1b16">Gettysburg, 1863</text>
+    <text x="580" y="232" fill="#6f665a">Everett parla due ore,</text>
+    <text x="580" y="260" fill="#6f665a">Lincoln due minuti:</text>
+    <text x="580" y="288" fill="#6f665a">ricordiamo solo Lincoln</text>
+  </g>
+
+  <rect x="50" y="335" width="980" height="85" rx="16" fill="#b8860b"/>
+  <text x="540" y="372" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">60 secondi ≈ 140 parole: un'idea, una ragione, un esempio, una chiusura</text>
+  <text x="540" y="402" text-anchor="middle" font-size="19" fill="#fff">si improvvisa bene solo ciò che si è già preparato</text>
+
+  <text x="540" y="480" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Tre strutture da tenere in tasca</text>
+  <g text-anchor="middle">
+    <rect x="50" y="500" width="310" height="250" rx="18" fill="#2e5f9a"/>
+    <text x="205" y="545" font-size="26" font-weight="bold" fill="#fff">PREP</text>
+    <text x="205" y="585" font-size="20" fill="#fff">Punto</text><text x="205" y="615" font-size="20" fill="#fff">Ragione</text><text x="205" y="645" font-size="20" fill="#fff">Esempio</text><text x="205" y="675" font-size="20" fill="#fff">Punto</text>
+    <text x="205" y="720" font-size="18" font-style="italic" fill="#fff">per un'opinione</text>
+    <rect x="385" y="500" width="310" height="250" rx="18" fill="#2f6f4f"/>
+    <text x="540" y="545" font-size="24" font-weight="bold" fill="#fff">Ieri, oggi, domani</text>
+    <text x="540" y="585" font-size="20" fill="#fff">com'era</text><text x="540" y="615" font-size="20" fill="#fff">com'è</text><text x="540" y="645" font-size="20" fill="#fff">come sarà</text>
+    <text x="540" y="720" font-size="18" font-style="italic" fill="#fff">per un brindisi, un progetto</text>
+    <rect x="720" y="500" width="310" height="250" rx="18" fill="#9a3b1b"/>
+    <text x="875" y="545" font-size="24" font-weight="bold" fill="#fff">Cosa, e quindi,</text>
+    <text x="875" y="575" font-size="24" font-weight="bold" fill="#fff">e adesso</text>
+    <text x="875" y="615" font-size="20" fill="#fff">il fatto</text><text x="875" y="645" font-size="20" fill="#fff">che cosa significa</text><text x="875" y="675" font-size="20" fill="#fff">che cosa fare</text>
+    <text x="875" y="720" font-size="18" font-style="italic" fill="#fff">per una riunione</text>
+  </g>
+
+  <text x="540" y="815" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#1f1b16">Guadagnare due secondi</text>
+  <g text-anchor="middle" font-size="20" fill="#1f1b16">
+    <text x="540" y="855">una pausa · riformulare la domanda · «bella domanda, non è semplice»</text>
+    <text x="540" y="888" fill="#6f665a">e non cercare la risposta perfetta: un solo punto chiaro</text>
+  </g>
+
+  <text x="540" y="955" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#b8860b">Dal teatro di improvvisazione</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="975" width="310" height="120" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="205" y="1020" font-weight="bold" fill="#1f1b16">«Sì, e...»</text><text x="205" y="1052" fill="#6f665a">accetta e arricchisci</text>
+    <rect x="385" y="975" width="310" height="120" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="540" y="1020" font-weight="bold" fill="#1f1b16">Sii specifico</text><text x="540" y="1052" fill="#6f665a">un nome, un numero</text>
+    <rect x="720" y="975" width="310" height="120" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/><text x="875" y="1020" font-weight="bold" fill="#1f1b16">Gli errori sono regali</text><text x="875" y="1052" fill="#6f665a">correggi e vai avanti</text>
+  </g>
+
+  <rect x="50" y="1125" width="980" height="95" rx="18" fill="#1f1b16"/>
+  <text x="540" y="1167" text-anchor="middle" font-size="23" font-weight="bold" fill="#fff">La chiusura: detto il punto, fermati</text>
+  <text x="540" y="1200" text-anchor="middle" font-size="19" fill="#fff">riprendi l'idea iniziale o chiudi con un invito; poi taci e sorridi</text>
+  <text x="540" y="1285" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">«Tre settimane per preparare un buon discorso improvvisato» (attribuita a Twain)</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Lev Tolstoj</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1828-1910 · il conte che cercava il bastoncino verde</text>
+
+  <line x1="90" y1="230" x2="990" y2="230" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="140" cy="230" r="11" fill="#2f6f4f"/><text x="140" y="205" font-weight="bold" fill="#1f1b16">1828</text><text x="140" y="265" fill="#1f1b16">Jasnaja</text><text x="140" y="290" fill="#6f665a">Poljana</text>
+    <circle cx="320" cy="230" r="11" fill="#6f665a"/><text x="320" y="205" font-weight="bold" fill="#1f1b16">1855</text><text x="320" y="265" fill="#1f1b16">Sebastopoli</text><text x="320" y="290" fill="#6f665a">la guerra</text>
+    <circle cx="500" cy="230" r="11" fill="#9a3b1b"/><text x="500" y="205" font-weight="bold" fill="#1f1b16">1862</text><text x="500" y="265" fill="#1f1b16">sposa Sofja</text><text x="500" y="290" fill="#6f665a">13 figli</text>
+    <circle cx="680" cy="230" r="11" fill="#2e5f9a"/><text x="680" y="205" font-weight="bold" fill="#1f1b16">1879</text><text x="680" y="265" fill="#1f1b16">la crisi</text><text x="680" y="290" fill="#6f665a">e la Confessione</text>
+    <circle cx="860" cy="230" r="11" fill="#1f1b16"/><text x="860" y="205" font-weight="bold" fill="#1f1b16">1910</text><text x="860" y="265" fill="#1f1b16">fuga e morte</text><text x="860" y="290" fill="#6f665a">ad Astapovo</text>
+  </g>
+
+  <rect x="50" y="330" width="475" height="520" rx="18" fill="#2e5f9a"/>
+  <text x="287" y="378" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Guerra e pace</text>
+  <text x="287" y="410" text-anchor="middle" font-size="19" fill="#fff">1863-1869 · la Russia di Napoleone</text>
+  <g font-size="20" fill="#fff">
+    <text x="80" y="460">• Pierre, Andrej, Nataša</text>
+    <text x="80" y="497">• più di 500 personaggi</text>
+    <text x="80" y="534">• Austerlitz: l'alto cielo</text>
+    <text x="80" y="571">• Borodino, Mosca in fiamme</text>
+    <text x="80" y="608">• Kutuzov che asseconda</text>
+    <text x="100" y="636">la storia</text>
+    <text x="80" y="700" font-weight="bold">Chi fa la storia?</text>
+    <text x="80" y="732">non i grandi uomini, ma</text>
+    <text x="80" y="760">milioni di persone qualunque</text>
+    <text x="80" y="800" font-style="italic">(il contrario di Hegel)</text>
+  </g>
+  <rect x="555" y="330" width="475" height="520" rx="18" fill="#9a3b1b"/>
+  <text x="792" y="378" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="bold" fill="#fff">Anna Karenina</text>
+  <text x="792" y="410" text-anchor="middle" font-size="19" fill="#fff">1875-1877 · due storie parallele</text>
+  <g font-size="20" fill="#fff">
+    <text x="585" y="460" font-weight="bold">Anna e Vronskij</text>
+    <text x="585" y="492">la passione, la società</text>
+    <text x="585" y="520">che la condanna,</text>
+    <text x="585" y="548">il treno alla fine</text>
+    <text x="585" y="610" font-weight="bold">Levin e Kitty</text>
+    <text x="585" y="642">la dichiarazione col gesso,</text>
+    <text x="585" y="670">la falciatura del fieno,</text>
+    <text x="585" y="698">una fede semplice</text>
+    <text x="585" y="760" font-style="italic">«Tutte le famiglie felici</text>
+    <text x="585" y="788" font-style="italic">si somigliano...»</text>
+  </g>
+
+  <text x="540" y="915" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">Il profeta della non violenza</text>
+  <g text-anchor="middle" font-size="20">
+    <rect x="50" y="940" width="310" height="140" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="205" y="983" font-weight="bold" fill="#1f1b16">un cristianesimo</text><text x="205" y="1013" fill="#6f665a">senza Chiesa:</text><text x="205" y="1041" fill="#6f665a">scomunicato nel 1901</text>
+    <rect x="385" y="940" width="310" height="140" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/><text x="540" y="983" font-weight="bold" fill="#1f1b16">vita da contadino</text><text x="540" y="1013" fill="#6f665a">rinuncia ai diritti</text><text x="540" y="1041" fill="#6f665a">d'autore</text>
+    <rect x="720" y="940" width="310" height="140" rx="16" fill="#2f6f4f"/><text x="875" y="983" font-weight="bold" fill="#fff">Gandhi</text><text x="875" y="1013" fill="#fff">la «Fattoria Tolstoj»,</text><text x="875" y="1041" fill="#fff">poi Martin Luther King</text>
+  </g>
+  <text x="540" y="1160" text-anchor="middle" font-size="22" fill="#1f1b16">Sepolto senza croce dove il fratello aveva nascosto</text>
+  <text x="540" y="1192" text-anchor="middle" font-size="22" fill="#1f1b16">il bastoncino con il segreto della felicità universale</text>
+  <text x="540" y="1275" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">Sofja ricopiò Guerra e pace a mano, si dice sette volte</text>
+</svg>

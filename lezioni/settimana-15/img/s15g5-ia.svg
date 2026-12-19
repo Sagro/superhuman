@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="44" font-weight="bold" fill="#1f1b16">L'intelligenza artificiale</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">macchine che imparano dagli esempi</text>
+
+  <line x1="90" y1="230" x2="990" y2="230" stroke="#6f665a" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <circle cx="130" cy="230" r="11" fill="#6f665a"/><text x="130" y="205" font-weight="bold" fill="#1f1b16">1950</text><text x="130" y="265" fill="#1f1b16">Turing:</text><text x="130" y="290" fill="#6f665a">il test</text>
+    <circle cx="290" cy="230" r="11" fill="#6f665a"/><text x="290" y="205" font-weight="bold" fill="#1f1b16">1956</text><text x="290" y="265" fill="#1f1b16">Dartmouth:</text><text x="290" y="290" fill="#6f665a">nasce il nome</text>
+    <circle cx="450" cy="230" r="11" fill="#2e5f9a"/><text x="450" y="205" font-weight="bold" fill="#1f1b16">2012</text><text x="450" y="265" fill="#1f1b16">reti profonde</text><text x="450" y="290" fill="#6f665a">dati e calcolo</text>
+    <circle cx="610" cy="230" r="11" fill="#9a3b1b"/><text x="610" y="205" font-weight="bold" fill="#1f1b16">2016</text><text x="610" y="265" fill="#1f1b16">AlphaGo:</text><text x="610" y="290" fill="#6f665a">la mossa 37</text>
+    <circle cx="770" cy="230" r="11" fill="#2e5f9a"/><text x="770" y="205" font-weight="bold" fill="#1f1b16">2017</text><text x="770" y="265" fill="#1f1b16">i transformer</text><text x="770" y="290" fill="#6f665a">modelli linguistici</text>
+    <circle cx="935" cy="230" r="11" fill="#2f6f4f"/><text x="935" y="205" font-weight="bold" fill="#1f1b16">2020-24</text><text x="935" y="265" fill="#1f1b16">AlphaFold</text><text x="935" y="290" fill="#6f665a">e i Nobel</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="330" width="475" height="160" rx="18" fill="#fff" stroke="#6f665a" stroke-width="3"/>
+    <text x="287" y="373" font-size="23" font-weight="bold" fill="#6f665a">Prima: le regole</text>
+    <text x="287" y="410" font-size="19" fill="#1f1b16">«se ha le orecchie a punta e i baffi...»</text>
+    <text x="287" y="440" font-size="19" fill="#6f665a">si inceppa davanti alla</text><text x="287" y="466" font-size="19" fill="#6f665a">complessità del mondo</text>
+    <rect x="555" y="330" width="475" height="160" rx="18" fill="#2e5f9a"/>
+    <text x="792" y="373" font-size="23" font-weight="bold" fill="#fff">Oggi: gli esempi</text>
+    <text x="792" y="410" font-size="19" fill="#fff">centomila foto di gatti con l'etichetta:</text>
+    <text x="792" y="440" font-size="19" fill="#fff">il programma scopre da solo</text><text x="792" y="466" font-size="19" fill="#fff">le regole (machine learning)</text>
+  </g>
+
+  <text x="540" y="550" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="28" font-weight="bold" fill="#2f6f4f">Come impara una rete neurale</text>
+  <g>
+    <circle cx="140" cy="640" r="16" fill="#2f6f4f"/><circle cx="140" cy="700" r="16" fill="#2f6f4f"/><circle cx="140" cy="760" r="16" fill="#2f6f4f"/>
+    <circle cx="260" cy="610" r="16" fill="#2e5f9a"/><circle cx="260" cy="670" r="16" fill="#2e5f9a"/><circle cx="260" cy="730" r="16" fill="#2e5f9a"/><circle cx="260" cy="790" r="16" fill="#2e5f9a"/>
+    <circle cx="380" cy="670" r="16" fill="#9a3b1b"/><circle cx="380" cy="730" r="16" fill="#9a3b1b"/>
+    <g stroke="#6f665a" stroke-width="1.5">
+      <line x1="156" y1="640" x2="244" y2="610"/><line x1="156" y1="640" x2="244" y2="670"/><line x1="156" y1="640" x2="244" y2="730"/><line x1="156" y1="640" x2="244" y2="790"/>
+      <line x1="156" y1="700" x2="244" y2="610"/><line x1="156" y1="700" x2="244" y2="670"/><line x1="156" y1="700" x2="244" y2="730"/><line x1="156" y1="700" x2="244" y2="790"/>
+      <line x1="156" y1="760" x2="244" y2="610"/><line x1="156" y1="760" x2="244" y2="670"/><line x1="156" y1="760" x2="244" y2="730"/><line x1="156" y1="760" x2="244" y2="790"/>
+      <line x1="276" y1="610" x2="364" y2="670"/><line x1="276" y1="610" x2="364" y2="730"/><line x1="276" y1="670" x2="364" y2="670"/><line x1="276" y1="670" x2="364" y2="730"/>
+      <line x1="276" y1="730" x2="364" y2="670"/><line x1="276" y1="730" x2="364" y2="730"/><line x1="276" y1="790" x2="364" y2="670"/><line x1="276" y1="790" x2="364" y2="730"/>
+    </g>
+    <text x="140" y="820" text-anchor="middle" font-size="19" fill="#6f665a">dati</text>
+    <text x="380" y="775" text-anchor="middle" font-size="19" fill="#6f665a">risposta</text>
+  </g>
+  <g font-size="20" fill="#1f1b16">
+    <text x="460" y="625">1. la rete risponde (all'inizio a caso)</text>
+    <text x="460" y="665">2. si misura quanto ha sbagliato</text>
+    <text x="460" y="705">3. si correggono un poco i «pesi»</text>
+    <text x="460" y="745">4. si ripete milioni di volte</text>
+    <text x="460" y="790" font-style="italic" fill="#6f665a">come scendere da una montagna</text>
+    <text x="460" y="818" font-style="italic" fill="#6f665a">nella nebbia, un passo alla volta</text>
+  </g>
+
+  <rect x="50" y="860" width="980" height="130" rx="18" fill="#2e5f9a"/>
+  <text x="540" y="905" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">I chatbot: prevedere la parola successiva</text>
+  <text x="540" y="942" text-anchor="middle" font-size="20" fill="#fff">«Il gatto è salito sul...» → tetto · addestrati su un'enorme quantità di testi</text>
+  <text x="540" y="970" text-anchor="middle" font-size="19" fill="#fff">la risposta non viene da un archivio: viene costruita parola per parola</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="1020" width="475" height="180" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="1063" font-size="23" font-weight="bold" fill="#fff">I limiti</text>
+    <text x="287" y="1098" font-size="19" fill="#fff">allucinazioni: plausibile ≠ vero</text>
+    <text x="287" y="1126" font-size="19" fill="#fff">pregiudizi nei dati · deepfake</text>
+    <text x="287" y="1154" font-size="19" fill="#fff">energia, lavoro, potere a pochi</text>
+    <rect x="555" y="1020" width="475" height="180" rx="18" fill="#2f6f4f"/>
+    <text x="792" y="1063" font-size="23" font-weight="bold" fill="#fff">Le promesse</text>
+    <text x="792" y="1098" font-size="19" fill="#fff">AlphaFold: la forma delle proteine</text>
+    <text x="792" y="1126" font-size="19" fill="#fff">diagnosi, meteo, nuovi materiali</text>
+    <text x="792" y="1154" font-size="19" fill="#fff">traduzioni, accessibilità</text>
+  </g>
+  <text x="540" y="1280" text-anchor="middle" font-size="22" font-style="italic" fill="#6f665a">Chiedere sì, ma verificare: la fiducia va proporzionata alle prove</text>
+</svg>

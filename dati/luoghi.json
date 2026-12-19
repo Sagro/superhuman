@@ -343,5 +343,22 @@
 {"nome": "Basilica dei Frari, Venezia", "lat": 45.437, "lon": 12.3266, "testo": "L'Assunta e la tomba di Tiziano", "lezione": "s14g4"},
 {"nome": "Uffizi, Firenze", "lat": 43.7678, "lon": 11.2553, "testo": "La Venere di Urbino", "lezione": "s14g4"},
 {"nome": "Oak Park, Chicago", "lat": 41.885, "lon": -87.7845, "testo": "1954: l'attesa del disco volante", "lezione": "s14g5"},
-{"nome": "Foro Romano", "lat": 41.8925, "lon": 12.4853, "testo": "52 a.C.: Cicerone difende Milone circondato dai soldati", "lezione": "s14g6"}
+{"nome": "Foro Romano", "lat": 41.8925, "lon": 12.4853, "testo": "52 a.C.: Cicerone difende Milone circondato dai soldati", "lezione": "s14g6"},
+{"nome": "Jena", "lat": 50.9271, "lon": 11.5892, "testo": "1806: Hegel vede Napoleone e finisce la Fenomenologia", "lezione": "s15g1"},
+{"nome": "Stoccarda", "lat": 48.7758, "lon": 9.1829, "testo": "Città natale di Hegel", "lezione": "s15g1"},
+{"nome": "Tubinga", "lat": 48.5216, "lon": 9.0576, "testo": "Il collegio di Hegel, Hölderlin e Schelling", "lezione": "s15g1"},
+{"nome": "Palazzo Madama, Roma", "lat": 41.899, "lon": 12.474, "testo": "Sede del Senato", "lezione": "s15g2"},
+{"nome": "Palazzo Chigi, Roma", "lat": 41.901, "lon": 12.48, "testo": "Sede del governo", "lezione": "s15g2"},
+{"nome": "Palazzo del Quirinale", "lat": 41.9, "lon": 12.487, "testo": "Sede del presidente della Repubblica", "lezione": "s15g2"},
+{"nome": "Palazzo della Consulta, Roma", "lat": 41.899, "lon": 12.488, "testo": "Sede della Corte costituzionale", "lezione": "s15g2"},
+{"nome": "Jasnaja Poljana", "lat": 54.075, "lon": 37.527, "testo": "La tenuta e la tomba di Tolstoj", "lezione": "s15g3"},
+{"nome": "Astapovo (Lev Tolstoj)", "lat": 53.214, "lon": 39.452, "testo": "1910: Tolstoj muore nella stazione", "lezione": "s15g3"},
+{"nome": "Borodino", "lat": 55.526, "lon": 35.82, "testo": "1812: la battaglia di Guerra e pace", "lezione": "s15g3"},
+{"nome": "Austerlitz (Slavkov)", "lat": 49.153, "lon": 16.876, "testo": "1805: Andrej e l'alto cielo", "lezione": "s15g3"},
+{"nome": "Bijelo Polje", "lat": 43.038, "lon": 19.747, "testo": "1935: Parry registra il cantore Avdo Međedović", "lezione": "s15g4"},
+{"nome": "Seul", "lat": 37.5665, "lon": 126.978, "testo": "2016: la sfida AlphaGo contro Lee Sedol", "lezione": "s15g5"},
+{"nome": "Bletchley Park", "lat": 51.9977, "lon": -0.7407, "testo": "Dove Turing decifrò i codici tedeschi", "lezione": "s15g5"},
+{"nome": "Dartmouth College", "lat": 43.7044, "lon": -72.2887, "testo": "1956: nasce il nome «intelligenza artificiale»", "lezione": "s15g5"},
+{"nome": "Lincoln Memorial, Washington", "lat": 38.8893, "lon": -77.0502, "testo": "1963: «I have a dream»", "lezione": "s15g6"},
+{"nome": "Gettysburg", "lat": 39.8309, "lon": -77.2311, "testo": "1863: il discorso di due minuti di Lincoln", "lezione": "s15g6"}
 ]

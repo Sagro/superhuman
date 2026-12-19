@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+  <rect width="1080" height="1350" fill="#fbf7ef"/>
+  <text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="46" font-weight="bold" fill="#1f1b16">Le istituzioni italiane</text>
+  <text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">una repubblica parlamentare: chi elegge chi</text>
+
+  <rect x="340" y="160" width="400" height="80" rx="18" fill="#1f1b16"/>
+  <text x="540" y="210" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">I cittadini</text>
+  <line x1="540" y1="240" x2="540" y2="285" stroke="#1f1b16" stroke-width="4"/>
+  <text x="560" y="270" font-size="19" fill="#6f665a">eleggono</text>
+
+  <rect x="200" y="285" width="680" height="150" rx="18" fill="#2e5f9a"/>
+  <text x="540" y="328" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">Parlamento</text>
+  <text x="540" y="362" text-anchor="middle" font-size="20" fill="#fff">Camera: 400 deputati · Senato: 200 senatori eletti</text>
+  <text x="540" y="395" text-anchor="middle" font-size="20" fill="#fff">bicameralismo perfetto: la «navetta» · fa le leggi · 5 anni</text>
+
+  <line x1="330" y1="435" x2="250" y2="500" stroke="#2e5f9a" stroke-width="4"/>
+  <line x1="750" y1="435" x2="830" y2="500" stroke="#2e5f9a" stroke-width="4"/>
+  <text x="60" y="478" font-size="19" fill="#6f665a">dà e toglie la fiducia</text>
+  <text x="822" y="478" font-size="18" fill="#6f665a">elegge, con le regioni</text>
+
+  <g text-anchor="middle">
+    <rect x="50" y="500" width="475" height="230" rx="18" fill="#9a3b1b"/>
+    <text x="287" y="545" font-size="25" font-weight="bold" fill="#fff">Governo</text>
+    <text x="287" y="580" font-size="19" fill="#fff">presidente del Consiglio e ministri</text>
+    <text x="287" y="608" font-size="19" fill="#fff">Palazzo Chigi</text>
+    <text x="287" y="648" font-size="19" fill="#fff">fiducia entro 10 giorni</text>
+    <text x="287" y="676" font-size="19" fill="#fff">decreti-legge: 60 giorni</text>
+    <text x="287" y="704" font-size="19" fill="#fff">quasi 70 governi dal 1948</text>
+    <rect x="555" y="500" width="475" height="230" rx="18" fill="#b8860b"/>
+    <text x="792" y="545" font-size="25" font-weight="bold" fill="#fff">Presidente della Repubblica</text>
+    <text x="792" y="580" font-size="19" fill="#fff">7 anni · Quirinale · l'arbitro</text>
+    <text x="792" y="620" font-size="19" fill="#fff">nomina il presidente del Consiglio</text>
+    <text x="792" y="648" font-size="19" fill="#fff">scioglie le Camere (non nel semestre bianco)</text>
+    <text x="792" y="676" font-size="19" fill="#fff">promulga le leggi, può rinviarle una volta</text>
+    <text x="792" y="704" font-size="19" fill="#fff">comanda le forze armate, concede la grazia</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="50" y="760" width="475" height="200" rx="18" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+    <text x="287" y="803" font-size="24" font-weight="bold" fill="#2f6f4f">Corte costituzionale</text>
+    <text x="287" y="840" font-size="19" fill="#1f1b16">15 giudici, 9 anni</text>
+    <text x="287" y="868" font-size="19" fill="#1f1b16">5 dal presidente, 5 dal Parlamento,</text>
+    <text x="287" y="896" font-size="19" fill="#1f1b16">5 dalle magistrature</text>
+    <text x="287" y="932" font-size="19" fill="#6f665a">annulla le leggi incostituzionali</text>
+    <rect x="555" y="760" width="475" height="200" rx="18" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+    <text x="792" y="803" font-size="24" font-weight="bold" fill="#2f6f4f">Magistratura</text>
+    <text x="792" y="840" font-size="19" fill="#1f1b16">giudici e pubblici ministeri</text>
+    <text x="792" y="868" font-size="19" fill="#1f1b16">indipendenti dal governo</text>
+    <text x="792" y="904" font-size="19" fill="#6f665a">garantiti dal Consiglio superiore</text>
+    <text x="792" y="932" font-size="19" fill="#6f665a">della magistratura (CSM)</text>
+  </g>
+
+  <rect x="50" y="990" width="980" height="150" rx="18" fill="#1f1b16"/>
+  <text x="540" y="1035" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">Il popolo decide direttamente: il referendum</text>
+  <text x="540" y="1072" text-anchor="middle" font-size="19" fill="#fff">abrogativo: 500.000 firme · valido se vota più della metà (quorum)</text>
+  <text x="540" y="1104" text-anchor="middle" font-size="19" fill="#fff">1974 divorzio · 1981 aborto · 1987 nucleare · 2016 riforma bocciata</text>
+
+  <text x="540" y="1200" text-anchor="middle" font-size="21" fill="#1f1b16">E poi 20 regioni (5 a statuto speciale) e i comuni con i sindaci eletti dal 1993</text>
+  <text x="540" y="1280" text-anchor="middle" font-size="21" font-style="italic" fill="#6f665a">1971: Leone eletto presidente alla 23ª votazione, la vigilia di Natale</text>
+</svg>
