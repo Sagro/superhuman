@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+<rect width="1080" height="1350" fill="#fbf7ef"/>
+<text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">La nascita dell'Europa unita</text>
+<text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">dalle macerie del 1945 a ventisette paesi</text>
+<text x="540" y="200" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">I padri fondatori</text>
+<rect x="50" y="225" width="232" height="120" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="166.0" y="263" text-anchor="middle" font-size="23" font-weight="bold" fill="#2e5f9a">Spinelli</text>
+<text x="166.0" y="296" text-anchor="middle" font-size="19" fill="#1f1b16">Ventotene, 1941</text>
+<rect x="298" y="225" width="232" height="120" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="414.0" y="263" text-anchor="middle" font-size="23" font-weight="bold" fill="#b8860b">Monnet</text>
+<text x="414.0" y="296" text-anchor="middle" font-size="19" fill="#1f1b16">piccoli passi</text>
+<rect x="546" y="225" width="232" height="120" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="662.0" y="263" text-anchor="middle" font-size="23" font-weight="bold" fill="#9a3b1b">Schuman</text>
+<text x="662.0" y="296" text-anchor="middle" font-size="19" fill="#1f1b16">9 maggio 1950</text>
+<rect x="794" y="225" width="232" height="120" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+<text x="910.0" y="263" text-anchor="middle" font-size="23" font-weight="bold" fill="#2f6f4f">De Gasperi</text>
+<text x="910.0" y="296" text-anchor="middle" font-size="19" fill="#1f1b16">Adenauer</text>
+<text x="540" y="410" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Le tappe</text>
+<line x1="90" y1="490" x2="990" y2="490" stroke="#6f665a" stroke-width="4"/>
+<circle cx="90.0" cy="490" r="12" fill="#2e5f9a"/>
+<text x="90.0" y="462" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1941</text>
+<text x="90.0" y="534" text-anchor="middle" font-size="20" fill="#1f1b16">Manifesto</text>
+<text x="90.0" y="560" text-anchor="middle" font-size="20" fill="#6f665a">di Ventotene</text>
+<circle cx="315.0" cy="490" r="12" fill="#9a3b1b"/>
+<text x="315.0" y="462" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1950</text>
+<text x="315.0" y="534" text-anchor="middle" font-size="20" fill="#1f1b16">dichiarazione</text>
+<text x="315.0" y="560" text-anchor="middle" font-size="20" fill="#6f665a">Schuman</text>
+<circle cx="540.0" cy="490" r="12" fill="#2f6f4f"/>
+<text x="540.0" y="462" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6f4f">1951</text>
+<text x="540.0" y="534" text-anchor="middle" font-size="20" fill="#1f1b16">CECA</text>
+<text x="540.0" y="560" text-anchor="middle" font-size="20" fill="#6f665a">sei paesi</text>
+<circle cx="765.0" cy="490" r="12" fill="#b8860b"/>
+<text x="765.0" y="462" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">1954</text>
+<text x="765.0" y="534" text-anchor="middle" font-size="20" fill="#1f1b16">fallisce</text>
+<text x="765.0" y="560" text-anchor="middle" font-size="20" fill="#6f665a">la CED</text>
+<circle cx="990.0" cy="490" r="12" fill="#2e5f9a"/>
+<text x="990.0" y="462" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1957</text>
+<text x="990.0" y="534" text-anchor="middle" font-size="20" fill="#1f1b16">Trattati</text>
+<text x="990.0" y="560" text-anchor="middle" font-size="20" fill="#6f665a">di Roma</text>
+<line x1="90" y1="700" x2="990" y2="700" stroke="#6f665a" stroke-width="4"/>
+<circle cx="90.0" cy="700" r="12" fill="#2e5f9a"/>
+<text x="90.0" y="672" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1979</text>
+<text x="90.0" y="744" text-anchor="middle" font-size="20" fill="#1f1b16">Parlamento</text>
+<text x="90.0" y="770" text-anchor="middle" font-size="20" fill="#6f665a">eletto</text>
+<circle cx="315.0" cy="700" r="12" fill="#9a3b1b"/>
+<text x="315.0" y="672" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1985</text>
+<text x="315.0" y="744" text-anchor="middle" font-size="20" fill="#1f1b16">Schengen</text>
+<text x="315.0" y="770" text-anchor="middle" font-size="20" fill="#6f665a">frontiere</text>
+<circle cx="540.0" cy="700" r="12" fill="#2f6f4f"/>
+<text x="540.0" y="672" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6f4f">1992</text>
+<text x="540.0" y="744" text-anchor="middle" font-size="20" fill="#1f1b16">Maastricht</text>
+<text x="540.0" y="770" text-anchor="middle" font-size="20" fill="#6f665a">nasce l'UE</text>
+<circle cx="765.0" cy="700" r="12" fill="#b8860b"/>
+<text x="765.0" y="672" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">2002</text>
+<text x="765.0" y="744" text-anchor="middle" font-size="20" fill="#1f1b16">l'euro</text>
+<text x="765.0" y="770" text-anchor="middle" font-size="20" fill="#6f665a">in tasca</text>
+<circle cx="990.0" cy="700" r="12" fill="#2e5f9a"/>
+<text x="990.0" y="672" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">2020</text>
+<text x="990.0" y="744" text-anchor="middle" font-size="20" fill="#1f1b16">Brexit</text>
+<text x="990.0" y="770" text-anchor="middle" font-size="20" fill="#6f665a">Regno Unito</text>
+<rect x="50" y="840" width="475" height="210" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="70" y="878" font-size="23" font-weight="bold" fill="#9a3b1b">I sei fondatori</text>
+<text x="70" y="911" font-size="20" fill="#1f1b16">Francia · Germania Ovest</text>
+<text x="70" y="939" font-size="20" fill="#1f1b16">Italia · Belgio</text>
+<text x="70" y="967" font-size="20" fill="#1f1b16">Paesi Bassi</text>
+<text x="70" y="995" font-size="20" fill="#1f1b16">Lussemburgo</text>
+<rect x="555" y="840" width="475" height="210" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="575" y="878" font-size="23" font-weight="bold" fill="#2e5f9a">Perché carbone e acciaio</text>
+<text x="575" y="911" font-size="19" fill="#1f1b16">materie prime della guerra,</text>
+<text x="575" y="937" font-size="19" fill="#1f1b16">al confine tra Francia</text>
+<text x="575" y="963" font-size="19" fill="#1f1b16">e Germania: metterle in</text>
+<text x="575" y="989" font-size="19" fill="#1f1b16">comune rende la guerra impossibile</text>
+<rect x="50" y="1080" width="980" height="150" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="540.0" y="1118" text-anchor="middle" font-size="23" font-weight="bold" fill="#b8860b">Due idee di Europa</text>
+<text x="540.0" y="1151" text-anchor="middle" font-size="20" fill="#1f1b16">federazione subito (Spinelli)  ·  un settore alla volta (Monnet)</text>
+<text x="540.0" y="1179" text-anchor="middle" font-size="20" fill="#6f665a">6 paesi nel 1957, 27 oggi · Nobel per la pace 2012</text>
+<text x="540" y="1290" text-anchor="middle" font-size="22" fill="#6f665a">1 euro = 1.936,27 lire</text>
+</svg>

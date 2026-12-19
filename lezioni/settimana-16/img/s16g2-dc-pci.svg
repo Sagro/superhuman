@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+<rect width="1080" height="1350" fill="#fbf7ef"/>
+<text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">DC e PCI</text>
+<text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">i due grandi partiti della Prima Repubblica</text>
+<rect x="50" y="170" width="475" height="420" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="70" y="208" font-size="26" font-weight="bold" fill="#2e5f9a">Democrazia cristiana</text>
+<text x="70" y="245" font-size="20" fill="#1f1b16">il partito dei cattolici</text>
+<text x="70" y="273" font-size="20" fill="#6f665a">al governo dal 1945 al 1994</text>
+<text x="70" y="301" font-size="20" fill="#1f1b16"></text>
+<text x="70" y="329" font-size="20" fill="#1f1b16">De Gasperi · 1945-53</text>
+<text x="70" y="357" font-size="20" fill="#1f1b16">Fanfani · Moro</text>
+<text x="70" y="385" font-size="20" fill="#1f1b16">Andreotti</text>
+<text x="70" y="413" font-size="20" fill="#1f1b16"></text>
+<text x="70" y="441" font-size="20" fill="#1f1b16">«la balena bianca»</text>
+<text x="70" y="469" font-size="20" fill="#6f665a">correnti, clientelismo</text>
+<rect x="555" y="170" width="475" height="420" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="575" y="208" font-size="26" font-weight="bold" fill="#9a3b1b">Partito comunista</text>
+<text x="575" y="245" font-size="20" fill="#1f1b16">nato a Livorno nel 1921</text>
+<text x="575" y="273" font-size="20" fill="#6f665a">sempre all'opposizione a Roma</text>
+<text x="575" y="301" font-size="20" fill="#1f1b16"></text>
+<text x="575" y="329" font-size="20" fill="#1f1b16">Gramsci · fondatore</text>
+<text x="575" y="357" font-size="20" fill="#1f1b16">Togliatti · fino al 1964</text>
+<text x="575" y="385" font-size="20" fill="#1f1b16">Berlinguer · 1972-84</text>
+<text x="575" y="413" font-size="20" fill="#1f1b16"></text>
+<text x="575" y="441" font-size="20" fill="#1f1b16">«il fattore K»</text>
+<text x="575" y="469" font-size="20" fill="#6f665a">governa regioni e città</text>
+<text x="540" y="650" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Le tappe</text>
+<line x1="90" y1="740" x2="990" y2="740" stroke="#6f665a" stroke-width="4"/>
+<circle cx="90.0" cy="740" r="12" fill="#2e5f9a"/>
+<text x="90.0" y="712" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1948</text>
+<text x="90.0" y="784" text-anchor="middle" font-size="20" fill="#1f1b16">18 aprile</text>
+<text x="90.0" y="810" text-anchor="middle" font-size="20" fill="#6f665a">DC al 48,5%</text>
+<circle cx="315.0" cy="740" r="12" fill="#9a3b1b"/>
+<text x="315.0" y="712" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1948</text>
+<text x="315.0" y="784" text-anchor="middle" font-size="20" fill="#1f1b16">14 luglio</text>
+<text x="315.0" y="810" text-anchor="middle" font-size="20" fill="#6f665a">attentato</text>
+<circle cx="540.0" cy="740" r="12" fill="#2f6f4f"/>
+<text x="540.0" y="712" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6f4f">1973</text>
+<text x="540.0" y="784" text-anchor="middle" font-size="20" fill="#1f1b16">compromesso</text>
+<text x="540.0" y="810" text-anchor="middle" font-size="20" fill="#6f665a">storico</text>
+<circle cx="765.0" cy="740" r="12" fill="#b8860b"/>
+<text x="765.0" y="712" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">1976</text>
+<text x="765.0" y="784" text-anchor="middle" font-size="20" fill="#1f1b16">PCI</text>
+<text x="765.0" y="810" text-anchor="middle" font-size="20" fill="#6f665a">al 34,4%</text>
+<circle cx="990.0" cy="740" r="12" fill="#2e5f9a"/>
+<text x="990.0" y="712" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1978</text>
+<text x="990.0" y="784" text-anchor="middle" font-size="20" fill="#1f1b16">Moro</text>
+<text x="990.0" y="810" text-anchor="middle" font-size="20" fill="#6f665a">ucciso</text>
+<line x1="90" y1="950" x2="990" y2="950" stroke="#6f665a" stroke-width="4"/>
+<circle cx="90.0" cy="950" r="12" fill="#2e5f9a"/>
+<text x="90.0" y="922" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1981</text>
+<text x="90.0" y="994" text-anchor="middle" font-size="20" fill="#1f1b16">questione</text>
+<text x="90.0" y="1020" text-anchor="middle" font-size="20" fill="#6f665a">morale</text>
+<circle cx="390.0" cy="950" r="12" fill="#9a3b1b"/>
+<text x="390.0" y="922" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1984</text>
+<text x="390.0" y="994" text-anchor="middle" font-size="20" fill="#1f1b16">muore</text>
+<text x="390.0" y="1020" text-anchor="middle" font-size="20" fill="#6f665a">Berlinguer</text>
+<circle cx="690.0" cy="950" r="12" fill="#2f6f4f"/>
+<text x="690.0" y="922" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6f4f">1989</text>
+<text x="690.0" y="994" text-anchor="middle" font-size="20" fill="#1f1b16">svolta della</text>
+<text x="690.0" y="1020" text-anchor="middle" font-size="20" fill="#6f665a">Bolognina</text>
+<circle cx="990.0" cy="950" r="12" fill="#b8860b"/>
+<text x="990.0" y="922" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">1992</text>
+<text x="990.0" y="994" text-anchor="middle" font-size="20" fill="#1f1b16">Mani Pulite</text>
+<text x="990.0" y="1020" text-anchor="middle" font-size="20" fill="#6f665a">travolge la DC</text>
+<rect x="50" y="1090" width="980" height="200" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="540.0" y="1128" text-anchor="middle" font-size="23" font-weight="bold" fill="#b8860b">Nemici e complementari</text>
+<text x="540.0" y="1161" text-anchor="middle" font-size="21" fill="#1f1b16">insieme scrissero la Costituzione e difesero lo Stato</text>
+<text x="540.0" y="1190" text-anchor="middle" font-size="21" fill="#1f1b16">negli anni del terrorismo; in quei decenni l'Italia</text>
+<text x="540.0" y="1219" text-anchor="middle" font-size="21" fill="#6f665a">passò dalla miseria del dopoguerra al benessere</text>
+</svg>

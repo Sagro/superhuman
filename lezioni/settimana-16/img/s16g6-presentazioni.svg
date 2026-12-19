@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+<rect width="1080" height="1350" fill="#fbf7ef"/>
+<text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Presentazioni efficaci</text>
+<text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">prima il messaggio, poi le slide</text>
+<rect x="50" y="170" width="980" height="130" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="540.0" y="208" text-anchor="middle" font-size="26" font-weight="bold" fill="#9a3b1b">Il messaggio in una frase</text>
+<text x="540.0" y="245" text-anchor="middle" font-size="20" fill="#1f1b16">che cosa deve ricordare o fare il pubblico quando esce?</text>
+<text x="540" y="360" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">La struttura in tre atti</text>
+<rect x="50" y="390" width="314" height="200" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="207.0" y="428" text-anchor="middle" font-size="23" font-weight="bold" fill="#2e5f9a">inizio</text>
+<text x="207.0" y="461" text-anchor="middle" font-size="20" fill="#1f1b16">cattura in 30</text>
+<text x="207.0" y="489" text-anchor="middle" font-size="20" fill="#1f1b16">secondi: domanda,</text>
+<text x="207.0" y="517" text-anchor="middle" font-size="20" fill="#6f665a">dato, aneddoto</text>
+<rect x="383" y="390" width="314" height="200" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="540.0" y="428" text-anchor="middle" font-size="23" font-weight="bold" fill="#b8860b">centro</text>
+<text x="540.0" y="461" text-anchor="middle" font-size="20" fill="#1f1b16">problema e</text>
+<text x="540.0" y="489" text-anchor="middle" font-size="20" fill="#1f1b16">soluzione:</text>
+<text x="540.0" y="517" text-anchor="middle" font-size="20" fill="#6f665a">tre punti</text>
+<rect x="716" y="390" width="314" height="200" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+<text x="873.0" y="428" text-anchor="middle" font-size="23" font-weight="bold" fill="#2f6f4f">fine</text>
+<text x="873.0" y="461" text-anchor="middle" font-size="20" fill="#1f1b16">torna al messaggio</text>
+<text x="873.0" y="489" text-anchor="middle" font-size="20" fill="#1f1b16">e chiedi</text>
+<text x="873.0" y="517" text-anchor="middle" font-size="20" fill="#6f665a">un'azione</text>
+<text x="540" y="650" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Le slide</text>
+<rect x="50" y="680" width="475" height="260" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="70" y="718" font-size="23" font-weight="bold" fill="#2e5f9a">Regole</text>
+<text x="70" y="751" font-size="20" fill="#1f1b16">un'idea per slide</text>
+<text x="70" y="779" font-size="20" fill="#1f1b16">immagini, non parole</text>
+<text x="70" y="807" font-size="20" fill="#1f1b16">grafici semplici</text>
+<text x="70" y="835" font-size="20" fill="#1f1b16">max una decina di parole</text>
+<text x="70" y="863" font-size="20" fill="#6f665a">niente slide «Domande?»</text>
+<rect x="555" y="680" width="475" height="260" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="575" y="718" font-size="23" font-weight="bold" fill="#b8860b">Regola 10/20/30</text>
+<text x="575" y="751" font-size="20" fill="#1f1b16">10 slide al massimo</text>
+<text x="575" y="779" font-size="20" fill="#1f1b16">20 minuti al massimo</text>
+<text x="575" y="807" font-size="20" fill="#1f1b16">caratteri di almeno 30</text>
+<text x="575" y="835" font-size="20" fill="#1f1b16"></text>
+<text x="575" y="863" font-size="20" fill="#6f665a">(Guy Kawasaki)</text>
+<text x="540" y="1000" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2f6f4f">Provare, provare, provare</text>
+<rect x="50" y="1030" width="232" height="64" rx="14" fill="#2f6f4f"/>
+<text x="166.0" y="1069.35" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">ad alta voce</text>
+<rect x="298" y="1030" width="232" height="64" rx="14" fill="#2f6f4f"/>
+<text x="414.0" y="1069.35" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">cronometro</text>
+<rect x="546" y="1030" width="232" height="64" rx="14" fill="#2f6f4f"/>
+<text x="662.0" y="1069.35" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">registrati</text>
+<rect x="794" y="1030" width="232" height="64" rx="14" fill="#2f6f4f"/>
+<text x="910.0" y="1069.35" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">piano B</text>
+<text x="540" y="1170" text-anchor="middle" font-size="21" fill="#1f1b16">Jobs e l'iPhone (2007): sembrava naturale, era provato.</text>
+<text x="540" y="1205" text-anchor="middle" font-size="21" fill="#1f1b16">Columbia (2003): l'informazione decisiva era in un sotto-punto.</text>
+<text x="540" y="1240" text-anchor="middle" font-size="21" fill="#1f1b16">Bezos: niente slide, sei pagine di prosa.</text>
+<text x="540" y="1300" text-anchor="middle" font-size="20" fill="#6f665a">TED: diciotto minuti al massimo</text>
+</svg>

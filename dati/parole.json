@@ -1153,5 +1153,82 @@
   "esempio": "Alla mia lunga mail ha dato una risposta laconica: «Va bene».",
   "curiosita": "Si racconta che Filippo di Macedonia avesse minacciato gli Spartani: «Se entro in Laconia, distruggerò Sparta». Gli Spartani risposero con una sola parola: «Se». È il modello di tutte le risposte laconiche, come il discorso di Lincoln a Gettysburg.",
   "sinonimi": "conciso, stringato, telegrafico"
+ },
+ {
+  "id": "s16g1",
+  "parola": "palliativo",
+  "accento": "palliatìvo",
+  "tipo": "aggettivo e sostantivo maschile",
+  "significato": "Rimedio che attenua i sintomi o gli effetti di un male senza eliminarne la causa.",
+  "etimologia": "Dal latino medievale *palliativus*, da *palliare*, «coprire con il mantello» (*pallium*): un rimedio che copre il male invece di curarlo.",
+  "esempio": "Abbassare un po' le tasse sulla benzina è solo un palliativo: il problema è il prezzo del petrolio.",
+  "curiosita": "In medicina la parola ha perso ogni senso negativo: le «cure palliative» sono quelle che alleviano il dolore dei malati gravi, e sono un diritto. Nel linguaggio comune, invece, un palliativo è quasi sempre una soluzione insufficiente. Marx avrebbe detto che la religione è il palliativo dei poveri.",
+  "sinonimi": "rimedio provvisorio, pannicello caldo, toppa"
+ },
+ {
+  "id": "s16g2",
+  "parola": "consociativismo",
+  "accento": "consociativìsmo",
+  "tipo": "sostantivo maschile",
+  "significato": "Prassi politica in cui maggioranza e opposizione si accordano e si spartiscono decisioni e posti, invece di contrapporsi chiaramente.",
+  "etimologia": "Da *consociare*, «unire in società», dal latino *consociare*, composto di *cum*, «con», e *socius*, «compagno».",
+  "esempio": "Quella legge è passata all'unanimità dopo un accordo sottobanco: puro consociativismo.",
+  "curiosita": "La parola fu usata soprattutto per l'Italia degli anni Settanta e Ottanta, quando la DC al governo e il PCI all'opposizione trovavano spesso accordi in Parlamento e si dividevano incarichi negli enti pubblici. Per alcuni era una garanzia di stabilità, per altri l'origine della lottizzazione.",
+  "sinonimi": "spartizione, accordo trasversale, inciucio (colloquiale)"
+ },
+ {
+  "id": "s16g3",
+  "parola": "catartico",
+  "accento": "catàrtico",
+  "tipo": "aggettivo",
+  "significato": "Che libera da un peso interiore, da un'angoscia o da una tensione, purificando.",
+  "etimologia": "Dal greco *kathartikós*, da *kátharsis*, «purificazione», derivato di *katharós*, «puro».",
+  "esempio": "Dopo mesi di silenzio, quella lunga chiacchierata con mia sorella è stata catartica.",
+  "curiosita": "Aristotele, nella *Poetica*, scrisse che la tragedia, suscitando pietà e paura, produce la catarsi di queste emozioni negli spettatori. Che cosa intendesse esattamente è uno dei problemi più discussi della filosofia antica. La confessione di Raskol'nikov a Sonja è un esempio letterario perfetto.",
+  "sinonimi": "liberatorio, purificatore"
+ },
+ {
+  "id": "s16g4",
+  "parola": "magniloquente",
+  "accento": "magniloquènte",
+  "tipo": "aggettivo",
+  "significato": "Che si esprime o si presenta in modo pomposo, solenne, enfatico.",
+  "etimologia": "Dal latino *magniloquus*, composto di *magnus*, «grande», e *loqui*, «parlare».",
+  "esempio": "Ha fatto un discorso magniloquente per inaugurare una rotonda.",
+  "curiosita": "Spesso è usata con una punta d'ironia, per chi usa parole troppo grandi per cose piccole. Ma si può dire anche di un'architettura o di un'opera: molti critici dell'Ottocento consideravano il Barocco magniloquente, e per questo lo disprezzavano.",
+  "sinonimi": "altisonante, ampolloso, enfatico, roboante"
+ },
+ {
+  "id": "s16g5",
+  "parola": "sussidiarietà",
+  "accento": "sussidiarietà",
+  "tipo": "sostantivo femminile",
+  "significato": "Principio secondo cui una decisione va presa al livello più vicino ai cittadini, e quello superiore interviene solo se può fare meglio.",
+  "etimologia": "Dal latino *subsidium*, «riserva, aiuto»: in origine le truppe di riserva che stavano dietro la prima linea, pronte a intervenire.",
+  "esempio": "Per il principio di sussidiarietà, il comune decide sulla raccolta dei rifiuti, non Bruxelles.",
+  "curiosita": "Il principio fu formulato da papa Pio XI nell'enciclica *Quadragesimo anno* del 1931, poi entrò nel trattato di Maastricht del 1992 come regola dell'Unione europea, e nel 2001 nella Costituzione italiana, all'articolo 118.",
+  "sinonimi": "decentramento (in senso lato)"
+ },
+ {
+  "id": "s16g6",
+  "parola": "perspicuo",
+  "accento": "perspìcuo",
+  "tipo": "aggettivo",
+  "significato": "Chiaro, evidente, facile da capire, detto soprattutto di un discorso o di uno scritto.",
+  "etimologia": "Dal latino *perspicuus*, «trasparente», da *perspicere*, «guardare attraverso».",
+  "esempio": "La sua relazione era perspicua: tre punti, un grafico, e tutti hanno capito.",
+  "curiosita": "Da non confondere con *perspicace*, che viene dalla stessa radice ma indica chi capisce in fretta: perspicuo è il discorso, perspicace è chi lo ascolta. Gli antichi maestri di retorica, come Quintiliano, consideravano la *perspicuitas*, la chiarezza, la prima virtù dell'oratore.",
+  "sinonimi": "chiaro, limpido, lampante"
+ },
+ {
+  "id": "s16g7",
+  "parola": "mnemonico",
+  "accento": "mnemònico",
+  "tipo": "aggettivo",
+  "significato": "Che riguarda la memoria o serve ad aiutarla; a volte, detto di uno studio, fatto solo a memoria senza capire.",
+  "etimologia": "Dal greco *mnēmonikós*, da *mnḗmē*, «memoria». Mnemosine era la dea della memoria e madre delle Muse.",
+  "esempio": "Per ricordare i pianeti usavo un trucco mnemonico con le iniziali.",
+  "curiosita": "Il trucco mnemonico più famoso dell'antichità è il «palazzo della memoria»: si immagina di percorrere un edificio e di lasciare in ogni stanza un'immagine da ricordare. Cicerone lo attribuisce al poeta Simonide, che riconobbe i morti di un banchetto crollato ricordando dove era seduto ciascuno.",
+  "sinonimi": "mnemotecnico; (in senso negativo) meccanico, a pappagallo"
  }
 ]

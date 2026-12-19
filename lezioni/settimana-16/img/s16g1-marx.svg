@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" font-family="'Segoe UI', 'DejaVu Sans', sans-serif">
+<rect width="1080" height="1350" fill="#fbf7ef"/>
+<text x="540" y="88" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="48" font-weight="bold" fill="#1f1b16">Karl Marx</text>
+<text x="540" y="134" text-anchor="middle" font-size="26" fill="#6f665a">1818-1883 · la storia è lotta di classe</text>
+<line x1="90" y1="240" x2="990" y2="240" stroke="#6f665a" stroke-width="4"/>
+<circle cx="90.0" cy="240" r="12" fill="#2e5f9a"/>
+<text x="90.0" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1818</text>
+<text x="90.0" y="284" text-anchor="middle" font-size="20" fill="#1f1b16">nasce</text>
+<text x="90.0" y="310" text-anchor="middle" font-size="20" fill="#6f665a">a Treviri</text>
+<circle cx="315.0" cy="240" r="12" fill="#9a3b1b"/>
+<text x="315.0" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#9a3b1b">1844</text>
+<text x="315.0" y="284" text-anchor="middle" font-size="20" fill="#1f1b16">incontra Engels</text>
+<text x="315.0" y="310" text-anchor="middle" font-size="20" fill="#6f665a">a Parigi</text>
+<circle cx="540.0" cy="240" r="12" fill="#2f6f4f"/>
+<text x="540.0" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6f4f">1848</text>
+<text x="540.0" y="284" text-anchor="middle" font-size="20" fill="#1f1b16">il Manifesto</text>
+<text x="540.0" y="310" text-anchor="middle" font-size="20" fill="#6f665a">«uno spettro...»</text>
+<circle cx="765.0" cy="240" r="12" fill="#b8860b"/>
+<text x="765.0" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#b8860b">1867</text>
+<text x="765.0" y="284" text-anchor="middle" font-size="20" fill="#1f1b16">il Capitale</text>
+<text x="765.0" y="310" text-anchor="middle" font-size="20" fill="#6f665a">primo libro</text>
+<circle cx="990.0" cy="240" r="12" fill="#2e5f9a"/>
+<text x="990.0" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#2e5f9a">1883</text>
+<text x="990.0" y="284" text-anchor="middle" font-size="20" fill="#1f1b16">muore a Londra</text>
+<text x="990.0" y="310" text-anchor="middle" font-size="20" fill="#6f665a">Highgate</text>
+<text x="540" y="400" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">Hegel rimesso in piedi</text>
+<rect x="60" y="430" width="450" height="150" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="285.0" y="468" text-anchor="middle" font-size="23" font-weight="bold" fill="#2e5f9a">Hegel</text>
+<text x="285.0" y="501" text-anchor="middle" font-size="20" fill="#1f1b16">la storia è guidata</text>
+<text x="285.0" y="529" text-anchor="middle" font-size="20" fill="#6f665a">dalle idee, dallo Spirito</text>
+<text x="540" y="518" text-anchor="middle" font-size="44" fill="#9a3b1b">→</text>
+<rect x="570" y="430" width="450" height="150" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="795.0" y="468" text-anchor="middle" font-size="23" font-weight="bold" fill="#9a3b1b">Marx</text>
+<text x="795.0" y="501" text-anchor="middle" font-size="20" fill="#1f1b16">la storia è guidata dalle</text>
+<text x="795.0" y="529" text-anchor="middle" font-size="20" fill="#6f665a">condizioni materiali</text>
+<text x="540" y="640" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="bold" fill="#2e5f9a">I concetti chiave</text>
+<rect x="60" y="670" width="470" height="190" rx="16" fill="#fff" stroke="#2f6f4f" stroke-width="3"/>
+<text x="80" y="708" font-size="23" font-weight="bold" fill="#2f6f4f">Lotta di classe</text>
+<text x="80" y="741" font-size="20" fill="#1f1b16">oppressori contro oppressi;</text>
+<text x="80" y="769" font-size="20" fill="#1f1b16">oggi borghesia</text>
+<text x="80" y="797" font-size="20" fill="#1f1b16">contro proletariato</text>
+<rect x="550" y="670" width="470" height="190" rx="16" fill="#fff" stroke="#b8860b" stroke-width="3"/>
+<text x="570" y="708" font-size="23" font-weight="bold" fill="#b8860b">Plusvalore</text>
+<text x="570" y="741" font-size="20" fill="#1f1b16">valore prodotto</text>
+<text x="570" y="769" font-size="20" fill="#1f1b16">oltre il salario:</text>
+<text x="570" y="797" font-size="20" fill="#1f1b16">lo prende il capitalista</text>
+<rect x="60" y="880" width="470" height="190" rx="16" fill="#fff" stroke="#2e5f9a" stroke-width="3"/>
+<text x="80" y="918" font-size="23" font-weight="bold" fill="#2e5f9a">Struttura</text>
+<text x="80" y="951" font-size="20" fill="#1f1b16">l'economia determina</text>
+<text x="80" y="979" font-size="20" fill="#1f1b16">la sovrastruttura:</text>
+<text x="80" y="1007" font-size="20" fill="#6f665a">politica, diritto, cultura</text>
+<rect x="550" y="880" width="470" height="190" rx="16" fill="#fff" stroke="#9a3b1b" stroke-width="3"/>
+<text x="570" y="918" font-size="23" font-weight="bold" fill="#9a3b1b">Alienazione</text>
+<text x="570" y="951" font-size="20" fill="#1f1b16">l'operaio è estraneo</text>
+<text x="570" y="979" font-size="20" fill="#1f1b16">a ciò che produce</text>
+<text x="570" y="1007" font-size="20" fill="#6f665a">e a se stesso</text>
+<rect x="60" y="1100" width="960" height="70" rx="14" fill="#9a3b1b"/>
+<text x="540.0" y="1142.7" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">Previsione: le crisi porteranno alla rivoluzione e al comunismo</text>
+<text x="540" y="1225" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="23" fill="#1f1b16">«I filosofi hanno solo interpretato il mondo;</text>
+<text x="540" y="1260" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-size="23" fill="#1f1b16">si tratta però di trasformarlo»</text>
+<text x="540" y="1305" text-anchor="middle" font-size="20" fill="#6f665a">Engels lo mantiene con la filanda di Manchester</text>
+</svg>
