@@ -3,7 +3,7 @@
 
 const S = { lezioni: [], aree: {}, prog: {}, cards: [], parole: {}, ricerca: null, tempo: null, luoghi: null, filtroTempo: "tutte", filtro: "tutte", cerca: "" };
 const GIORNI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
-const INTERVALLI = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+const INTERVALLI = { 1: 1, 2: 4, 3: 10, 4: 25, 5: 60, 6: 120 };   // come in scripts/comune.py
 const $app = document.getElementById("app");
 
 // ---------- utilità ----------
@@ -299,7 +299,7 @@ function aggiornaCarteMie() {   // carte del server + quelle in arrivo, dentro S
   salvaMie(mieLocali().filter(c => !server.has(c.id)));
   const lez = Object.fromEntries(S.lezioni.map(l => [l.id, l.data]));
   S.cards = [...S.cards.filter(c => c.area !== "mie"),
-    ...[...(S.rip.carte_mie || []), ...mieLocali()].map(c => ({ ...c, area: "mie", data: c.data || lez[c.lezione] }))];
+    ...[...(S.rip.carte_mie || []), ...mieLocali()].map(c => ({ ...c, area: "mie", ess: true, data: c.data || lez[c.lezione] }))];
 }
 async function inviaCarteMie() {
   if (!localStorage.getItem(CHIAVE_TOKEN)) return;
@@ -482,7 +482,7 @@ function boxSettimana() {   // gli stessi numeri del bilancio della domenica su 
   const loc = ripLocale().filter(r => giorni.includes(r.d) && !r.lotto);
   const [qg, qt] = somma("q"), [cg, ct] = somma("c");
   const qg2 = qg + loc.filter(r => r.t === "q" && r.e).length, qt2 = qt + loc.filter(r => r.t === "q").length;
-  const ct2 = ct + loc.filter(r => r.t === "c").length;
+  const ct2 = ct + new Set(loc.filter(r => r.t === "c").map(r => r.d + r.id)).size;   // le ripetizioni in sessione non contano
   const app = Object.values(S.appunti).flat().filter(a => giorni.includes(a.data)).length;
   return `<h2 class="sec">Ultimi 7 giorni</h2><div class="card settimana">
     <div><b>${fatte.length}/${sett.length}</b><span>lezioni</span></div>
@@ -544,8 +544,10 @@ function statoRipasso() {               // stato del server + risposte non ancor
   const carte = structuredClone(S.rip.carte || {}), quiz = structuredClone(S.rip.quiz || {});
   for (const r of ripLocale()) {
     if (r.t === "c") {
-      const box = r.e ? Math.min((carte[r.id]?.box || 0) + 1, 5) : 1;
-      carte[r.id] = { box, due: aggiungiGiorni(r.d, INTERVALLI[box]) };
+      const prima = carte[r.id];
+      if (prima && prima.due > r.d && r.e) continue;   // ripetuta prima della scadenza: non sale di scatola
+      const box = r.e ? Math.min((prima?.box || 0) + 1, 6) : 1;
+      carte[r.id] = { box, due: aggiungiGiorni(r.d, INTERVALLI[box]), dal: prima ? prima.dal || "" : r.d };
     } else if (r.t === "q") {
       const q = quiz[r.id] = quiz[r.id] || {};
       q[r.e ? "giuste" : "sbagliate"] = (q[r.e ? "giuste" : "sbagliate"] || 0) + 1;
@@ -595,20 +597,30 @@ const schedeRipasso = attiva => `<h1>Ripasso</h1><div class="seg">
   <a href="#/ripasso" class="${attiva === "ripasso" ? "on" : ""}">🃏 Flashcard</a>
   <a href="#/quiz" class="${attiva === "quiz" ? "on" : ""}">🧠 Quiz</a></div>`;
 
-const carteInScadenza = () => {
-  const { carte } = statoRipasso();
-  return S.cards.filter(c => c.data <= OGGI && (!carte[c.id] || carte[c.id].due <= OGGI));
-};
+// stessa regola del bot (coda_carte in scripts/comune.py): prima le scadute, dalla più in ritardo,
+// poi le essenziali mai viste, dalla lezione più recente, al massimo carte_nuove al giorno
+function codaCarte() {
+  const { carte } = statoRipasso(), arrivate = S.cards.filter(c => c.data <= OGGI);
+  const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  const scadute = arrivate.filter(c => carte[c.id] && carte[c.id].due <= OGGI)
+    .sort((a, b) => cmp(carte[a.id].due, carte[b.id].due) || carte[a.id].box - carte[b.id].box || cmp(a.id, b.id));
+  const mai = arrivate.filter(c => !carte[c.id]).sort((a, b) => cmp(b.data, a.data));
+  const posto = Math.max(0, (S.config.carte_nuove ?? 8) - Object.values(carte).filter(v => v.dal === OGGI).length);
+  return { oggi: [...scadute, ...mai.filter(c => c.ess).slice(0, posto)], extra: mai.filter(c => !c.ess) };
+}
+const carteInScadenza = () => codaCarte().oggi;
 let coda = [], mostra = false;
 function vistaRipasso() {
-  if (!coda.length) coda = carteInScadenza().sort(() => Math.random() - 0.5);
+  if (!coda.length) coda = carteInScadenza();
   const { carte } = statoRipasso();
   const imparate = S.cards.filter(c => (carte[c.id]?.box || 0) >= 4).length;
-  const intro = `${schedeRipasso("ripasso")}<p class="muted">${coda.length} da ripassare · ${imparate} imparate su ${S.cards.filter(c => c.data <= OGGI).length} disponibili</p>`;
+  const intro = `${schedeRipasso("ripasso")}<p class="muted">${coda.length} da ripassare · ${imparate} imparate su ${S.cards.filter(c => c.data <= OGGI && (c.ess || carte[c.id])).length} in ripasso</p>`;
   const anki = `<p class="muted center" style="font-size:13px">Preferisci Anki? <a href="dati/flashcard.csv" download>Scarica il CSV</a> (separatore ;).</p>`;
   if (!coda.length) {
     inviaRipasso();
-    return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Le carte tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni). La sera le trovi anche su Telegram.</p></div>${boxSincro()}${anki}`;
+    const extra = codaCarte().extra.length;
+    return `${intro}<div class="card flash"><div class="q">Tutto ripassato per oggi ✨</div><p class="muted">Le carte tornano a intervalli crescenti (${Object.values(INTERVALLI).join(", ")} giorni). La sera le trovi anche su Telegram.</p>
+      ${extra ? `<button class="btn ghost" data-extra>Altre 5 facoltative (${extra} disponibili)</button>` : ""}</div>${boxSincro()}${anki}`;
   }
   const c = coda[0];
   return `${intro}<div class="card flash"><small>${esc(c.area === "mie" ? "La tua flashcard" : S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
@@ -627,9 +639,15 @@ function rispondi(sapevo) {
 let giro = null;   // { domande: [{q, opzioni}], i, scelta, giuste }
 function nuovoGiro() {
   const { quiz } = statoRipasso();
-  const pronte = S.quiz.filter(q => q.data <= OGGI).sort(() => Math.random() - 0.5);
-  const priorita = q => { const s = quiz[q.id]; return !s ? "0" : (s.ultimo_esito === false ? "1" : "2") + (s.ultima || ""); };
-  const domande = pronte.sort((a, b) => priorita(a).localeCompare(priorita(b))).slice(0, 5)
+  // stessa regola del bot (scegli_domande in scripts/comune.py): sbagliate e rimaste senza risposta, poi le nuove
+  const n = 5, posti = Math.ceil(2 * n / 3), g = { sbagliate: [], senza: [], nuove: [], vecchie: [], oggi: [] };
+  for (const q of S.quiz.filter(q => q.data <= OGGI).sort(() => Math.random() - 0.5)) {
+    const s = quiz[q.id];
+    g[!s ? "nuove" : s.ultima === OGGI ? "oggi" : s.ultimo_esito === false ? "sbagliate" : s.ultimo_esito === undefined ? "senza" : "vecchie"].push(q);
+  }
+  for (const k of ["sbagliate", "senza", "vecchie"]) g[k].sort((a, b) => (quiz[a.id].ultima || "").localeCompare(quiz[b.id].ultima || ""));
+  const recupero = [...g.sbagliate, ...g.senza];
+  const domande = [...recupero.slice(0, posti), ...g.nuove, ...recupero.slice(posti), ...g.vecchie, ...g.oggi].slice(0, n)
     .map(q => ({ q, opzioni: [q.giusta, ...q.sbagliate].sort(() => Math.random() - 0.5) }));
   giro = { domande, i: 0, scelta: null, giuste: 0 };
 }
@@ -641,7 +659,7 @@ function vistaQuiz() {
   if (giro.i >= giro.domande.length) {
     inviaRipasso();
     return `${intro}<div class="card flash"><div class="q">${giro.giuste} su ${giro.domande.length} 🎯</div>
-      <p class="muted">Le domande sbagliate tornano per prime al prossimo giro, qui o su Telegram.</p>
+      <p class="muted">Le domande sbagliate tornano per prime da domani, qui o su Telegram.</p>
       <button class="btn" data-nuovo-giro>Un altro giro</button></div>${boxSincro()}`;
   }
   const { q, opzioni } = giro.domande[giro.i];
@@ -700,6 +718,7 @@ $app.addEventListener("click", e => {
   }
   if (t.dataset.salvaAppunto) salvaAppunto(t.dataset.salvaAppunto);
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
+  if (t.hasAttribute("data-extra")) { coda = codaCarte().extra.slice(0, 5); mostra = false; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
   if (t.dataset.opzione) { scegliOpzione(+t.dataset.opzione); render(); }
   if (t.hasAttribute("data-avanti")) { giro.i++; giro.scelta = null; render(); }

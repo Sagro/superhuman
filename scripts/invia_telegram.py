@@ -23,7 +23,7 @@ import urllib.error
 import urllib.request
 
 from comune import (ROOT, ID_CARTA, accorcia, aggiungi_carta, carte_personali, domande_prima, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
-                    carica_progressi, carica_quiz, carica_stato_bot, carta_dovuta, id_del_giorno, leggi_lezione,
+                    carica_progressi, carica_quiz, carica_stato_bot, INTERVALLI, coda_carte, scegli_domande, id_del_giorno, leggi_lezione,
                     mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot, STATO_BOT)
 from datetime import date
 
@@ -214,23 +214,10 @@ def invia_parola(tg, id_giorno):
 
 
 # ---------- Quiz serale ----------
-def scegli_domande(progressi, programma, oggi, n):
-    """Domande delle lezioni già arrivate: prima quelle mai fatte, poi quelle sbagliate, poi le più vecchie."""
-    date = {l["id"]: l["data"] for l in programma["lezioni"]}
-    stat = progressi.get("quiz", {})
-    pronte = [q for q in carica_quiz() if date.get(q["lezione"], "9999") <= oggi.isoformat()]
-    random.shuffle(pronte)
-
-    def priorita(q):
-        s = stat.get(q["id"])
-        if not s:
-            return (0, "")
-        return (1 if s.get("ultimo_esito") is False else 2, s.get("ultima", ""))
-    return sorted(pronte, key=priorita)[:n]
-
-
 def invia_quiz(tg, progressi, programma, oggi, n=3):
-    domande = scegli_domande(progressi, programma, oggi, n)
+    date = {l["id"]: l["data"] for l in programma["lezioni"]}
+    pronte = [q for q in carica_quiz() if date.get(q["lezione"], "9999") <= oggi.isoformat()]
+    domande = scegli_domande(progressi, pronte, oggi, n)
     if not domande:
         return False
     tg.invia(f"🧠 <b>Ripasso della sera</b>: {len(domande)} domande sulle lezioni passate. "
@@ -291,17 +278,25 @@ def invia_domande_prima(tg, progressi, id_lezione):
 
 
 # ---------- Flashcard (stesso ripasso a scatole del sito) ----------
-def invia_carte(tg, progressi, oggi, n=5, programma=None):
+def invia_carte(tg, progressi, oggi, n=10, programma=None, config=None, facoltative=False):
     """Manda le flashcard in scadenza: risposta nascosta come spoiler e due pulsanti per dire se la sapevi."""
     tutte = carica_flashcard(programma) + carte_personali(progressi)
-    dovute = [c for c in tutte if carta_dovuta(progressi, c, oggi)]
+    config = config or {}
+    dovute, extra = coda_carte(progressi, tutte, oggi, config.get("carte_nuove", 8))
+    if facoltative:
+        dovute = extra
     if not dovute:
         return 0
-    random.shuffle(dovute)
     scelte = dovute[:n]
-    altre = f" (ne restano altre {len(dovute) - n}: scrivi /ripasso)" if len(dovute) > n else ""
-    tg.invia(f"🃏 <b>Flashcard</b>: {len(scelte)} da ripassare{altre}. Prova a rispondere, tocca la parte "
-             "nascosta per controllare e dimmi se la sapevi. Le stesse carte le ritrovi nel Ripasso del sito.")
+    random.shuffle(scelte)
+    sito = config.get("url_sito")
+    altre = ""
+    if len(dovute) > n:
+        dove = f'<a href="{sito}ripasso">continua sul sito</a>' if sito else "continua sul sito"
+        altre = f" Ne restano altre {len(dovute) - n}: {dove}, oppure rispondi a queste e scrivi {'/altre' if facoltative else '/ripasso'}."
+    titolo = f"{len(scelte)} facoltative" if facoltative else f"{len(scelte)} da ripassare"
+    tg.invia(f"🃏 <b>Flashcard</b>: {titolo}. Prova a rispondere, tocca la parte "
+             f"nascosta per controllare e dimmi se la sapevi.{altre}")
     for c in scelte:
         tg.invia(f"❓ {inline(c['d'])}\n\n→ <tg-spoiler>{inline(c['r'])}</tg-spoiler>", markup={"inline_keyboard": [[
             {"text": "❌ Non la sapevo", "callback_data": f"c:{c['id']}:0"},
@@ -606,10 +601,11 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             parti = cq.get("data", "").split(":")
             if parti[0] == "c" and len(parti) == 3:  # flashcard
                 sapevo = parti[2] == "1"
-                box = aggiorna_carta(progressi, parti[1], sapevo, oggi)
+                aggiorna_carta(progressi, parti[1], sapevo, oggi)
                 tg.chiama("answerCallbackQuery", callback_query_id=cq["id"],
-                          text="Bene, la rivedi più avanti ✅" if sapevo else "Tornerà domani 🔁")
-                giorni = {1: "domani", 2: "tra 3 giorni", 3: "tra una settimana", 4: "tra due settimane", 5: "tra un mese"}[box]
+                          text="Bene ✅" if sapevo else "Tornerà domani 🔁")
+                mancano = (date.fromisoformat(progressi["carte"][parti[1]]["due"]) - oggi).days
+                giorni = "domani" if mancano == 1 else f"tra {mancano} giorni"
                 tg.chiama("editMessageReplyMarkup", chat_id=tg.chat_id, message_id=cq["message"]["message_id"],
                           reply_markup={"inline_keyboard": [[{"text": ("✅ Sapevo" if sapevo else "❌ Non sapevo") +
                                                               f" · la rivedi {giorni}", "callback_data": "x"}]]})
@@ -681,8 +677,12 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 if not invia_quiz(tg, progressi, programma, oggi):
                     tg.invia("Ancora nessuna domanda: il quiz usa le lezioni già arrivate.")
             elif testo.startswith("/ripasso"):
-                if not invia_carte(tg, progressi, oggi, 10, programma):
-                    tg.invia("Nessuna flashcard da ripassare oggi ✨ Le carte tornano a 1, 3, 7, 14 e 30 giorni.")
+                if not invia_carte(tg, progressi, oggi, 10, programma, config):
+                    tg.invia("Per oggi il ripasso è finito ✨ Le carte tornano dopo "
+                             + ", ".join(map(str, INTERVALLI.values())) + " giorni. Se ne vuoi ancora: /altre")
+            elif testo.startswith("/altre"):
+                if not invia_carte(tg, progressi, oggi, 5, programma, config, facoltative=True):
+                    tg.invia("Nessuna flashcard facoltativa: le hai già viste tutte.")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
                 voti = [v["voto"] for v in fatte.values() if "voto" in v]
@@ -696,7 +696,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>{quiz}{fc}")
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
-                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n"
+                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n/altre – 5 flashcard facoltative\n"
                          "/carta domanda :: risposta – crea una tua flashcard\n"
                          "/cerca Machiavelli – in quali lezioni compare\n/bilancio – il riepilogo della settimana\n"
                          "/appunti – i tuoi appunti di oggi (o /appunti s01g1)\n"
@@ -946,7 +946,7 @@ def esegui(args, p, file_lezioni, adesso):
             progressi["ultimo_quiz"] = oggi.isoformat()
             cambiato = True
     if sera and progressi.get("ultime_carte") != oggi.isoformat():
-        invia_carte(tg, progressi, oggi, config.get("carte_ripasso", 5), programma)
+        invia_carte(tg, progressi, oggi, config.get("carte_ripasso", 10), programma, config)
         if not prova:
             progressi["ultime_carte"] = oggi.isoformat()
             cambiato = True

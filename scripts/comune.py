@@ -1,5 +1,6 @@
 """Funzioni condivise: configurazione, lezioni, data di oggi, progressi."""
 import json
+import random
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -117,13 +118,22 @@ def estrai_flashcard(corpo: str):
     return carte
 
 
-INTERVALLI = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}  # giorni prima di rivedere una carta, per scatola (Leitner)
+# giorni prima di rivedere una carta, per scatola (Leitner). Gli stessi valori sono in docs/app.js.
+INTERVALLI = {1: 1, 2: 4, 3: 10, 4: 25, 5: 60, 6: 120}
+ULTIMA_SCATOLA = max(INTERVALLI)
+
+
+def carica_essenziali():
+    """{id lezione: numeri delle 4 flashcard che entrano da sole nel ripasso}; le altre sono facoltative."""
+    p = ROOT / "dati" / "essenziali.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
 def carica_flashcard(programma=None, file_lezioni=None):
     """Tutte le flashcard (lezioni + parole del giorno) con id stabili, uguali per sito e bot."""
     programma = programma or carica_programma()
     file_lezioni = file_lezioni if file_lezioni is not None else mappa_lezioni()
+    essenziali = carica_essenziali()
     carte = []
     for l in programma["lezioni"]:
         path = file_lezioni.get(l["id"])
@@ -131,12 +141,13 @@ def carica_flashcard(programma=None, file_lezioni=None):
             continue
         _, corpo = leggi_lezione(path)
         for i, (d, r) in enumerate(estrai_flashcard(corpo), 1):
-            carte.append({"id": f"{l['id']}-{i}", "lezione": l["id"], "data": l["data"], "area": l["area"], "d": d, "r": r})
+            carte.append({"id": f"{l['id']}-{i}", "lezione": l["id"], "data": l["data"], "area": l["area"], "d": d, "r": r,
+                          "ess": i in essenziali.get(l["id"], (1, 2, 3, 4))})
     date_ = {l["id"]: l["data"] for l in programma["lezioni"]}
     for p in carica_parole().values():
         if p["id"] in date_:
             carte.append({"id": f"parola-{p['id']}", "lezione": p["id"], "data": date_[p["id"]], "area": "parole",
-                          "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"]})
+                          "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"], "ess": True})
     return carte
 
 
@@ -145,7 +156,7 @@ ID_CARTA = r"(?:parola-)?s\d\dg[1-7](?:-\d+)?|mia-[a-z0-9]{4,12}"  # carte e dom
 
 def carte_personali(progressi):
     """Le flashcard create da chi studia (dal testo sul sito o con /carta su Telegram)."""
-    return [{"id": c["id"], "lezione": c["lezione"], "data": c["data"], "area": "mie", "d": c["d"], "r": c["r"]}
+    return [{"id": c["id"], "lezione": c["lezione"], "data": c["data"], "area": "mie", "d": c["d"], "r": c["r"], "ess": True}
             for c in progressi.get("carte_mie", [])]
 
 
@@ -165,11 +176,18 @@ def domande_prima(id_lezione, domande=None):
 
 
 def aggiorna_carta(progressi, id_carta, sapevo, oggi):
-    """Leitner: se la sapevi sale di scatola, altrimenti torna alla prima."""
+    """Leitner: se la sapevi sale di scatola, altrimenti torna alla prima.
+    Ripeterla prima della scadenza (es. subito dopo averla sbagliata) non la fa salire e non conta nel bilancio."""
     carte = progressi.setdefault("carte", {})
-    box = min(carte.get(id_carta, {}).get("box", 0) + 1, 5) if sapevo else 1
-    carte[id_carta] = {"box": box, "due": (oggi + timedelta(days=INTERVALLI[box])).isoformat()}
-    conta_giorno(progressi, oggi, "c", sapevo)
+    prima = carte.get(id_carta)
+    in_anticipo = bool(prima) and prima["due"] > oggi.isoformat()
+    if in_anticipo and sapevo:
+        return prima["box"]
+    box = min((prima or {}).get("box", 0) + 1, ULTIMA_SCATOLA) if sapevo else 1
+    carte[id_carta] = {"box": box, "due": (oggi + timedelta(days=INTERVALLI[box])).isoformat(),
+                       "dal": prima.get("dal", "") if prima else oggi.isoformat()}
+    if not in_anticipo:
+        conta_giorno(progressi, oggi, "c", sapevo)
     return box
 
 
@@ -191,9 +209,34 @@ def aggiungi_appunto(progressi, id_lezione, oggi, testo=None, voce=None):
     progressi["ultimo_appunto"] = id_lezione
 
 
-def carta_dovuta(progressi, carta, oggi):
-    s = progressi.get("carte", {}).get(carta["id"])
-    return carta["data"] <= oggi.isoformat() and (not s or s["due"] <= oggi.isoformat())
+def coda_carte(progressi, tutte, oggi, nuove=8):
+    """(da ripassare oggi, facoltative mai viste). Prima le carte già viste e scadute, dalla più in ritardo;
+    poi le essenziali mai viste, dalla lezione più recente, al massimo `nuove` al giorno.
+    La stessa regola è in docs/app.js (codaCarte)."""
+    g, viste = oggi.isoformat(), progressi.get("carte", {})
+    arrivate = [c for c in tutte if c["data"] <= g]
+    scadute = sorted((c for c in arrivate if c["id"] in viste and viste[c["id"]]["due"] <= g),
+                     key=lambda c: (viste[c["id"]]["due"], viste[c["id"]]["box"], c["id"]))
+    mai = sorted((c for c in arrivate if c["id"] not in viste), key=lambda c: c["data"], reverse=True)
+    posto = max(0, nuove - sum(v.get("dal") == g for v in viste.values()))
+    return scadute + [c for c in mai if c["ess"]][:posto], [c for c in mai if not c["ess"]]
+
+
+def scegli_domande(progressi, domande, oggi, n):
+    """Le n domande del quiz, tra quelle delle lezioni già arrivate. Due terzi dei posti vanno al recupero
+    (prima le sbagliate, poi quelle rimaste senza risposta), gli altri alle nuove, poi alle più vecchie.
+    Quelle già uscite oggi solo se non c'è altro. La stessa regola è in docs/app.js (nuovoGiro)."""
+    g, stat = oggi.isoformat(), progressi.get("quiz", {})
+    gruppi = {"sbagliate": [], "senza": [], "nuove": [], "vecchie": [], "oggi": []}
+    for q in random.sample(domande, len(domande)):
+        s = stat.get(q["id"])
+        gruppi["nuove" if not s else "oggi" if s.get("ultima") == g else "sbagliate" if s.get("ultimo_esito") is False
+               else "senza" if "ultimo_esito" not in s else "vecchie"].append(q)
+    for k in ("sbagliate", "senza", "vecchie"):
+        gruppi[k].sort(key=lambda q: stat[q["id"]].get("ultima", ""))
+    recupero = gruppi["sbagliate"] + gruppi["senza"]
+    posti = -(-2 * n // 3)
+    return (recupero[:posti] + gruppi["nuove"] + recupero[posti:] + gruppi["vecchie"] + gruppi["oggi"])[:n]
 
 
 def registra_quiz(progressi, id_domanda, esatta, oggi):

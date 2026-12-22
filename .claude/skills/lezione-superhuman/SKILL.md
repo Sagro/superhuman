@@ -84,6 +84,7 @@ Per ogni lezione (tranne il quiz della domenica) aggiungi anche:
 - **4 domande a scelta multipla** in `dati/quiz.json`: `id` (`sSSgG-1`…), `lezione`, `domanda` (max 300 caratteri), `giusta` e tre `sbagliate` (max 100 caratteri ciascuna, plausibili e della stessa lunghezza circa della giusta), `spiegazione` (max 200 caratteri, aggiunge un dettaglio). Le domande richiamano le storie della lezione. Le parole del giorno generano il loro quiz da sole.
 - **4-15 eventi** in `dati/linea-tempo.json`: `anno` (negativo per a.C.), `circa` (true se approssimato), `testo` (breve, max 60 caratteri circa), `lezione`. Anche opere d'arte e libri citati, se hanno una data. I miti non datati non vanno in linea del tempo, le loro fonti sì (Esiodo, c. 700 a.C.).
 - **3-9 luoghi** in `dati/luoghi.json`: `nome`, `lat`, `lon` (decimali, verificati), `testo` (che cosa è successo lì, max 70 caratteri circa), `lezione`. Città, battaglie, musei dove si trovano le opere citate.
+- **4 flashcard essenziali** in `dati/essenziali.json`: per ogni lezione i numeri (1-8) delle carte che entrano da sole nel ripasso. Scegli i concetti e gli eventi da ricordare per anni, non gli aneddoti di contorno; le altre restano facoltative.
 - L'audio si genera da solo dal testo della lezione (`scripts/audio.py`): scrivi le date come «753 a.C.» e non usare abbreviazioni strane.
 
 ## Prima di consegnare

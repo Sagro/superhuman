@@ -133,7 +133,7 @@ def main():
     with open(SITE / "dati" / "flashcard.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         for c in flashcard:
-            w.writerow([c["d"], c["r"], f"superhuman {c['area']} {c['lezione']}"])
+            w.writerow([c["d"], c["r"], f"superhuman {c['area']} {c['lezione']}{' essenziale' if c['ess'] else ''}"])
 
     disponibili = sum(1 for v in indice if v["file"])
     print(f"Sito in {SITE}: {disponibili}/{len(indice)} lezioni, {len(flashcard)} flashcard, {len(parole)} parole")
