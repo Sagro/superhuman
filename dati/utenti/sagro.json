@@ -496,5 +496,15 @@
   "s02g6-2": 1
  },
  "ultimo_bilancio": "2026-12-20",
- "verifiche": []
+ "verifiche": [],
+ "richiami": {
+  "s02g6": {
+   "data": "2026-12-27"
+  }
+ },
+ "richiamo_aperto": {
+  "id": "s02g6",
+  "data": "2026-12-27"
+ },
+ "ultimo_richiamo": "2026-12-27"
 }
