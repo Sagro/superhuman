@@ -148,7 +148,29 @@ def prova_collegamenti():
     assert all(per_settimana.get(s, 0) >= 2 for s in scritte), "servono almeno due collegamenti per settimana"
 
 
-for f in (prova_quando_ricordare, prova_richiamo, prova_dal_sito, prova_verifica, prova_collegamenti):
+def prova_parole():
+    parole, oggi = bot.carica_parole().values(), INIZIO + timedelta(days=9)
+    for p in parole:
+        assert len(p.get("frasi", [])) >= 2 and p["sinonimi"] and p["accento"], p["parola"]
+        radice = bot.senza_accenti(p["parola"].split()[0])
+        radice = radice[:max(4, len(radice) - 4)]
+        assert all(radice in bot.senza_accenti(f) for f in p["frasi"]), p["parola"]
+    p = persona({"carte": {"parola-s01g1": {"box": 3, "due": "2027-01-01"}}})
+    scrivi(p, "/parole", oggi)
+    assert "10 finora" in testi(p)[0] and "abulìa" in testi(p)[0] and "elzevìro" not in testi(p)[0]  # niente anticipazioni
+    premi(p, "p:5", oggi)
+    assert len(testi(p)) == 6 and not any("serendipità" in t for t in testi(p)[1:])  # prima quelle mai ripassate
+    premi(p, "c:parola-s02g1:0", oggi)
+    assert p.progressi["carte"]["parola-s02g1"]["box"] == 1
+    for comando, attesa in (("/parola Abulia", "abulìa"), ("/parola", "sibillino"), ("/parola elzeviro", "non c'è")):
+        scrivi(p, comando, oggi if comando != "/parola" else INIZIO + timedelta(days=16))
+        assert attesa in bot.senza_accenti(testi(p)[-1]) or attesa in testi(p)[-1], (comando, testi(p)[-1])
+    p = persona({})
+    scrivi(p, "/parole", INIZIO + timedelta(days=181))  # anche con tutte le parole i messaggi restano nei limiti
+    assert sum(t.count("•") for t in testi(p)) == len(parole)
+
+
+for f in (prova_parole, prova_quando_ricordare, prova_richiamo, prova_dal_sito, prova_verifica, prova_collegamenti):
     f()
 for comando in ("/ricordi", "/verifica", "/bilancio", "/aiuto", "/stato", "/ripasso"):
     p = persona({"lezioni": {"s02g1": {"fatta": "2026-12-27"}}, "richiami": {"s01g1": {"data": "2026-12-26", "n": 2}}})

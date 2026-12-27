@@ -114,7 +114,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .cache/audio
-          key: audio-${{ steps.oggi.outputs.giorno }}-${{ hashFiles('lezioni/**/*.md', 'scripts/audio.py', 'config.json') }}
+          key: audio-${{ steps.oggi.outputs.giorno }}-${{ hashFiles('lezioni/**/*.md', 'scripts/audio.py', 'config.json', 'dati/parole.json') }}
           restore-keys: audio-
       - run: python scripts/build_site.py
       - uses: actions/configure-pages@v6

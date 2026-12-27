@@ -76,7 +76,7 @@ Stesso tono, niente emoji. 15 domande sulla settimana + 5 di collegamento o di r
 ## La parola del giorno
 Ogni giorno ha anche una parola, in `dati/parole.json` (una voce per id `sSSgG`, indipendente dal tema della lezione). Quando generi una nuova settimana di lezioni, aggiungi anche le sue 7 parole.
 - Scegli parole poco comuni ma utili in una conversazione colta (icastico, sibillino, iattura), non tecnicismi o arcaismi inservibili. Niente doppioni: controlla quelle già presenti.
-- Campi: `id`, `parola`, `accento` (con l'accento tonico segnato: «pleonàstico»), `tipo`, `significato` (una frase), `etimologia` (vera e verificata; se incerta, dillo), `esempio` (una frase d'uso quotidiano), `curiosita` (un aneddoto o una storia della parola), `sinonimi`.
+- Campi: `id`, `parola`, `accento` (con l'accento tonico segnato: «pleonàstico»), `tipo`, `significato` (una frase), `etimologia` (vera e verificata; se incerta, dillo), `esempio` (una frase d'uso quotidiano, letta anche nell'audio della pronuncia), `frasi` (altre due, in situazioni diverse, con la parola o una sua forma), `curiosita` (un aneddoto o una storia della parola), `sinonimi`.
 - Usa le virgolette basse « » dentro i testi, così il JSON resta valido; il corsivo si scrive `*così*`.
 
 ## Quiz e linea del tempo

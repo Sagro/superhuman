@@ -116,7 +116,13 @@ input[type=search] { width: 100%; padding: 11px 14px; border-radius: 10px; borde
 .parola summary { cursor: pointer; list-style: none; }
 .parola summary::-webkit-details-marker { display: none; }
 .parola[open] .def { display: none; }
-#risultati > .parola { margin-bottom: 10px; }
+#risultati .parola { margin-bottom: 10px; }
+.parola .testa-parola { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.parola ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.55; }
+.parola li { margin-bottom: 6px; font-style: italic; }
+.ascolta { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-size: 19px; cursor: pointer; }
+.ascolta.on { background: var(--accent); }
+.livello { font-family: var(--sans); font-size: 12px; color: var(--muted); }
 
 /* audio */
 .audio audio { display: block; width: 100%; height: 40px; margin-top: 6px; }

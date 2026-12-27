@@ -19,6 +19,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 
@@ -203,7 +204,7 @@ class Telegram:
             ERRORI.append(f"sendPhoto {url[:80]}: {r.get('description')}")
             self.invia(f'🖼️ <a href="{html.escape(url)}">Immagine</a>: {didascalia}')
 
-    def audio(self, url, titolo):
+    def audio(self, url, titolo, didascalia="🎧 La lezione da ascoltare", autore="Superhuman"):
         """Manda la versione audio se è già pubblicata sul sito; altrimenti la salta in silenzio."""
         if self.prova:
             print("=" * 60, f"\n[AUDIO] {url}")
@@ -214,8 +215,8 @@ class Telegram:
                     return
         except (urllib.error.URLError, OSError, ValueError):
             return
-        r = self.chiama("sendAudio", chat_id=self.chat_id, audio=url, title=titolo, performer="Superhuman",
-                        caption="🎧 La lezione da ascoltare")
+        r = self.chiama("sendAudio", chat_id=self.chat_id, audio=url, title=titolo, performer=autore,
+                        caption=didascalia, parse_mode="HTML")
         if not r.get("ok"):
             ERRORI.append(f"sendAudio {url[-30:]}: {r.get('description')}")
 
@@ -247,23 +248,73 @@ class Telegram:
         return r
 
 
-def testo_parola(p):
-    righe = [f"🔤 <b>La parola del giorno</b>\n\n<b>{html.escape(p['accento'])}</b> <i>({html.escape(p['tipo'])})</i>",
+def testo_parola(p, titolo="La parola del giorno"):
+    frasi = "\n".join(f"• <i>{inline(f)}</i>" for f in [p["esempio"], *p.get("frasi", [])])
+    righe = [f"🔤 <b>{titolo}</b>\n\n<b>{html.escape(p['accento'])}</b> <i>({html.escape(p['tipo'])})</i>",
              inline(p["significato"]),
              f"<b>Da dove viene.</b> {inline(p['etimologia'])}",
-             f"<b>Esempio.</b> <i>{inline(p['esempio'])}</i>"]
+             f"<b>Come si usa</b>\n{frasi}"]
     if p.get("curiosita"):
         righe.append(f"<b>Curiosità.</b> {inline(p['curiosita'])}")
     if p.get("sinonimi"):
-        righe.append(f"<b>Simili:</b> {inline(p['sinonimi'])}")
+        righe.append(f"<b>Sinonimi:</b> {inline(p['sinonimi'])}")
     return "\n\n".join(righe)
 
 
-def invia_parola(tg, id_giorno):
+def invia_parola(tg, id_giorno, config, titolo="La parola del giorno"):
     p = carica_parole().get(id_giorno)
     if p:
-        tg.invia(testo_parola(p))
+        tg.invia(testo_parola(p, titolo),
+                 markup={"inline_keyboard": riga_sito(link_pagina(config, f"parole/{id_giorno}"), "🔤 Scheda sul sito")})
+        url = config.get("url_dashboard", "").rstrip("/")
+        if url:
+            tg.audio(f"{url}/audio/parole/{id_giorno}.mp3?v={audio.VERSIONE}", p["parola"],
+                     f"🔊 Come si pronuncia <b>{html.escape(p['accento'])}</b>", "Pronuncia")
     return bool(p)
+
+
+def senza_accenti(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower().strip()) if not unicodedata.combining(c))
+
+
+def parole_arrivate(programma, oggi):
+    date_ = {l["id"]: l["data"] for l in programma["lezioni"]}
+    return [p for p in carica_parole().values() if date_.get(p["id"], "9999") <= oggi.isoformat()]
+
+
+def elenco_parole(tg, config, programma, oggi):
+    """Tutte le parole arrivate finora, per settimana, con il significato in breve e il link alla scheda."""
+    arrivate = parole_arrivate(programma, oggi)
+    if not arrivate:
+        tg.invia("Le parole compaiono qui dal loro giorno: la prima arriva con la prima lezione.")
+        return
+    settimane = {}
+    for p in arrivate:
+        nome, link = f"<b>{html.escape(p['accento'])}</b>", link_pagina(config, f"parole/{p['id']}")
+        settimane.setdefault(int(p["id"][1:3]), []).append(
+            "• " + (f'<a href="{link}">{nome}</a>' if link else nome) + f": {inline(accorcia(p['significato'], 90))}")
+    blocchi = [f"🔤 <b>Le tue parole</b>: {len(arrivate)} finora. Per una scheda intera scrivi ad esempio "
+               f"<code>/parola {html.escape(arrivate[-1]['parola'])}</code>."]
+    blocchi += [f"<b>Settimana {s}</b>\n" + "\n".join(righe) for s, righe in sorted(settimane.items(), reverse=True)]
+    messaggi = dividi(blocchi)
+    for i, m in enumerate(messaggi):
+        ultimo = i == len(messaggi) - 1
+        tg.invia(m, markup={"inline_keyboard": [[{"text": "🃏 Ripassane 5 adesso", "callback_data": "p:5"}]]
+                            + riga_sito(link_pagina(config, "parole"), "🌐 Tutte le schede sul sito")} if ultimo else None)
+
+
+def ripassa_parole(tg, progressi, programma, oggi, n=5):
+    """Le parole che si conoscono meno: prima mai ripassate, poi dalla scatola più bassa. Non aspetta la scadenza.
+    La stessa regola è in docs/app.js (codaParole)."""
+    carte = progressi.get("carte", {})
+    scelte = sorted(random.sample(a := parole_arrivate(programma, oggi), len(a)),
+                    key=lambda p: carte.get(f"parola-{p['id']}", {}).get("box", 0))[:n]
+    for p in scelte:
+        tg.invia(f"🔤 Che cosa significa <b>{html.escape(p['accento'])}</b>?\n\n→ <tg-spoiler>{inline(p['significato'])}\n"
+                 f"{inline(p['esempio'])}</tg-spoiler>", markup={"inline_keyboard": [[
+                     {"text": "❌ Non la sapevo", "callback_data": f"c:parola-{p['id']}:0"},
+                     {"text": "✅ La sapevo", "callback_data": f"c:parola-{p['id']}:1"}]]})
+    return len(scelte)
 
 
 # ---------- Quiz serale ----------
@@ -774,7 +825,7 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni, parola=False,
     path = file_lezioni.get(id_lezione)
     if not path:
         if parola:
-            invia_parola(tg, id_lezione)
+            invia_parola(tg, id_lezione, config)
         titolo = info["titolo"] if info else id_lezione
         tg.invia(f"⚠️ <b>Lezioni finite!</b>\nOggi toccherebbe «{html.escape(titolo)}» ({id_lezione}), "
                  "ma il file non esiste ancora.\nGenerane altre con Claude, oppure usa PROMPT-LEZIONE.md "
@@ -786,7 +837,7 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni, parola=False,
     ripasso = info["area"] == "ripasso"
     inizio = copertina(tg, id_lezione, info, programma["aree"][info["area"]], corpo, link, fissa)
     if parola:
-        invia_parola(tg, id_lezione)
+        invia_parola(tg, id_lezione, config)
     if progressi is not None:
         invia_domande_prima(tg, progressi, id_lezione)
     if url:  # la domenica è il podcast di ripasso della settimana
@@ -827,6 +878,10 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 tg.chiama("editMessageReplyMarkup", chat_id=tg.chat_id, message_id=cq["message"]["message_id"],
                           reply_markup={"inline_keyboard": [[{"text": ("✅ Sapevo" if sapevo else "❌ Non sapevo") +
                                                               f" · la rivedi {giorni}", "callback_data": "x"}]]})
+                return
+            if parti[0] == "p":  # ripasso delle parole
+                tg.chiama("answerCallbackQuery", callback_query_id=cq["id"])
+                ripassa_parole(tg, progressi, programma, oggi)
                 return
             if parti[0] == "m" and len(parti) == 2:  # richiamo: mostra i punti chiave
                 tg.chiama("answerCallbackQuery", callback_query_id=cq["id"])
@@ -897,11 +952,15 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                     invia_lezione(tg, parti[1], config, programma, file_lezioni)
                 else:
                     tg.invia("Scrivi ad esempio: /lezione s01g1 (settimana 01, giorno 1 = lunedì)")
+            elif testo.startswith("/parole"):
+                elenco_parole(tg, config, programma, oggi)
             elif testo.startswith("/parola"):
-                parti = testo.split()
-                id_p = parti[1] if len(parti) == 2 else id_del_giorno(oggi, config["data_inizio"])
-                if not (id_p and invia_parola(tg, id_p)):
-                    tg.invia("Nessuna parola per quel giorno. Prova con /parola oppure /parola s01g1.")
+                chiesta = testo[len("/parola"):].strip()
+                id_p = id_del_giorno(oggi, config["data_inizio"]) if not chiesta else chiesta if re.fullmatch(
+                    r"s\d\dg[1-7]", chiesta) else next((p["id"] for p in parole_arrivate(programma, oggi)
+                                                      if senza_accenti(p["parola"]) == senza_accenti(chiesta)), None)
+                if not (id_p and invia_parola(tg, id_p, config, "La parola del giorno" if not chiesta else "Scheda")):
+                    tg.invia("Questa parola non c'è tra quelle arrivate finora: /parole le elenca tutte.")
             elif testo.startswith("/quiz"):
                 if not invia_quiz(tg, progressi, programma, oggi):
                     tg.invia("Ancora nessuna domanda: il quiz usa le lezioni già arrivate.")
@@ -943,7 +1002,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                 tg.invia(f"📊 Lezioni fatte: <b>{len(fatte)}</b>\nVoto medio: <b>{media}</b>{quiz}{fc}")
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
-                         "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n/altre – 5 flashcard facoltative\n"
+                         "/parola – la parola del giorno (o /parola serendipità)\n/parole – tutte le parole arrivate finora, da ripassare\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n/altre – 5 flashcard facoltative\n"
                          "/ricordi – tre cose che ricordi dell'ultima lezione fatta\n/verifica – la verifica dei 30 giorni\n"
                          "/carta domanda :: risposta – crea una tua flashcard\n"
                          "/cerca Machiavelli – in quali lezioni compare\n/bilancio – il riepilogo della settimana\n"

@@ -139,7 +139,7 @@ def leggi_ad_alta_voce(edge, voce, velocita, testo_file, mp3):
     """Una chiamata a edge-tts, con altri due tentativi: su centinaia di pezzi qualcuno può fallire."""
     for tentativo in range(3):
         try:
-            subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(testo_file), "--write-media", str(mp3)],
+            subprocess.run([edge, "--voice", voce, f"--rate={velocita}", "-f", str(testo_file), "--write-media", str(mp3)],
                            check=True, timeout=600, capture_output=True)
             return
         except subprocess.SubprocessError:
@@ -189,7 +189,7 @@ def sintetizza(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
     """edge-tts produce un mp3 a 48 kbps; ffmpeg lo ricomprime. Restituisce un messaggio d'errore o None."""
     grezzo = cache.with_suffix(".grezzo.mp3")
     try:
-        subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(testo_file),
+        subprocess.run([edge, "--voice", voce, f"--rate={velocita}", "-f", str(testo_file),
                         "--write-media", str(grezzo)], check=True, timeout=900, capture_output=True)
         if ffmpeg:
             subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(grezzo), *QUALITA, str(cache)],
@@ -262,6 +262,41 @@ def genera(dest, ids=None):
                 f.unlink()
     print(f"Audio: {len(pronti)}/{len(scelte)} lezioni")
     return pronti
+
+
+def genera_parole(dest):
+    """La pronuncia delle parole del giorno: la parola due volte, poi la frase d'esempio, un po' più lente delle lezioni.
+    Si legge la forma con l'accento segnato («abulìa»), così la voce non sbaglia. Restituisce {id: "audio/parole/<id>.mp3"}."""
+    edge, ffmpeg = shutil.which("edge-tts"), shutil.which("ffmpeg")
+    if not (edge and ffmpeg):
+        return {}
+    voce, cartella = carica_config().get("voce_audio", "it-IT-IsabellaNeural"), CACHE / "parole"
+    dest.mkdir(parents=True, exist_ok=True)
+    cartella.mkdir(parents=True, exist_ok=True)
+
+    def una(p):
+        testo = f"{p['accento']}.\n[[p=0.8]]\n{p['accento']}.\n[[p=0.9]]\n{pulisci(p['esempio'])}"
+        cache = cartella / f"{p['id']}-{hashlib.sha1(f'{voce}{QUALITA}{testo}'.encode()).hexdigest()[:12]}.mp3"
+        if not cache.exists():
+            copione = cartella / f"{p['id']}.txt"
+            copione.write_text(testo, encoding="utf-8")
+            errore = sintetizza_podcast(edge, ffmpeg, voce, copione, cache, "-10%")
+            copione.unlink()
+            if errore:
+                print(f"Avviso: pronuncia di {p['parola']} non generata: {errore}")
+                return p["id"], None
+        shutil.copy(cache, dest / f"{p['id']}.mp3")
+        return p["id"], cache
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        esiti = dict(pool.map(una, carica_parole().values()))
+    in_uso = {c.name for c in esiti.values() if c}
+    for f in cartella.glob("*.mp3"):  # via le versioni vecchie, ma non se la nuova non è riuscita
+        if f.name not in in_uso and esiti.get(f.name.split("-")[0]):
+            f.unlink()
+    pronte = {i: f"audio/parole/{i}.mp3" for i, c in esiti.items() if c}
+    print(f"Pronuncia: {len(pronte)}/{len(esiti)} parole")
+    return pronte
 
 
 # ---------- prova delle voci: lo stesso brano letto in modi diversi, da confrontare ----------

@@ -98,7 +98,8 @@ def main():
         indice.append(voce)
 
     date = {l["id"]: l["data"] for l in programma["lezioni"]}
-    parole = [dict(p, data=date[p["id"]]) for p in carica_parole().values() if p["id"] in date]
+    pronunce = audio.genera_parole(SITE / "audio" / "parole")
+    parole = [dict(p, data=date[p["id"]], audio=pronunce.get(p["id"])) for p in carica_parole().values() if p["id"] in date]
     flashcard = carica_flashcard(programma, file_lezioni)  # stessi id usati dal bot
     quiz = [dict(q, data=date[q["lezione"]]) for q in carica_quiz() if q["lezione"] in date]
 

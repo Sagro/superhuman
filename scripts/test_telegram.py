@@ -32,7 +32,7 @@ class Finto(bot.Telegram):
         self.chiamate.append((metodo, params))
         return {"ok": True, "result": {"message_id": len(self.chiamate), "poll": {"id": str(len(self.chiamate))}}}
 
-    def audio(self, url, titolo):
+    def audio(self, url, titolo, didascalia="", autore=""):
         self.chiama("sendAudio", audio=url)
 
 

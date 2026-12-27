@@ -200,13 +200,25 @@ function boxAppunti(l) {
 }
 
 // ---------- parola del giorno ----------
-function boxParola(p, aperta = true) {
+const ascolta = p => p.audio ? `<button class="ascolta" data-ascolta="${esc(p.audio)}" aria-label="Ascolta la pronuncia di ${esc(p.parola)}">🔊</button>` : "";
+let voceParola = null;   // un solo audio alla volta
+function suona(bottone) {
+  const stessa = voceParola && voceParola.bottone === bottone && !voceParola.a.paused;
+  if (voceParola) { voceParola.a.pause(); voceParola.bottone.classList.remove("on"); }
+  if (stessa) return;
+  const a = new Audio(bottone.dataset.ascolta), fine = () => bottone.classList.remove("on");
+  voceParola = { a, bottone };
+  bottone.classList.add("on");
+  a.onended = a.onerror = fine;
+  a.play().catch(fine);
+}
+function boxParola(p, aperta = true, etichetta = "🔤 Parola del giorno") {
   const corpo = `<p>${inline(p.significato)}</p>
     <p><b>Da dove viene.</b> ${inline(p.etimologia)}</p>
-    <p><b>Esempio.</b> <i>${inline(p.esempio)}</i></p>
+    <p><b>Come si usa</b></p><ul>${[p.esempio, ...(p.frasi || [])].map(f => `<li>${inline(f)}</li>`).join("")}</ul>
     ${p.curiosita ? `<p><b>Curiosità.</b> ${inline(p.curiosita)}</p>` : ""}
-    ${p.sinonimi ? `<p class="muted"><b>Simili:</b> ${inline(p.sinonimi)}</p>` : ""}`;
-  const testa = `<span class="lbl">🔤 Parola del giorno</span><span class="w">${esc(p.accento)}</span> <span class="muted">${esc(p.tipo)}</span>`;
+    ${p.sinonimi ? `<p class="muted"><b>Sinonimi:</b> ${inline(p.sinonimi)}</p>` : ""}`;
+  const testa = `<div class="testa-parola"><div><span class="lbl">${etichetta}</span><span class="w">${esc(p.accento)}</span> <span class="muted">${esc(p.tipo)}</span></div>${ascolta(p)}</div>`;
   return aperta ? `<div class="card parola">${testa}${corpo}</div>`
     : `<details class="card parola"><summary>${testa}<span class="def">${inline(p.significato)}</span></summary>${corpo}</details>`;
 }
@@ -385,17 +397,9 @@ function vistaCalendario() {
 
 async function vistaArchivio() {
   if (!S.ricerca) S.ricerca = await (await fetch("dati/ricerca.json")).json();
-  const aree = ["tutte", ...Object.keys(S.aree), "parole"];
+  const aree = ["tutte", ...Object.keys(S.aree)];
   const q = S.cerca.trim().toLowerCase();
-  const filtri = `<div class="filters">${aree.map(a => `<button data-area="${a}" class="${S.filtro === a ? "on" : ""}">${a === "tutte" ? "Tutte" : a === "parole" ? "🔤 Parole" : esc(S.aree[a])}</button>`).join("")}</div>`;
-  if (S.filtro === "parole") {
-    const parole = Object.values(S.parole).filter(p => p.data <= OGGI)
-      .filter(p => !q || (p.parola + " " + p.significato).toLowerCase().includes(q))
-      .sort((a, b) => b.data.localeCompare(a.data));
-    return `<h1>Archivio</h1>
-      <input type="search" id="cerca" placeholder="Cerca una parola…" value="${esc(S.cerca)}">${filtri}
-      <div id="risultati">${parole.map(p => boxParola(p, false)).join("") || `<p class="muted">Nessuna parola ancora: compaiono qui dal loro giorno.</p>`}</div>`;
-  }
+  const filtri = `<div class="filters">${aree.map(a => `<button data-area="${a}" class="${S.filtro === a ? "on" : ""}">${a === "tutte" ? "Tutte" : esc(S.aree[a])}</button>`).join("")}</div>`;
   const lista = S.lezioni.filter(l => l.file && (l.data <= OGGI || S.prog[l.id]))
     .filter(l => S.filtro === "tutte" || l.area === S.filtro)
     .filter(l => !q || l.titolo.toLowerCase().includes(q) || (S.ricerca[l.id] || "").includes(q))
@@ -404,6 +408,80 @@ async function vistaArchivio() {
     <input type="search" id="cerca" placeholder="Cerca (es. Annibale, contrappasso…)" value="${esc(S.cerca)}">
     ${filtri}
     <div class="card list" id="risultati">${lista.map(voceLista).join("") || `<p class="muted">Nessuna lezione trovata. Le lezioni compaiono qui dal loro giorno; quelle future sono nel Calendario.</p>`}</div>`;
+}
+
+// ---------- parole: tutte quelle arrivate finora, con scheda, pronuncia e ripasso ----------
+const paroleArrivate = () => Object.values(S.parole).filter(p => p.data <= OGGI).sort((a, b) => b.data.localeCompare(a.data));
+const senzaAccenti = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const LIVELLI = { tutte: "Tutte", nuove: "Mai ripassate", deboli: "Da rinforzare", imparate: "Imparate" };
+const livello = box => !box ? "nuove" : box >= 4 ? "imparate" : "deboli";
+let filtroParole = "tutte", cercaParole = "";
+function risultatiParole() {
+  const { carte } = statoRipasso(), q = senzaAccenti(cercaParole.trim());
+  const liv = p => livello(carte["parola-" + p.id]?.box);
+  const lista = paroleArrivate().filter(p => (filtroParole === "tutte" || liv(p) === filtroParole)
+    && (!q || senzaAccenti([p.parola, p.significato, p.sinonimi].join(" ")).includes(q)));
+  if (!lista.length) return `<p class="muted">Nessuna parola qui.</p>`;
+  let html = "", sett = 0;
+  for (const p of lista) {
+    const s = +p.id.slice(1, 3);
+    if (s !== sett) html += `<h2 class="sec">Settimana ${sett = s}</h2>`;
+    html += boxParola(p, false, { nuove: "mai ripassata", deboli: "da rinforzare", imparate: "✓ imparata" }[liv(p)]);
+  }
+  return html;
+}
+function vistaParole(arg) {
+  if (arg === "ripasso") return vistaRipassoParole();
+  const tutte = paroleArrivate();
+  if (arg) return vistaScheda(arg, tutte);
+  if (!tutte.length) return `<h1>Parole</h1><p class="muted">Le parole compaiono qui dal loro giorno: la prima arriva con la prima lezione.</p>`;
+  const { carte } = statoRipasso(), conta = { tutte: tutte.length, nuove: 0, deboli: 0, imparate: 0 };
+  for (const p of tutte) conta[livello(carte["parola-" + p.id]?.box)]++;
+  return `<h1>Parole</h1><p class="muted">${tutte.length} parole finora, ${conta.imparate} imparate. Tocca una scheda per aprirla, 🔊 per sentire come si dice.</p>
+    <div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn" data-ripassa-parole="significato">🃏 Ripassa 10 parole</button>
+      <button class="btn ghost" data-ripassa-parole="parola">🎯 Trova la parola</button></div>
+    <input type="search" id="cerca-parole" placeholder="Cerca una parola, un significato, un sinonimo…" value="${esc(cercaParole)}">
+    <div class="filters">${Object.entries(LIVELLI).map(([k, v]) => `<button data-livello="${k}" class="${filtroParole === k ? "on" : ""}">${v} ${conta[k]}</button>`).join("")}</div>
+    <div id="risultati">${risultatiParole()}</div>`;
+}
+function vistaScheda(id, tutte) {   // una parola per pagina, come le lezioni
+  const i = tutte.findIndex(p => p.id === id), l = S.lezioni.find(x => x.id === id);
+  if (i < 0) return `<h1>Parole</h1><p>Questa parola non è ancora arrivata.</p><a class="btn" href="#/parole">Tutte le parole</a>`;
+  const prev = tutte[i + 1], next = tutte[i - 1];
+  return `<p><a href="#/parole">← Tutte le parole</a></p>${boxParola(tutte[i], true, dataIt(tutte[i].data))}
+    ${l ? `<p class="muted center" style="font-size:14px">Arrivata con la lezione <a href="#/lezione/${id}">${esc(l.titolo)}</a></p>` : ""}
+    <div class="lessonbar">${prev ? `<a class="btn ghost" href="#/parole/${prev.id}">← ${esc(prev.parola)}</a>` : "<span></span>"}
+      ${next ? `<a class="btn ghost" href="#/parole/${next.id}">${esc(next.parola)} →</a>` : "<span></span>"}</div>`;
+}
+let giroParole = null;   // { verso: "significato"|"parola", coda, tot, sapute, mostra }
+function codaParole(n = 10) {   // stessa regola del bot (ripassa_parole): prima mai ripassate, poi dalla scatola più bassa
+  const { carte } = statoRipasso(), box = p => carte["parola-" + p.id]?.box || 0;
+  return paroleArrivate().sort(() => Math.random() - 0.5).sort((a, b) => box(a) - box(b)).slice(0, n);
+}
+function nuovoGiroParole(verso) { const coda = codaParole(); giroParole = { verso, coda, tot: coda.length, sapute: 0, viste: new Set(), mostra: false }; }
+function vistaRipassoParole() {
+  if (!giroParole) nuovoGiroParole("significato");
+  const g = giroParole, p = g.coda[0], testa = `<p><a href="#/parole">← Tutte le parole</a></p><h1>${g.verso === "parola" ? "🎯 Trova la parola" : "🃏 Ripassa le parole"}</h1>`;
+  if (!p) {
+    inviaRipasso();
+    return `${testa}<div class="card flash"><div class="q">${g.sapute} su ${g.tot} al primo colpo</div>
+      <p class="muted">Quelle sbagliate tornano da domani anche nel ripasso di ogni giorno, qui e su Telegram.</p>
+      <button class="btn" data-ripassa-parole="${g.verso}">Altre 10</button></div>${boxSincro()}`;
+  }
+  const domanda = g.verso === "parola" ? `<div class="q" style="font-size:19px">${inline(p.significato)}</div><p class="muted">${esc(p.tipo)}, comincia con «${esc(p.parola[0])}»</p>`
+    : `<div class="q">${esc(p.accento)}</div>`;
+  return `${testa}<p class="muted">${g.coda.length} ${g.coda.length === 1 ? "parola" : "parole"} da fare</p>
+    ${g.mostra ? boxParola(p, true, g.verso === "parola" ? "La parola era" : "Il significato") : `<div class="card flash">${domanda}</div>`}
+    ${g.mostra ? `<div class="answers"><button class="btn no" data-parola-esito="0">Non la sapevo</button><button class="btn yes" data-parola-esito="1">La sapevo</button></div>`
+      : `<button class="btn" style="width:100%" data-parola-mostra>Mostra la risposta</button>`}${boxSincro()}`;
+}
+function rispondiParola(sapevo) {
+  const g = giroParole, p = g.coda.shift();
+  registraRip("c", "parola-" + p.id, sapevo);
+  if (sapevo && !g.viste.has(p.id)) g.sapute++;
+  g.viste.add(p.id);
+  if (!sapevo) g.coda.push(p);   // si ripete in fondo al giro
+  g.mostra = false;
 }
 
 // ---------- linea del tempo ----------
@@ -583,7 +661,7 @@ async function inviaRipasso() {
     } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); invioRip = "token-errato"; }
     else invioRip = `errore ${r.status}`;
   } catch { invioRip = "rete"; }
-  if (/^#\/(ripasso|quiz|verifica|richiamo)/.test(location.hash)) render();
+  if (/^#\/(ripasso|quiz|verifica|richiamo|parole\/ripasso)/.test(location.hash)) render();
 }
 function boxSincro() {
   const loc = ripLocale(), nonInviate = loc.filter(r => !r.lotto).length, inAttesa = loc.filter(r => r.lotto).length;
@@ -793,7 +871,7 @@ async function render() {
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : ["quiz", "verifica", "richiamo"].includes(vista) ? "ripasso" : vista)));
   const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, quiz: vistaQuiz, verifica: vistaVerifica, tempo: vistaTempo, mappa: vistaMappa };
   try {
-    $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : vista === "richiamo" ? await vistaRichiamo(arg) : await (viste[vista] || vistaOggi)();
+    $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : vista === "richiamo" ? await vistaRichiamo(arg) : vista === "parole" ? vistaParole(arg) : await (viste[vista] || vistaOggi)();
     if (vista === "mappa") disegnaMappa();
   } catch (e) {
     $app.innerHTML = `<p class="muted">Errore nel caricamento: ${esc(e.message)}</p>`;
@@ -805,6 +883,11 @@ async function render() {
 $app.addEventListener("click", e => {
   const t = e.target;
   if (t.classList.contains("spoiler")) { t.classList.toggle("open"); return; }
+  if (t.dataset.ascolta) { e.preventDefault(); suona(t); return; }   // dentro una scheda chiusa: suona senza aprirla
+  if (t.dataset.livello) { filtroParole = t.dataset.livello; render(); }
+  if (t.dataset.ripassaParole) { nuovoGiroParole(t.dataset.ripassaParole); if (location.hash === "#/parole/ripasso") render(); else location.hash = "#/parole/ripasso"; }
+  if (t.hasAttribute("data-parola-mostra")) { giroParole.mostra = true; render(); }
+  if (t.dataset.parolaEsito) { rispondiParola(t.dataset.parolaEsito === "1"); render(); }
   if (t.dataset.area) { S.filtro = t.dataset.area; render(); }
   if (t.dataset.tempo) { S.filtroTempo = t.dataset.tempo; render(); }
   if (t.dataset.segna) { const [id, v] = t.dataset.segna.split(":"); segna(id, v ? +v : 0); }
@@ -840,12 +923,13 @@ $app.addEventListener("click", e => {
 });
 $app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("spoiler")) e.target.classList.toggle("open"); });
 $app.addEventListener("input", async e => {
+  if (e.target.id === "cerca-parole") { cercaParole = e.target.value; document.getElementById("risultati").innerHTML = risultatiParole(); return; }
   if (e.target.id !== "cerca") return;
   S.cerca = e.target.value;
   const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
   document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
 });
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; avvisoAppunto = ""; if (location.hash !== "#/quiz") giro = null; sceltaVerifica = ricordo = null; inviaRipasso(); render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; avvisoAppunto = ""; if (location.hash !== "#/quiz") giro = null; sceltaVerifica = ricordo = null; if (location.hash !== "#/parole/ripasso") giroParole = null; voceParola?.a.pause(); inviaRipasso(); render(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) inviaRipasso(); });   // app chiusa a metà ripasso
 
 // sito installabile e leggibile senza rete: le lezioni di ieri, oggi e dei prossimi 7 giorni restano sul telefono
