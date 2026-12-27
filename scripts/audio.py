@@ -3,8 +3,8 @@
 Genera _site/audio/<id>.mp3 per tutte le lezioni scritte. La domenica (sSSg7) non legge il quiz:
 è il podcast di ripasso della settimana, con il riassunto di ogni lezione, due domande per lezione
 (con qualche secondo di silenzio per rispondere) e le parole della settimana.
-Per non appesantire il sito, l'audio è ricompresso con ffmpeg in mp3 mono a 24 kbps:
-per una voce è più che sufficiente, e una lezione pesa circa 3 MB.
+Per non appesantire il sito, l'audio è ricompresso con ffmpeg in mp3 mono a 40 kbps:
+per una voce è più che sufficiente, e una lezione pesa 4-5 MB.
 I file già generati si riusano dalla cartella .cache/audio (salvata da actions/cache):
 si rigenera solo l'audio delle lezioni nuove o modificate, o se cambia la voce.
 Prova in locale:  python scripts/audio.py s01g1   (scrive il testo letto in _site/audio/s01g1.txt)
@@ -14,13 +14,22 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from comune import ROOT, carica_config, carica_parole, carica_programma, estrai_flashcard, leggi_lezione, mappa_lezioni
 
 CACHE = ROOT / ".cache" / "audio"
-# volume normalizzato (-14 LUFS, come i podcast più "forti") e alzato di un altro 10%, poi mono, 24 kHz, 24 kbps
-QUALITA = ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.1", "-ac", "1", "-ar", "24000", "-b:a", "24k"]
+# Voce forte anche dall'altoparlante del telefono (27/12): i picchi erano già al massimo, quindi non basta alzare il
+# volume. Si tolgono i bassi che il telefono non riproduce, si rinforza la fascia della voce (3 kHz), si comprime la
+# differenza tra parti forti e deboli e solo dopo si alza, con un limitatore contro la distorsione. Circa -11 LUFS.
+# 40 kbps: a 24 la ricompressione faceva superare il massimo ai picchi.
+QUALITA = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11,highpass=f=130,equalizer=f=300:t=q:w=1:g=-3,"
+           "equalizer=f=2800:t=q:w=0.7:g=5,acompressor=threshold=-26dB:ratio=5:attack=1:release=80:knee=6,"
+           "volume=21dB,alimiter=limit=0.8:attack=2:release=50:level=false:latency=1",
+           "-ac", "1", "-ar", "24000", "-b:a", "40k"]
+# in coda all'indirizzo degli mp3: Telegram riusa il file già scaricato se l'indirizzo non cambia
+VERSIONE = hashlib.sha1(str(QUALITA).encode()).hexdigest()[:6]
 SALTA = ("Riepilogo visivo", "Flashcard", "Esercizio", "Per approfondire")
 SOSTITUZIONI = [(r"\ba\.C\.", "avanti Cristo"), (r"\bd\.C\.", "dopo Cristo"), (r"\bca\.", "circa"),
                 (r"«|»|\"", ""), (r"\s+—\s+|\s+–\s+", ", ")]
@@ -126,6 +135,19 @@ def testo_podcast(settimana, programma, file_lezioni):
     return "\n\n".join(parti)
 
 
+def leggi_ad_alta_voce(edge, voce, velocita, testo_file, mp3):
+    """Una chiamata a edge-tts, con altri due tentativi: su centinaia di pezzi qualcuno può fallire."""
+    for tentativo in range(3):
+        try:
+            subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(testo_file), "--write-media", str(mp3)],
+                           check=True, timeout=600, capture_output=True)
+            return
+        except subprocess.SubprocessError:
+            if tentativo == 2:
+                raise
+            time.sleep(5 * (tentativo + 1))
+
+
 def sintetizza_podcast(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
     """Sintetizza i pezzi di testo uno per uno e li unisce con i silenzi indicati da [[p=secondi]]."""
     if not ffmpeg:
@@ -148,8 +170,7 @@ def sintetizza_podcast(edge, ffmpeg, voce, testo_file, cache, velocita="+5%"):
                 continue
             txt, mp3, wav = tmp / f"{i}.txt", tmp / f"{i}.mp3", tmp / f"{i}.wav"
             txt.write_text(pezzo.strip(), encoding="utf-8")
-            subprocess.run([edge, "--voice", voce, "--rate", velocita, "-f", str(txt), "--write-media", str(mp3)],
-                           check=True, timeout=600, capture_output=True)
+            leggi_ad_alta_voce(edge, voce, velocita, txt, mp3)
             subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(mp3), *wav_kw, str(wav)], check=True, timeout=300)
             elenco.append(wav)
         lista = tmp / "lista.txt"
@@ -216,7 +237,7 @@ def genera(dest, ids=None):
     da_fare = [(i, t, c) for i, t, c in lavori if not c.exists() and edge]
     if da_fare:
         print(f"Audio: genero {len(da_fare)} lezioni nuove o modificate…")
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             # ogni lezione è letta a pezzi, uniti con le pause [[p=secondi]] (serve ffmpeg)
             esiti = pool.map(lambda x: (x[0], (sintetizza_podcast if ffmpeg else sintetizza)(
                 edge, ffmpeg, voce, x[1], x[2], velocita)), da_fare)

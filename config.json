@@ -10,6 +10,7 @@
   "scadenza_token_github": "",
   "voce_audio": "it-IT-IsabellaNeural",
   "velocita_audio": "+5%",
+  "capitoli_richiusi": true,
   "fuso_orario": "Europe/Rome",
   "url_dashboard": "https://sagro.github.io/superhuman",
   "repository": "Sagro/superhuman",

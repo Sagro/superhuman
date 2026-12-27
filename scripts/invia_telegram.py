@@ -22,6 +22,7 @@ import time
 import urllib.error
 import urllib.request
 
+import audio
 from comune import (ROOT, ID_CARTA, accorcia, aggiungi_carta, carte_personali, domande_prima, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
                     carica_progressi, carica_quiz, carica_stato_bot, INTERVALLI, coda_carte, scegli_domande, id_del_giorno, leggi_lezione,
                     mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot, STATO_BOT)
@@ -32,6 +33,9 @@ GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato",
 
 
 # ---------- Markdown -> HTML di Telegram ----------
+CAPITOLO = "\x01"  # segna i titoli dei capitoli tra md_a_telegram e capitoli()
+
+
 def inline(testo):
     t = html.escape(testo, quote=False)
     t = re.sub(r"\|\|(.+?)\|\|", r"<tg-spoiler>\1</tg-spoiler>", t)
@@ -62,7 +66,7 @@ def md_a_telegram(corpo, base_url=""):
                 righe_out.append(f"📚 <b>{inline(r[2:]).upper()}</b>")
             elif r.startswith("## "):
                 sezione = r[3:]
-                righe_out.append(f"<b>{inline(sezione)}</b>")
+                righe_out.append(f"{CAPITOLO}<b>{inline(sezione)}</b>")
             elif r.startswith("### "):
                 righe_out.append(f"<b><i>{inline(r[4:])}</i></b>")
             elif r.startswith("- ") and "Flashcard" in sezione and " :: " in r:
@@ -74,6 +78,42 @@ def md_a_telegram(corpo, base_url=""):
                 righe_out.append(inline(r))
         paragrafi.append("\n".join(righe_out))
     return paragrafi
+
+
+def capitoli(paragrafi, richiusi=True):
+    """Raccoglie ogni capitolo in un blocco: titolo in vista e testo richiuso, che si apre con un tocco.
+    Restano aperti l'«In breve» e, con richiusi=False (quiz della domenica), tutto il resto."""
+    paragrafi = [p for p in (p if isinstance(p, tuple) else p.strip("\n") for p in paragrafi) if p]
+    if not richiusi:
+        return [p if isinstance(p, tuple) else p.replace(CAPITOLO, "") for p in paragrafi]
+    uscita, titolo, testi = [], "", []
+
+    def chiudi():
+        nonlocal titolo, testi
+        if titolo and (not testi or "In breve" in titolo):
+            uscita.append("\n".join(filter(None, [titolo, "\n\n".join(testi)])))
+        elif testi:
+            gruppo = []
+            for t in testi + [None]:  # un capitolo molto lungo diventa più blocchi
+                if gruppo and (t is None or len("\n\n".join(gruppo + [t])) > LIMITE - 300):
+                    uscita.append((titolo + "\n" if titolo else "")
+                                  + "<blockquote expandable>" + "\n\n".join(gruppo) + "</blockquote>")
+                    titolo, gruppo = "", []
+                gruppo.append(t)
+        titolo, testi = "", []
+
+    for p in paragrafi:
+        if isinstance(p, tuple):
+            chiudi()
+            uscita.append(p)
+        elif p.startswith(CAPITOLO):
+            chiudi()
+            titolo, _, resto = p[1:].partition("\n")
+            testi = [resto] if resto.strip() else []
+        else:
+            testi.append(p)
+    chiudi()
+    return uscita
 
 
 def dividi(paragrafi):
@@ -103,8 +143,18 @@ def dividi(paragrafi):
     return messaggi
 
 
-def tastiera(id_lezione):
-    return {"inline_keyboard": [
+def link_lezione(config, id_lezione):
+    """L'indirizzo della lezione sul sito, nella pagina del profilo (es. ?u=claudia); vuoto se il sito non c'è."""
+    url = config.get("url_dashboard", "").rstrip("/")
+    return f"{config.get('url_sito') or url + '/#/'}lezione/{id_lezione}" if url else ""
+
+
+def riga_sito(link, testo="🌐 Apri la lezione sul sito"):
+    return [[{"text": testo, "url": link}]] if link else []
+
+
+def tastiera(id_lezione, link=""):
+    return {"inline_keyboard": riga_sito(link) + [
         [{"text": "✅ Fatta", "callback_data": f"f:{id_lezione}"}],
         [{"text": f"{n}", "callback_data": f"v:{id_lezione}:{n}"} for n in range(1, 6)],
     ]}
@@ -178,11 +228,13 @@ class Telegram:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(f.read())
 
-    def invia(self, testo, markup=None):
+    def invia(self, testo, markup=None, risponde_a=None):
         params = {"chat_id": self.chat_id, "text": testo, "parse_mode": "HTML",
                   "disable_web_page_preview": True}
         if markup:
             params["reply_markup"] = markup
+        if risponde_a:
+            params["reply_parameters"] = {"message_id": risponde_a, "allow_sending_without_reply": True}
         r = self.chiama("sendMessage", **params)
         if not r.get("ok"):  # HTML non valido: ripiega su testo semplice
             print("Avviso: invio HTML fallito, ripiego su testo semplice:", r.get("description"), file=sys.stderr)
@@ -549,45 +601,76 @@ def invia_promemoria(tg, id_oggi, progressi, programma, config, oggi):
         incoraggiamento = f"Sei a <b>{n} giorni di fila</b>: se la segni oggi non spezzi la serie 🔥"
     else:
         incoraggiamento = "Bastano 15 minuti, anche solo per l'audio o per l'«In breve»."
-    url = config.get("url_dashboard", "").rstrip("/")
-    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
-    link = f'\n📊 <a href="{sito}lezione/{id_oggi}">Apri la lezione</a>' if url else ""
     tg.invia(f"🔔 La lezione di oggi, <b>{html.escape(info['titolo'] if info else id_oggi, quote=False)}</b>, "
-             f"non è ancora segnata come fatta.\n{incoraggiamento}{link}", markup=tastiera(id_oggi))
+             f"non è ancora segnata come fatta.\n{incoraggiamento}", markup=tastiera(id_oggi, link_lezione(config, id_oggi)))
 
 
 # ---------- Logica ----------
 ERRORI = []  # finiscono in progressi.json -> "diagnostica", visibile nel repository
 
-def invia_lezione(tg, id_lezione, config, programma, file_lezioni):
+COLORI = {"filosofia": "🟦", "storia-italia": "🟥", "letteratura": "🟩", "mitologia": "🟨", "arte": "🟧", "geopolitica": "🟫",
+          "psicologia": "🟪", "scienza-economia": "⬛", "dialettica": "⬜", "ripasso": "🔲"}
+
+
+def copertina(tg, id_lezione, info, area, corpo, link, fissa):
+    """Il primo messaggio di ogni lezione: striscia del colore dell'area, titolo, etichette e pulsante per il sito.
+    #lezione sta solo qui: toccandola, Telegram elenca gli inizi di tutte le lezioni. Restituisce l'id del messaggio."""
+    n = (info["settimana"] - 1) * 7 + info["giorno"]
+    minuti = max(1, round(len(re.sub(r"!\[.*?\]\(\S+\)", "", corpo).split()) / 200))
+    dettagli = "quiz e podcast della settimana" if info["area"] == "ripasso" else f"{minuti} minuti di lettura"
+    r = tg.invia(f"{COLORI.get(info['area'], '🟦') * 10}\n"
+                 f"📚 <b>LEZIONE {n}</b> · Settimana {info['settimana']}, {GIORNI[info['giorno'] - 1].lower()}\n\n"
+                 f"<b>{html.escape(info['titolo'], quote=False).upper()}</b>\n"
+                 f"{html.escape(area, quote=False)} · {dettagli}\n\n"
+                 f"#lezione #settimana{info['settimana']} #{info['area'].replace('-', '_')}",
+                 markup={"inline_keyboard": riga_sito(link)} if link else None)
+    id_msg = r["result"].get("message_id") if isinstance(r.get("result"), dict) else None
+    if fissa and id_msg:  # dalla barra dei messaggi fissati si salta da una lezione all'altra
+        f = tg.chiama("pinChatMessage", chat_id=tg.chat_id, message_id=id_msg, disable_notification=True)
+        if not f.get("ok"):
+            ERRORI.append(f"pinChatMessage: {f.get('description')}")
+    return id_msg
+
+
+def invia_lezione(tg, id_lezione, config, programma, file_lezioni, parola=False, progressi=None, fissa=False):
+    """La lezione dalla copertina alla chiusura. parola: anche la parola del giorno; progressi: anche le domande prima
+    di leggere (che vi si registrano); fissa: la copertina va tra i messaggi fissati."""
     info = next((l for l in programma["lezioni"] if l["id"] == id_lezione), None)
     path = file_lezioni.get(id_lezione)
     if not path:
+        if parola:
+            invia_parola(tg, id_lezione)
         titolo = info["titolo"] if info else id_lezione
         tg.invia(f"⚠️ <b>Lezioni finite!</b>\nOggi toccherebbe «{html.escape(titolo)}» ({id_lezione}), "
                  "ma il file non esiste ancora.\nGenerane altre con Claude, oppure usa PROMPT-LEZIONE.md "
                  "con un chatbot qualsiasi.")
         return
-    _, corpo = leggi_lezione(path)
-    intestazione = (f"🗓️ <b>Settimana {info['settimana']} · {GIORNI[info['giorno'] - 1]}</b> · "
-                    f"{html.escape(programma['aree'][info['area']])}")
-    url = config.get("url_dashboard", "").rstrip("/")
-    sito = config.get("url_sito") or url + "/#/"  # pagina del profilo (es. ?u=claudia)
-    cartella = path.parent.relative_to(ROOT).as_posix()
-    messaggi = dividi([intestazione] + md_a_telegram(corpo, f"{url}/{cartella}/"))
+    meta, corpo = leggi_lezione(path)
+    info = {**info, "titolo": meta.get("titolo", info["titolo"])}
+    url, link = config.get("url_dashboard", "").rstrip("/"), link_lezione(config, id_lezione)
+    ripasso = info["area"] == "ripasso"
+    inizio = copertina(tg, id_lezione, info, programma["aree"][info["area"]], corpo, link, fissa)
+    if parola:
+        invia_parola(tg, id_lezione)
+    if progressi is not None:
+        invia_domande_prima(tg, progressi, id_lezione)
     if url:  # la domenica è il podcast di ripasso della settimana
-        tg.audio(f"{url}/audio/{id_lezione}.mp3",
-                 f"Ripasso della settimana {info['settimana']}" if info["area"] == "ripasso" else info["titolo"])
-    for m in messaggi:
+        tg.audio(f"{url}/audio/{id_lezione}.mp3?v={audio.VERSIONE}",
+                 f"Ripasso della settimana {info['settimana']}" if ripasso else info["titolo"])
+    cartella = path.parent.relative_to(ROOT).as_posix()
+    corpo = re.sub(r"\A\s*# .*\n", "", corpo)  # il titolo è già nella copertina
+    richiusi = config.get("capitoli_richiusi", True) and not ripasso
+    for m in dividi(capitoli(md_a_telegram(corpo, f"{url}/{cartella}/"), richiusi)):
         if isinstance(m, tuple):
             tg.foto(m[1], m[2])
         else:
             tg.invia(m)
-    link = f'\n📊 <a href="{sito}lezione/{id_lezione}">Apri nella dashboard</a>' if url else ""
-    tg.invia("Finito? Segna la lezione e dai un voto da 1 a 5 a quanto l'hai capita.\n"
+    tg.invia(f"🏁 <b>Fine della lezione</b> · {html.escape(info['titolo'], quote=False)}\n\n"
+             "Segnala come fatta, oppure dai un voto da 1 a 5 a quanto l'hai capita.\n"
              "📝 Poi spiegala a voce in 2 minuti e mandami il vocale, oppure scrivimi le tue 3 righe: "
-             f"le ritrovi sotto la lezione sul sito.{link}",
-             markup=tastiera(id_lezione))
+             "le ritrovi sotto la lezione sul sito.\n"
+             "⬆️ Per tornare all'inizio tocca la citazione qui sopra.",
+             markup=tastiera(id_lezione, link), risponde_a=inizio)
 
 
 def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
@@ -657,9 +740,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             elif testo.startswith("/oggi"):
                 id_oggi = id_del_giorno(oggi, config["data_inizio"])
                 if id_oggi:
-                    invia_parola(tg, id_oggi)
-                    invia_domande_prima(tg, progressi, id_oggi)
-                    invia_lezione(tg, id_oggi, config, programma, file_lezioni)
+                    invia_lezione(tg, id_oggi, config, programma, file_lezioni, parola=True, progressi=progressi)
                 else:
                     tg.invia(f"Il percorso inizia il {config['data_inizio']}.")
             elif testo.startswith("/lezione"):
@@ -926,10 +1007,8 @@ def esegui(args, p, file_lezioni, adesso):
     gia_inviata = progressi.get("ultimo_invio") == oggi.isoformat()
 
     if id_oggi and (forza or a_id or (orario_passato and not gia_inviata)):
-        invia_parola(tg, id_oggi)
-        if not a_id:
-            invia_domande_prima(tg, progressi, id_oggi)
-        invia_lezione(tg, id_oggi, config, programma, file_lezioni)
+        invia_lezione(tg, id_oggi, config, programma, file_lezioni, parola=True,
+                      progressi=None if a_id else progressi, fissa=not a_id)
         if not a_id and not prova:
             progressi["ultimo_invio"] = oggi.isoformat()
             cambiato = True
