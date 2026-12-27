@@ -48,7 +48,7 @@ def prova_quiz():
 def prova_essenziali():
     numero = {}
     for c in carica_flashcard():
-        if c["area"] != "parole":
+        if c["area"] not in ("parole", "legami"):
             numero.setdefault(c["lezione"], []).append(c["ess"])
     assert all(sum(v) == 4 for v in numero.values()), [k for k, v in numero.items() if sum(v) != 4]
     assert set(carica_essenziali()) == set(numero), "dati/essenziali.json va aggiornato con le nuove lezioni"

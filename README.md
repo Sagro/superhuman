@@ -35,6 +35,9 @@ Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Te
 - **Che cosa esce nel ripasso**: prima le carte scadute, dalla più in ritardo, poi al massimo 8 nuove al giorno (`carte_nuove`). Entrano da sole solo 4 flashcard essenziali per lezione (`dati/essenziali.json`), le parole del giorno e le carte personali; le altre sono facoltative (`/altre`, o il pulsante a fine ripasso sul sito). Nel quiz tornano per prime le domande sbagliate e quelle rimaste senza risposta. Le regole stanno in `scripts/comune.py` e, uguali, in `docs/app.js`.
 - **Prima di leggere**: la mattina, prima della lezione, il bot fa due domande da indovinare (le prime due del quiz della lezione); sul sito sono in cima alla lezione. Le risposte non entrano nelle statistiche del quiz.
 - **Flashcard personali**: sul sito selezioni una frase della lezione e premi «Crea flashcard»; su Telegram `/carta domanda :: risposta`. Entrano nel ripasso a scatole insieme alle altre (`carte_mie` nei progressi).
+- **Tre cose che ricordi**: dalle 18:30 (`ora_richiamo`), almeno tre ore dopo aver segnato una lezione o il giorno dopo, il bot chiede tre cose a memoria; poi mostra i punti chiave e chiede quante erano giuste. Quando vuoi: `/ricordi`, o il pulsante in fondo alla lezione sul sito.
+- **Collegamenti**: domande che uniscono due lezioni (`dati/collegamenti.json`). Entrano nel ripasso come flashcard quando arriva la seconda lezione.
+- **Verifica ogni 30 giorni**: due domande per area sulle lezioni fatte, una recente e una vecchia; sul sito (Ripasso, scheda Verifica) o su Telegram la sera, dove quel giorno sostituisce quiz e flashcard. Alla fine risultati per area e lezioni da riprendere. `/verifica` la manda subito o mostra l'ultimo risultato.
 - **Lezioni in chat**: ogni lezione comincia con una copertina (striscia del colore dell'area, numero, titolo, pulsante per il sito) che il bot fissa in alto, e finisce con «🏁 Fine della lezione», che rimanda all'inizio e ha di nuovo il pulsante. I capitoli arrivano richiusi e si aprono con un tocco (`capitoli_richiusi` in `config.json`: `false` per averli aperti). Toccando `#lezione`, `#settimana3` o `#filosofia` Telegram elenca gli inizi delle lezioni.
 - **Podcast della domenica**: l'audio della lezione della domenica è il ripasso della settimana (riassunti, due domande per lezione con qualche secondo di silenzio per rispondere, parole della settimana), generato da `scripts/audio.py`.
 - **Appunti**: scrivi al bot un messaggio qualsiasi o mandagli un vocale e diventa un appunto della lezione di oggi (per un'altra lezione comincia con il codice, es. `s01g3 …`; `/annulla` toglie l'ultimo). Li ritrovi sotto la lezione sul sito, dove puoi anche scriverne di nuovi. Il testo sta in `dati/utenti/<nome>.json`, i vocali in `appunti/voce/` (sul sito convertiti in mp3).
@@ -48,6 +51,7 @@ Scrivi quell'indirizzo in `config.json` alla voce `url_dashboard`: i messaggi Te
 ```
 python scripts/build_site.py                    # costruisce la dashboard in _site/
 python -m http.server 8000 --directory _site    # la apre su http://localhost:8000
+python scripts/test_memoria.py                       # prove di richiamo, collegamenti e verifica
 python scripts/test_telegram.py                      # prove dei messaggi delle lezioni
 python scripts/invia_telegram.py --prova --id s01g1   # anteprima dei messaggi Telegram
 python scripts/genera_programma.py              # rigenera programma e calendario dopo modifiche

@@ -85,6 +85,7 @@ Per ogni lezione (tranne il quiz della domenica) aggiungi anche:
 - **4-15 eventi** in `dati/linea-tempo.json`: `anno` (negativo per a.C.), `circa` (true se approssimato), `testo` (breve, max 60 caratteri circa), `lezione`. Anche opere d'arte e libri citati, se hanno una data. I miti non datati non vanno in linea del tempo, le loro fonti sì (Esiodo, c. 700 a.C.).
 - **3-9 luoghi** in `dati/luoghi.json`: `nome`, `lat`, `lon` (decimali, verificati), `testo` (che cosa è successo lì, max 70 caratteri circa), `lezione`. Città, battaglie, musei dove si trovano le opere citate.
 - **4 flashcard essenziali** in `dati/essenziali.json`: per ogni lezione i numeri (1-8) delle carte che entrano da sole nel ripasso. Scegli i concetti e gli eventi da ricordare per anni, non gli aneddoti di contorno; le altre restano facoltative.
+- **3-4 domande di collegamento per settimana** in `dati/collegamenti.json`: `id` (`lega-N`, progressivo), `lezioni` ([prima, seconda] in ordine di calendario), `d` (una domanda aperta che si può rispondere solo conoscendo tutte e due, max 200 caratteri) e `r` (la traccia di risposta, max 330). Solo fatti presenti nelle due lezioni. `scripts/test_memoria.py` controlla che ce ne siano almeno due per settimana.
 - L'audio si genera da solo dal testo della lezione (`scripts/audio.py`): scrivi le date come «753 a.C.» e non usare abbreviazioni strane.
 
 ## Prima di consegnare

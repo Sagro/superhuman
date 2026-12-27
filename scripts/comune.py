@@ -148,10 +148,21 @@ def carica_flashcard(programma=None, file_lezioni=None):
         if p["id"] in date_:
             carte.append({"id": f"parola-{p['id']}", "lezione": p["id"], "data": date_[p["id"]], "area": "parole",
                           "d": f"Che cosa significa «{p['parola']}»?", "r": p["significato"], "ess": True})
+    for c in carica_collegamenti():  # arrivano con la seconda delle due lezioni che collegano
+        a, b = c["lezioni"]
+        if a in file_lezioni and b in file_lezioni:
+            carte.append({"id": c["id"], "lezione": b, "altra": a, "data": date_[b], "area": "legami",
+                          "d": c["d"], "r": c["r"], "ess": True})
     return carte
 
 
-ID_CARTA = r"(?:parola-)?s\d\dg[1-7](?:-\d+)?|mia-[a-z0-9]{4,12}"  # carte e domande valide
+def carica_collegamenti():
+    """Le domande che uniscono due lezioni: [{id: "lega-1", lezioni: [prima, seconda], d, r}]."""
+    p = ROOT / "dati" / "collegamenti.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+ID_CARTA = r"(?:parola-)?s\d\dg[1-7](?:-\d+)?|mia-[a-z0-9]{4,12}|lega-\d{1,3}"  # carte e domande valide
 
 
 def carte_personali(progressi):
@@ -245,6 +256,78 @@ def registra_quiz(progressi, id_domanda, esatta, oggi):
     s["ultimo_esito"] = esatta
     s["ultima"] = oggi.isoformat()
     conta_giorno(progressi, oggi, "q", esatta)
+
+
+# ---------- richiamo libero ("tre cose che ricordi") ----------
+def lezione_da_ricordare(progressi, adesso):
+    """La lezione su cui chiedere «tre cose che ricordi»: fatta ieri, oppure oggi da almeno tre ore, e mai chiesta.
+    Conta quando la lezione è stata segnata, non il calendario. La stessa regola è in docs/app.js (daRicordare)."""
+    oggi, ieri = adesso.date().isoformat(), (adesso.date() - timedelta(days=1)).isoformat()
+    limite = (adesso - timedelta(hours=3)).strftime("%H:%M") if adesso.hour >= 3 else "00:00"
+    pronte = [(v["fatta"], v.get("ora", ""), id_) for id_, v in progressi["lezioni"].items()
+              if not id_.endswith("g7") and id_ not in progressi.get("richiami", {})
+              and (v.get("fatta") == ieri or v.get("fatta") == oggi and v.get("ora", "") <= limite)]
+    return max(pronte)[2] if pronte else None
+
+
+def segna_lezione(progressi, id_lezione, adesso, voto=None):
+    voce = progressi["lezioni"].setdefault(id_lezione, {})
+    if "fatta" not in voce:
+        voce.update(fatta=adesso.date().isoformat(), ora=adesso.strftime("%H:%M"))
+    if voto:
+        voce["voto"] = int(voto)
+
+
+def registra_richiamo(progressi, id_lezione, n, oggi):
+    """Quante delle tre cose ricordate erano giuste (0-3)."""
+    progressi.setdefault("richiami", {})[id_lezione] = {"data": oggi.isoformat(), "n": n}
+    if (progressi.get("richiamo_aperto") or {}).get("id") == id_lezione:
+        progressi.pop("richiamo_aperto")
+
+
+# ---------- verifica ogni 30 giorni ----------
+OGNI_GIORNI = 30
+
+
+def crea_verifica(progressi, programma, quiz, oggi):
+    """Ogni 30 giorni dall'inizio: due domande per area sulle lezioni fatte, una dell'ultimo mese e una più vecchia
+    (il primo mese, entrambe recenti). Preferisce le domande mai viste. Restituisce la verifica nuova, o None."""
+    from datetime import date
+    lezioni = {l["id"]: l for l in programma["lezioni"]}
+    fatte = progressi.setdefault("verifiche", [])
+    n = (oggi - date.fromisoformat(programma["lezioni"][0]["data"])).days // OGNI_GIORNI
+    if n < 1 or (fatte and fatte[-1]["n"] >= n):
+        return None
+    usate, viste = {d for v in fatte for d in v["domande"]}, progressi.get("quiz", {})
+    mese_fa, per_area = (oggi - timedelta(days=OGNI_GIORNI)).isoformat(), {}
+    for q in random.sample(quiz, len(quiz)):
+        if q["lezione"] in progressi["lezioni"] and q["id"] not in usate and not q["id"].startswith("parola-"):
+            per_area.setdefault(lezioni[q["lezione"]]["area"], []).append(q)
+    scelte = []
+    for area in (a for a in programma["aree"] if a in per_area):
+        ordinate = sorted(per_area[area], key=lambda q: "ultimo_esito" in viste.get(q["id"], {}))
+        recenti = [q for q in ordinate if lezioni[q["lezione"]]["data"] >= mese_fa]
+        vecchie = [q for q in ordinate if lezioni[q["lezione"]]["data"] < mese_fa]
+        prese = recenti[:1] + vecchie[:1]
+        for q in recenti[1:] + vecchie[1:]:  # manca una delle due: un'altra domanda, se si può da un'altra lezione
+            if len(prese) < 2 and all(q["lezione"] != p["lezione"] for p in prese):
+                prese.append(q)
+        prese += [q for q in ordinate if q not in prese][:2 - len(prese)]
+        scelte += [q["id"] for q in prese]
+    if len(scelte) < 6:  # troppo poche lezioni fatte: ci riprova nei giorni dopo
+        return None
+    fatte.append({"n": n, "data": oggi.isoformat(), "domande": scelte, "esiti": {}})
+    return fatte[-1]
+
+
+def registra_verifica(progressi, id_domanda, esatta, oggi):
+    """Vale la prima risposta, su Telegram o sul sito. Restituisce la verifica se con questa è completa."""
+    v = next((v for v in reversed(progressi.get("verifiche", [])) if id_domanda in v["domande"]), None)
+    if not v or id_domanda in v["esiti"]:
+        return None
+    v["esiti"][id_domanda] = int(esatta)
+    registra_quiz(progressi, id_domanda, esatta, oggi)  # le sbagliate tornano per prime nel quiz della sera
+    return v if len(v["esiti"]) == len(v["domande"]) else None
 
 
 # ---------- profili e progressi (uno per persona) ----------

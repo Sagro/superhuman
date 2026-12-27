@@ -24,7 +24,8 @@ import urllib.request
 
 import audio
 from comune import (ROOT, ID_CARTA, accorcia, aggiungi_carta, carte_personali, domande_prima, aggiorna_carta, aggiungi_appunto, carica_config, carica_flashcard, carica_parole, carica_programma,
-                    carica_progressi, carica_quiz, carica_stato_bot, INTERVALLI, coda_carte, scegli_domande, id_del_giorno, leggi_lezione,
+                    carica_progressi, carica_quiz, carica_stato_bot, carica_essenziali, crea_verifica, estrai_flashcard, lezione_da_ricordare, registra_richiamo,
+                    registra_verifica, segna_lezione, OGNI_GIORNI, INTERVALLI, coda_carte, scegli_domande, id_del_giorno, leggi_lezione,
                     mappa_lezioni, ora_locale, profili, registra_quiz, salva_progressi, salva_stato_bot, STATO_BOT)
 from datetime import date
 
@@ -294,7 +295,7 @@ def invia_quiz(tg, progressi, programma, oggi, n=3):
     return True
 
 
-def registra_risposta(tg, pa, progressi):
+def registra_risposta(tg, pa, progressi, config, programma):
     if str(pa.get("user", {}).get("id")) != tg.chat_id:
         tg.ignorati += 1
         return
@@ -304,6 +305,10 @@ def registra_risposta(tg, pa, progressi):
     esatta = pa["option_ids"][0] == info["giusta"]
     if info.get("prima"):  # domanda prima di leggere: è un'ipotesi, non entra nelle statistiche del quiz
         progressi.setdefault("prima", {})[info["q"]] = int(esatta)
+    elif info.get("verifica"):
+        completa = registra_verifica(progressi, info["q"], esatta, ora_locale().date())
+        if completa:
+            invia_esito(tg, progressi, completa, config, programma)
     else:
         registra_quiz(progressi, info["q"], esatta, ora_locale().date())
 
@@ -350,15 +355,20 @@ def invia_carte(tg, progressi, oggi, n=10, programma=None, config=None, facoltat
     tg.invia(f"🃏 <b>Flashcard</b>: {titolo}. Prova a rispondere, tocca la parte "
              f"nascosta per controllare e dimmi se la sapevi.{altre}")
     for c in scelte:
-        tg.invia(f"❓ {inline(c['d'])}\n\n→ <tg-spoiler>{inline(c['r'])}</tg-spoiler>", markup={"inline_keyboard": [[
+        testa = "🔗 <b>Collega due lezioni</b> (rispondi a voce, poi controlla)\n" if c["area"] == "legami" else ""
+        tg.invia(f"{testa}❓ {inline(c['d'])}\n\n→ <tg-spoiler>{inline(c['r'])}</tg-spoiler>", markup={"inline_keyboard": [[
             {"text": "❌ Non la sapevo", "callback_data": f"c:{c['id']}:0"},
             {"text": "✅ La sapevo", "callback_data": f"c:{c['id']}:1"}]]})
     return len(scelte)
 
 
-def applica_ripasso(tg, progressi, testo, oggi):
+def applica_ripasso(tg, progressi, testo, oggi, config, programma):
     """Esiti arrivati dal sito: 'carte=id:1,id:0;quiz=id:1'. Applicati in ordine, come sul sito."""
+    lotto = re.search(r"(?:^|;)lotto=([a-z0-9]{1,12})(?:;|$)", testo)
+    if lotto and lotto.group(1) in progressi.get("lotti_web", []):  # il sito rimanda i lotti senza conferma
+        return False
     carte = sapute = giuste = domande = 0
+    richiami, completa, verifica = [], None, 0
     for parte in testo.split(";"):
         tipo, _, voci = parte.partition("=")
         if tipo == "lotto" and re.fullmatch(r"[a-z0-9]{1,12}", voci):  # il sito lo usa per sapere che è arrivato
@@ -366,6 +376,10 @@ def applica_ripasso(tg, progressi, testo, oggi):
             continue
         for voce in filter(None, voci.split(",")):
             id_, _, esito = voce.rpartition(":")
+            if tipo == "richiamo" and re.fullmatch(r"s\d\dg[1-6]", id_) and esito in ("0", "1", "2", "3"):
+                registra_richiamo(progressi, id_, int(esito), oggi)
+                richiami.append(f"{id_}: {esito} cose su 3")
+                continue
             if not re.fullmatch(ID_CARTA, id_) or esito not in ("0", "1"):
                 continue
             if tipo == "carte":
@@ -373,16 +387,122 @@ def applica_ripasso(tg, progressi, testo, oggi):
                 carte, sapute = carte + 1, sapute + (esito == "1")
             elif tipo == "prima":
                 progressi.setdefault("prima", {})[id_] = int(esito)
+            elif tipo == "verifica":
+                completa = registra_verifica(progressi, id_, esito == "1", oggi) or completa
+                verifica += 1
             elif tipo == "quiz":
                 registra_quiz(progressi, id_, esito == "1", oggi)
                 domande, giuste = domande + 1, giuste + (esito == "1")
     if domande:
         progressi["ultimo_quiz"] = oggi.isoformat()  # niente doppione del quiz serale
     pezzi = ([f"{carte} flashcard ripassate ({sapute} sapute)"] if carte else []) + \
-            ([f"quiz {giuste}/{domande}"] if domande else [])
+            ([f"quiz {giuste}/{domande}"] if domande else []) + \
+            ([f"ricordate di {r}" for r in richiami]) + ([f"{verifica} risposte della verifica"] if verifica else [])
     if pezzi:
         tg.invia("🌐 Dal sito: " + ", ".join(pezzi) + " ✅")
-    return bool(pezzi)
+    if completa:
+        invia_esito(tg, progressi, completa, config, programma)
+    return bool(pezzi) or bool(lotto)
+
+
+# ---------- Tre cose che ricordi (richiamo libero, qualche ora dopo la lezione) ----------
+def link_pagina(config, pagina):
+    return config["url_sito"] + pagina if config.get("url_dashboard") else ""
+
+
+def chiedi_richiamo(tg, progressi, id_l, config, programma, oggi):
+    titolo = next(l["titolo"] for l in programma["lezioni"] if l["id"] == id_l)
+    tg.invia(f"💭 <b>Tre cose che ricordi</b>\n\nSenza riaprirla: che cosa ti è rimasto di "
+             f"<b>{html.escape(titolo, quote=False)}</b>?\nScrivimi tre cose, oppure mandami un vocale. "
+             "Vanno bene anche a metà: è lo sforzo di ripescarle che le fissa. Poi ti mostro i punti chiave.",
+             markup={"inline_keyboard": [[{"text": "👀 Non mi viene altro: mostra i punti chiave", "callback_data": f"m:{id_l}"}]]
+                     + riga_sito(link_pagina(config, f"richiamo/{id_l}"), "🌐 Rispondi sul sito")})
+    progressi.setdefault("richiami", {})[id_l] = {"data": oggi.isoformat()}
+    progressi["richiamo_aperto"] = {"id": id_l, "data": oggi.isoformat()}
+
+
+def mostra_punti(tg, id_l, config, file_lezioni):
+    """I punti chiave da confrontare con quello che si ricordava: l'«In breve» e le quattro carte essenziali."""
+    if id_l not in file_lezioni:
+        return
+    _, corpo = leggi_lezione(file_lezioni[id_l])
+    m = re.search(r"^## In breve\s*\n(.*?)(?=^## |\Z)", corpo, re.S | re.M)
+    carte = estrai_flashcard(corpo)
+    punti = [f"• {inline(carte[i - 1][0])}\n   → {inline(carte[i - 1][1])}"
+             for i in carica_essenziali().get(id_l, (1, 2, 3, 4)) if i <= len(carte)]
+    tg.invia("🔍 <b>I punti chiave</b>\n\n" + (inline(m.group(1).strip()) + "\n\n" if m else "") + "\n".join(punti)
+             + "\n\nQuante cose giuste avevi ricordato?",
+             markup={"inline_keyboard": [[{"text": t, "callback_data": f"r:{id_l}:{n}"}
+                                          for n, t in enumerate(("Nessuna", "1", "2", "3"))]]})
+
+
+# ---------- Verifica ogni 30 giorni ----------
+def invia_verifica(tg, progressi, v):
+    """Manda come quiz di Telegram le domande della verifica ancora senza risposta."""
+    domande = {q["id"]: q for q in carica_quiz()}
+    mancano = [domande[i] for i in v["domande"] if i not in v["esiti"] and i in domande]
+    if not mancano:
+        return False
+    tg.invia(f"🎓 <b>Verifica dei {v['n'] * OGNI_GIORNI} giorni</b>: {len(mancano)} domande, due per area, sulle lezioni che "
+             "hai fatto. Servono pochi minuti; alla fine ti dico come sei andato in ogni area.")
+    aperti = progressi.setdefault("quiz_aperti", {})
+    for q in mancano:
+        opzioni = [q["giusta"]] + q["sbagliate"]
+        random.shuffle(opzioni)
+        giusta = opzioni.index(q["giusta"])
+        r = tg.chiama("sendPoll", chat_id=tg.chat_id, question=q["domanda"][:300],
+                      options=[{"text": o[:100]} for o in opzioni], type="quiz", is_anonymous=False,
+                      correct_option_id=giusta, explanation=q.get("spiegazione", "")[:200])
+        if not r.get("ok"):
+            ERRORI.append(f"sendPoll {q['id']}: {r.get('description')}")
+            continue
+        poll = (r.get("result") or {}).get("poll", {}) if isinstance(r.get("result"), dict) else {}
+        if poll.get("id"):
+            aperti[poll["id"]] = {"q": q["id"], "giusta": giusta, "verifica": True}
+    v["inviata"] = True
+    return True
+
+
+def percento(esiti):
+    return round(100 * sum(esiti) / len(esiti)) if esiti else None
+
+
+def invia_esito(tg, progressi, v, config, programma):
+    """Risultati per area, confronto con la verifica prima e lezioni da riprendere. Chiude la verifica."""
+    v["chiusa"] = True
+    lezioni = {l["id"]: l for l in programma["lezioni"]}
+    di = {q: lezioni[q.rsplit("-", 1)[0]] for q in v["domande"]}
+    esiti = v["esiti"]
+    if not esiti:
+        tg.invia("🎓 Verifica saltata, nessun problema: la prossima arriva tra un mese.")
+        return
+    righe = [f"🎓 <b>Verifica dei {v['n'] * OGNI_GIORNI} giorni</b>: <b>{sum(esiti.values())}/{len(esiti)}</b> "
+             f"({percento(list(esiti.values()))}%)"]
+    prima = next((x for x in reversed(progressi["verifiche"]) if x["n"] < v["n"] and x["esiti"]), None)
+    if prima:
+        righe.append(f"La volta scorsa: {percento(list(prima['esiti'].values()))}%")
+    righe.append("")
+    for area, nome in programma["aree"].items():
+        e = [x for q, x in esiti.items() if di[q]["area"] == area]
+        if e:
+            righe.append(f"{'✅' if all(e) else '🟡' if any(e) else '❌'} {html.escape(nome, quote=False)}: {sum(e)}/{len(e)}")
+    mese_fa = (date.fromisoformat(v["data"]).toordinal() - OGNI_GIORNI)
+    vecchie = [x for q, x in esiti.items() if date.fromisoformat(di[q]["data"]).toordinal() < mese_fa]
+    recenti = [x for q, x in esiti.items() if date.fromisoformat(di[q]["data"]).toordinal() >= mese_fa]
+    if vecchie and recenti:
+        righe.append(f"\n🕰️ Lezioni dell'ultimo mese: {percento(recenti)}% · più vecchie: {percento(vecchie)}%")
+    riprendere = list(dict.fromkeys(di[q]["id"] for q, x in esiti.items() if not x))
+    if riprendere:
+        righe.append("\n↩️ Da riprendere:")
+        for i in riprendere:
+            nome, link = html.escape(lezioni[i]["titolo"], quote=False), link_lezione(config, i)
+            righe.append("• " + (f'<a href="{link}">{nome}</a>' if link else nome))
+        righe.append("\nLe domande sbagliate tornano per prime nel quiz della sera.")
+    else:
+        righe.append("\nTutto giusto: complimenti 👏")
+    if len(esiti) < len(v["domande"]):
+        righe.append(f"\n{len(v['domande']) - len(esiti)} domande sono rimaste senza risposta e non contano.")
+    tg.invia("\n".join(righe), markup={"inline_keyboard": riga_sito(link_pagina(config, "verifica"), "🌐 Vedi sul sito")})
 
 
 # ---------- Appunti, ricerca, bilancio ----------
@@ -392,6 +512,17 @@ def lezione_appunto(testo, oggi, config):
     if m:
         return m.group(1).lower(), m.group(2)
     return id_del_giorno(oggi, config["data_inizio"]), testo or ""
+
+
+def salva_messaggio(tg, progressi, config, programma, file_lezioni, oggi, testo="", voice=None):
+    """Un messaggio libero è un appunto; se è la risposta a «tre cose che ricordi», seguono i punti chiave."""
+    aperto = progressi.get("richiamo_aperto") or {}
+    risposta = aperto.get("data") == oggi.isoformat() and not re.match(r"\s*s\d\dg[1-7]\b", testo, re.I)
+    if risposta:
+        testo = f"{aperto['id']} {testo}"
+    if salva_appunto(tg, progressi, config, programma, oggi, testo=testo, voice=voice) and risposta:
+        progressi.pop("richiamo_aperto")
+        mostra_punti(tg, aperto["id"], config, file_lezioni)
 
 
 def salva_appunto(tg, progressi, config, programma, oggi, testo=None, voice=None):
@@ -517,6 +648,10 @@ def invia_bilancio(tg, progressi, programma, config, oggi):
                  else f"🃏 Flashcard: nessun ripasso questa settimana ({imparate} imparate in tutto)")
     righe.append((f"📝 Appunti: <b>{len(appunti)}</b>" + (f", di cui {vocali} vocali" if vocali else "")) if appunti
                  else "📝 Appunti: nessuno. Prova a spiegare la lezione a voce in 2 minuti e mandami il vocale.")
+
+    ricordi = [r["n"] for r in progressi.get("richiami", {}).values() if "n" in r and r["data"] in giorni]
+    if ricordi:
+        righe.append(f"💭 Tre cose che ricordi: {len(ricordi)} volte, in media <b>{sum(ricordi) / len(ricordi):.1f} su 3</b>")
 
     per_area = {}
     for l in programma["lezioni"]:
@@ -675,7 +810,7 @@ def invia_lezione(tg, id_lezione, config, programma, file_lezioni, parola=False,
 
 def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
         if "poll_answer" in u:
-            registra_risposta(tg, u["poll_answer"], progressi)
+            registra_risposta(tg, u["poll_answer"], progressi, config, programma)
         elif "callback_query" in u:
             cq = u["callback_query"]
             if str(cq.get("message", {}).get("chat", {}).get("id")) != tg.chat_id:
@@ -693,13 +828,26 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
                           reply_markup={"inline_keyboard": [[{"text": ("✅ Sapevo" if sapevo else "❌ Non sapevo") +
                                                               f" · la rivedi {giorni}", "callback_data": "x"}]]})
                 return
+            if parti[0] == "m" and len(parti) == 2:  # richiamo: mostra i punti chiave
+                tg.chiama("answerCallbackQuery", callback_query_id=cq["id"])
+                if (progressi.get("richiamo_aperto") or {}).get("id") == parti[1]:
+                    progressi.pop("richiamo_aperto")
+                mostra_punti(tg, parti[1], config, file_lezioni)
+                return
+            if parti[0] == "r" and len(parti) == 3:  # richiamo: quante cose giuste
+                n = int(parti[2])
+                registra_richiamo(progressi, parti[1], n, oggi)
+                tg.chiama("answerCallbackQuery", callback_query_id=cq["id"], text="Registrato ✅")
+                fatto = [[{"text": f"💭 {n} su 3" + (" · ottimo" if n == 3 else ""), "callback_data": "x"}]]
+                tg.chiama("editMessageReplyMarkup", chat_id=tg.chat_id, message_id=cq["message"]["message_id"],
+                          reply_markup={"inline_keyboard": fatto + (riga_sito(link_lezione(config, parti[1]), "🌐 Rileggi la lezione")
+                                                                    if n < 2 else [])})
+                return
             tg.chiama("answerCallbackQuery", callback_query_id=cq["id"], text="Registrato ✅")
             if len(parti) < 2 or parti[0] not in ("f", "v"):
                 return
-            voce = progressi["lezioni"].setdefault(parti[1], {})
-            voce.setdefault("fatta", oggi.isoformat())
-            if parti[0] == "v":
-                voce["voto"] = int(parti[2])
+            segna_lezione(progressi, parti[1], ora_locale(config.get("fuso_orario", "Europe/Rome")),
+                          parti[2] if parti[0] == "v" else None)
             msg = f"✅ Registrato: <b>{parti[1]}</b> fatta" + (f", voto {parti[2]}/5" if parti[0] == "v" else "")
             tg.invia(msg)
         elif "message" in u:
@@ -710,9 +858,9 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             originale = (m.get("text") or "").strip()
             testo = originale.lower()
             if m.get("voice"):
-                salva_appunto(tg, progressi, config, programma, oggi, testo=m.get("caption") or "", voice=m["voice"])
+                salva_messaggio(tg, progressi, config, programma, file_lezioni, oggi, m.get("caption") or "", m["voice"])
             elif originale and not originale.startswith("/"):
-                salva_appunto(tg, progressi, config, programma, oggi, testo=originale)
+                salva_messaggio(tg, progressi, config, programma, file_lezioni, oggi, originale)
             elif testo.startswith("/carta"):
                 corpo = originale[6:].strip()
                 if " :: " not in corpo:
@@ -764,6 +912,24 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             elif testo.startswith("/altre"):
                 if not invia_carte(tg, progressi, oggi, 5, programma, config, facoltative=True):
                     tg.invia("Nessuna flashcard facoltativa: le hai già viste tutte.")
+            elif testo.startswith("/ricordi"):
+                fatte = [(v.get("fatta", ""), i) for i, v in progressi["lezioni"].items()
+                         if not i.endswith("g7") and "n" not in progressi.get("richiami", {}).get(i, {})]
+                if fatte:
+                    chiedi_richiamo(tg, progressi, max(fatte)[1], config, programma, oggi)
+                else:
+                    tg.invia("Prima segna come fatta una lezione: poi ti chiedo tre cose che ricordi.")
+            elif testo.startswith("/verifica"):
+                v = (progressi.get("verifiche") or [None])[-1]
+                if v and not v.get("chiusa"):
+                    invia_verifica(tg, progressi, v)
+                else:
+                    if v:
+                        invia_esito(tg, progressi, v, config, programma)
+                    inizio = date.fromisoformat(config["data_inizio"]).toordinal()
+                    n = max(1, (oggi.toordinal() - inizio) // OGNI_GIORNI + 1)
+                    prossima = date.fromordinal(inizio + n * OGNI_GIORNI)
+                    tg.invia(f"🎓 La prossima verifica arriva il {prossima.strftime('%d/%m/%Y')}.")
             elif testo.startswith("/stato"):
                 fatte = progressi["lezioni"]
                 voti = [v["voto"] for v in fatte.values() if "voto" in v]
@@ -778,6 +944,7 @@ def gestisci_update(tg, u, progressi, config, programma, file_lezioni, oggi):
             else:
                 tg.invia("Comandi:\n/oggi – la lezione di oggi\n/lezione s01g1 – una lezione a scelta\n"
                          "/parola – la parola del giorno (o /parola s01g1)\n/quiz – 3 domande di ripasso\n/ripasso – le flashcard da ripassare\n/altre – 5 flashcard facoltative\n"
+                         "/ricordi – tre cose che ricordi dell'ultima lezione fatta\n/verifica – la verifica dei 30 giorni\n"
                          "/carta domanda :: risposta – crea una tua flashcard\n"
                          "/cerca Machiavelli – in quali lezioni compare\n/bilancio – il riepilogo della settimana\n"
                          "/appunti – i tuoi appunti di oggi (o /appunti s01g1)\n"
@@ -977,10 +1144,7 @@ def esegui(args, p, file_lezioni, adesso):
 
     if args and args.segna and re.fullmatch(r"s\d\dg[1-7](:[1-5])?", args.segna):
         id_s, _, voto = args.segna.partition(":")
-        voce = progressi["lezioni"].setdefault(id_s, {})
-        voce.setdefault("fatta", oggi.isoformat())
-        if voto:
-            voce["voto"] = int(voto)
+        segna_lezione(progressi, id_s, adesso, voto)
         tg.invia(f"🌐 Dal sito: <b>{id_s}</b> segnata come fatta" + (f", voto {voto}/5" if voto else "") + " ✅")
         cambiato = True
 
@@ -999,7 +1163,7 @@ def esegui(args, p, file_lezioni, adesso):
         cambiato = True
 
     if args and args.ripasso and re.fullmatch(r"[a-z0-9:=,;-]{1,6000}", args.ripasso):
-        cambiato |= applica_ripasso(tg, progressi, args.ripasso, oggi)
+        cambiato |= applica_ripasso(tg, progressi, args.ripasso, oggi, config, programma)
 
     id_oggi = a_id or id_del_giorno(oggi, config["data_inizio"])
     h, m = map(int, config.get("ora_invio", "07:00").split(":"))
@@ -1016,9 +1180,33 @@ def esegui(args, p, file_lezioni, adesso):
     else:
         print(f"[{p.nome}] nessun invio (oggi={oggi}, lezione={id_oggi}, già inviata={gia_inviata}, orario passato={orario_passato})")
 
+    # tre cose che ricordi: qualche ora dopo aver segnato la lezione, una volta al giorno
+    hr, mr = map(int, config.get("ora_richiamo", "18:30").split(":"))
+    if (not a_id and (hr, mr) <= (adesso.hour, adesso.minute) < (22, 0) and progressi.get("ultimo_richiamo") != oggi.isoformat()
+            and (da_ricordare := lezione_da_ricordare(progressi, adesso))):
+        chiedi_richiamo(tg, progressi, da_ricordare, config, programma, oggi)
+        progressi["ultimo_richiamo"] = oggi.isoformat()
+        cambiato = not prova
+
+    # verifica ogni 30 giorni: la mattina è pronta sul sito, la sera arriva qui al posto di quiz e flashcard
+    if not a_id and orario_passato and (nuova := crea_verifica(progressi, programma, carica_quiz(), oggi)):
+        tg.invia(f"🎓 <b>Oggi c'è la verifica dei {nuova['n'] * OGNI_GIORNI} giorni</b>: {len(nuova['domande'])} domande, due per "
+                 f"area. Falla quando vuoi sul sito (tra qualche minuto è pronta), oppure qui stasera alle "
+                 f"{config.get('ora_quiz', '20:30')}. Se la vuoi subito: /verifica",
+                 markup={"inline_keyboard": riga_sito(link_pagina(config, "verifica"), "🌐 Falla sul sito")})
+        cambiato = True
+    aperta = next((v for v in progressi.get("verifiche", [])[-1:] if not v.get("chiusa")), None)
+    if not a_id and aperta and (oggi - date.fromisoformat(aperta["data"])).days >= 3:
+        invia_esito(tg, progressi, aperta, config, programma)  # rimasta a metà: risultati con le risposte date
+        cambiato = True
+
     # ripasso serale, una volta al giorno dopo l'orario: quiz (se non già fatto sul sito) e flashcard in scadenza
     hq, mq = map(int, config.get("ora_quiz", "20:30").split(":"))
     sera = not a_id and (adesso.hour, adesso.minute) >= (hq, mq)
+    if sera and aperta and not aperta.get("chiusa") and not aperta.get("inviata"):
+        invia_verifica(tg, progressi, aperta)
+        progressi["ultimo_quiz"] = progressi["ultime_carte"] = oggi.isoformat()
+        cambiato = True
     if sera and progressi.get("ultimo_quiz") != oggi.isoformat():
         invia_quiz(tg, progressi, programma, oggi, config.get("domande_quiz", 3))
         if not prova:

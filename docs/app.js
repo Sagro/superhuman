@@ -106,7 +106,7 @@ function unisciSegnate() {
   for (const [id, v] of Object.entries(loc)) {
     const srv = S.prog[id];
     if (srv && (!v.voto || srv.voto === v.voto)) delete loc[id];       // il server è aggiornato
-    else S.prog[id] = { ...(srv || {}), fatta: (srv && srv.fatta) || v.fatta, ...(v.voto ? { voto: v.voto } : {}), inAttesa: true };
+    else S.prog[id] = { ...(srv || {}), fatta: (srv && srv.fatta) || v.fatta, ora: srv ? srv.ora : v.ora, ...(v.voto ? { voto: v.voto } : {}), inAttesa: true };
   }
   localStorage.setItem(chiave(CHIAVE_SEGNATE), JSON.stringify(loc));
 }
@@ -127,7 +127,7 @@ async function segna(id, voto) {
     const r = await avviaBot({ segna: voto ? `${id}:${voto}` : id });
     if (r.status === 204) {
       const loc = segnateLocali();
-      loc[id] = { fatta: OGGI, ...(voto ? { voto } : {}) };
+      loc[id] = { fatta: OGGI, ora: new Date().toTimeString().slice(0, 5), ...(voto ? { voto } : {}) };
       localStorage.setItem(chiave(CHIAVE_SEGNATE), JSON.stringify(loc));
       unisciSegnate();
       avviso = "ok";
@@ -236,6 +236,7 @@ function vistaOggi() {
   return `${hero}${parola ? boxParola(parola, false) : ""}
     <a class="card row" href="#/ripasso" style="text-decoration:none;color:inherit;justify-content:space-between">
       <span>🃏 <b>${daRipassare}</b> flashcard da ripassare</span><span class="muted">Ripassa →</span></a>
+    ${invitoRichiamo()}${invitoVerifica()}
     <h2 class="sec">Settimana ${sett}</h2>
     <div class="card list">${S.lezioni.filter(l => l.settimana === sett).map(voceLista).join("")}</div>`;
 }
@@ -365,7 +366,8 @@ async function vistaLezione(id) {
   const box = boxSegna(l);
   const parola = S.parole[id] ? boxParola(S.parole[id]) : "";
   const player = l.audio ? lettore(l) : "";
-  return `${testa}${player}${boxPrima(l)}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${boxAppunti(l)}${nav}`;
+  return `${testa}${player}${boxPrima(l)}<article class="lesson">${markdown(await r.text(), l.file.replace(/[^/]+$/, ""))}</article>${parola}${box}${S.prog[id] && l.area !== "ripasso"
+    ? `<p class="center"><a class="btn ghost" href="#/richiamo/${id}">💭 Tre cose che ricordi</a></p>` : ""}${boxAppunti(l)}${nav}`;
 }
 
 function vistaCalendario() {
@@ -534,12 +536,14 @@ function vistaProgressi() {
 // restano in "sh-rip" finché il bot non le ha registrate: vengono inviate a lotti con l'input
 // "ripasso" del workflow, e il lotto sparisce quando ripasso.json lo elenca tra quelli applicati.
 const CHIAVE_RIP = "sh-rip";
-const ripLocale = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_RIP)) || "[]");   // [{lotto, t: "c"|"q", id, e}]
+const ripLocale = () => JSON.parse(localStorage.getItem(chiave(CHIAVE_RIP)) || "[]");   // [{lotto, t, id, e}], t: c carta, q quiz, p prima di leggere, r richiamo (e = 0-3), v verifica
 const salvaRip = v => localStorage.setItem(chiave(CHIAVE_RIP), JSON.stringify(v));
 function pulisciRip() {
   const fatti = new Set(S.rip.lotti || []);
   salvaRip(ripLocale().filter(r => !r.lotto || !fatti.has(r.lotto)));
 }
+// un lotto senza conferma dopo mezz'ora si è perso per strada: si rimanda con lo stesso nome, e il bot scarta i doppioni
+const lottoPerso = () => ripLocale().find(r => r.lotto && Date.now() - (r.quando || 0) > 18e5)?.lotto;
 function statoRipasso() {               // stato del server + risposte non ancora registrate, in ordine
   const carte = structuredClone(S.rip.carte || {}), quiz = structuredClone(S.rip.quiz || {});
   for (const r of ripLocale()) {
@@ -548,7 +552,7 @@ function statoRipasso() {               // stato del server + risposte non ancor
       if (prima && prima.due > r.d && r.e) continue;   // ripetuta prima della scadenza: non sale di scatola
       const box = r.e ? Math.min((prima?.box || 0) + 1, 6) : 1;
       carte[r.id] = { box, due: aggiungiGiorni(r.d, INTERVALLI[box]), dal: prima ? prima.dal || "" : r.d };
-    } else if (r.t === "q") {
+    } else if (r.t === "q" || r.t === "v") {
       const q = quiz[r.id] = quiz[r.id] || {};
       q[r.e ? "giuste" : "sbagliate"] = (q[r.e ? "giuste" : "sbagliate"] || 0) + 1;
       Object.assign(q, { ultimo_esito: !!r.e, ultima: r.d });
@@ -556,27 +560,30 @@ function statoRipasso() {               // stato del server + risposte non ancor
   }
   return { carte, quiz };
 }
-function registraRip(t, id, e) { salvaRip([...ripLocale(), { t, id, e: e ? 1 : 0, d: OGGI }]); }
+function registraRip(t, id, e) { salvaRip([...ripLocale(), { t, id, e: +e, d: OGGI }]); }
 let invioRip = "";
 async function inviaRipasso() {
   const token = localStorage.getItem(CHIAVE_TOKEN);
-  const daInviare = ripLocale().filter(r => !r.lotto);
-  if (!token || !daInviare.length || invioRip === "invio") return;
-  const lotto = Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
+  const perso = lottoPerso(), daInviare = ripLocale().filter(r => perso ? r.lotto === perso : !r.lotto);
+  const nota = perso ? null : appuntiLocali().find(a => a.daInviare);   // la risposta al richiamo viaggia con il voto
+  if (!token || !(daInviare.length || nota) || invioRip === "invio") return;
+  const lotto = perso || Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
   const parte = t => daInviare.filter(r => r.t === t).map(r => `${r.id}:${r.e}`).join(",");
   const testo = [`lotto=${lotto}`, parte("c") && `carte=${parte("c")}`, parte("q") && `quiz=${parte("q")}`,
-    parte("p") && `prima=${parte("p")}`].filter(Boolean).join(";");
+    parte("p") && `prima=${parte("p")}`, parte("r") && `richiamo=${parte("r")}`, parte("v") && `verifica=${parte("v")}`].filter(Boolean).join(";");
   invioRip = "invio";
   try {
-    const r = await avviaBot({ ripasso: testo });
+    const r = await avviaBot({ ripasso: testo, ...(nota ? { appunto: `${nota.id}|${nota.testo}` } : {}) });
     if (r.status === 204) {
       let k = daInviare.length;   // le prime k senza lotto sono quelle inviate (le nuove si aggiungono in coda)
-      salvaRip(ripLocale().map(x => !x.lotto && k-- > 0 ? { ...x, lotto } : x));
+      salvaRip(ripLocale().map(x => x.lotto === lotto || (!perso && !x.lotto && k-- > 0) ? { ...x, lotto, quando: Date.now() } : x));
+      if (nota) localStorage.setItem(chiave(CHIAVE_APPUNTI), JSON.stringify(appuntiLocali().map(a =>
+        a.daInviare && a.id === nota.id && a.testo === nota.testo ? { ...a, daInviare: undefined } : a)));
       invioRip = "ok";
     } else if (r.status === 401) { localStorage.removeItem(CHIAVE_TOKEN); invioRip = "token-errato"; }
     else invioRip = `errore ${r.status}`;
   } catch { invioRip = "rete"; }
-  if (/^#\/(ripasso|quiz)/.test(location.hash)) render();
+  if (/^#\/(ripasso|quiz|verifica|richiamo)/.test(location.hash)) render();
 }
 function boxSincro() {
   const loc = ripLocale(), nonInviate = loc.filter(r => !r.lotto).length, inAttesa = loc.filter(r => r.lotto).length;
@@ -595,7 +602,8 @@ function boxSincro() {
 }
 const schedeRipasso = attiva => `<h1>Ripasso</h1><div class="seg">
   <a href="#/ripasso" class="${attiva === "ripasso" ? "on" : ""}">🃏 Flashcard</a>
-  <a href="#/quiz" class="${attiva === "quiz" ? "on" : ""}">🧠 Quiz</a></div>`;
+  <a href="#/quiz" class="${attiva === "quiz" ? "on" : ""}">🧠 Quiz</a>
+  <a href="#/verifica" class="${attiva === "verifica" ? "on" : ""}">🎓 Verifica</a></div>`;
 
 // stessa regola del bot (coda_carte in scripts/comune.py): prima le scadute, dalla più in ritardo,
 // poi le essenziali mai viste, dalla lezione più recente, al massimo carte_nuove al giorno
@@ -623,7 +631,7 @@ function vistaRipasso() {
       ${extra ? `<button class="btn ghost" data-extra>Altre 5 facoltative (${extra} disponibili)</button>` : ""}</div>${boxSincro()}${anki}`;
   }
   const c = coda[0];
-  return `${intro}<div class="card flash"><small>${esc(c.area === "mie" ? "La tua flashcard" : S.aree[c.area] || "Parola del giorno")} · <a href="#/lezione/${c.lezione}">lezione</a></small>
+  return `${intro}<div class="card flash"><small>${esc(c.area === "mie" ? "La tua flashcard" : c.area === "legami" ? "🔗 Collega due lezioni" : S.aree[c.area] || "Parola del giorno")} · ${c.altra ? `<a href="#/lezione/${c.altra}">prima lezione</a> · <a href="#/lezione/${c.lezione}">seconda</a>` : `<a href="#/lezione/${c.lezione}">lezione</a>`}</small>
     <div class="q">${inline(c.d)}</div>${mostra ? `<div class="a">${inline(c.r)}</div>` : ""}</div>
     ${mostra ? `<div class="answers"><button class="btn no" data-esito="0">Non la sapevo</button><button class="btn yes" data-esito="1">La sapevo</button></div>`
       : `<button class="btn" style="width:100%" data-mostra>Mostra la risposta</button>`}${boxSincro()}${anki}`;
@@ -683,13 +691,109 @@ function scegliOpzione(n) {
   registraRip("q", q.id, giusta);
 }
 
+// ---------- tre cose che ricordi (la stessa domanda che il bot fa qualche ora dopo la lezione) ----------
+function richiami() {
+  const out = { ...(S.rip.richiami || {}) };
+  for (const r of ripLocale()) if (r.t === "r") out[r.id] = { data: r.d, n: r.e };
+  return out;
+}
+function daRicordare() {   // stessa regola del bot (lezione_da_ricordare in scripts/comune.py), ma anche se già chiesta
+  const fatti = richiami(), ieri = aggiungiGiorni(OGGI, -1), limite = new Date(Date.now() - 3 * 36e5);
+  const ora = iso(limite) < iso(new Date()) ? "00:00" : limite.toTimeString().slice(0, 5);
+  return Object.entries(S.prog).filter(([id, p]) => !id.endsWith("g7") && fatti[id]?.n === undefined
+      && (p.fatta === ieri || (p.fatta === OGGI && (p.ora || "") <= ora)))
+    .sort(([a, x], [b, y]) => (y.fatta + (y.ora || "") + b).localeCompare(x.fatta + (x.ora || "") + a))[0]?.[0];
+}
+function invitoRichiamo() {
+  const l = S.lezioni.find(x => x.id === daRicordare());
+  return l ? `<a class="card row" href="#/richiamo/${l.id}" style="text-decoration:none;color:inherit;justify-content:space-between">
+    <span>💭 <b>Tre cose che ricordi</b> di «${esc(l.titolo)}»</span><span class="muted">Prova →</span></a>` : "";
+}
+let ricordo = null;   // { id, testo, punti }
+async function vistaRichiamo(id) {
+  const l = S.lezioni.find(x => x.id === id);
+  if (!l || !l.file) return `<p>Lezione non trovata.</p>`;
+  if (ricordo?.id !== id) ricordo = { id, testo: "", punti: false };
+  const testa = `${chipArea(l.area)}<h1>💭 Tre cose che ricordi</h1><p><b>${esc(l.titolo)}</b></p>`;
+  if (ricordo.voto !== undefined) return `${testa}<div class="card flash"><div class="q">${ricordo.voto} su 3</div>
+    <p class="muted">${ricordo.voto < 2 ? "È normale: averci provato aiuta già. Rileggi con calma le parti che ti erano sfuggite." : "Bene: riprenderle da solo, senza rileggere, è quello che le fissa."}</p>
+    <a class="btn" href="#/lezione/${id}">Rileggi la lezione</a></div>${boxSincro()}`;
+  if (!ricordo.punti) return `${testa}<div class="card appunti"><p style="margin-top:0">Senza riaprire la lezione: che cosa ti è rimasto? Scrivi tre cose, anche a metà. È lo sforzo di ripescarle che le fissa.</p>
+    <textarea id="ricordo" rows="5" maxlength="3000" placeholder="1. …\n2. …\n3. …">${esc(ricordo.testo)}</textarea>
+    <button class="btn" data-confronta>Confronta con i punti chiave</button></div>`;
+  const breve = (await (await fetch(l.file)).text()).match(/^## In breve\s*\n([\s\S]*?)(?=^## )/m)?.[1] || "";
+  const carte = S.cards.filter(c => c.lezione === id && c.ess && c.area === l.area);
+  return `${testa}${ricordo.testo ? `<div class="card"><small class="muted">Hai ricordato</small><p style="margin-bottom:0">${esc(ricordo.testo).replace(/\n/g, "<br>")}</p></div>` : ""}
+    <div class="card"><small class="muted">I punti chiave</small>${markdown(breve)}<ul>${carte.map(c => `<li>${inline(c.d)}<br><b>${inline(c.r)}</b></li>`).join("")}</ul></div>
+    <div class="card"><p style="margin-top:0">Quante cose giuste avevi ricordato?</p><div class="voti">${[0, 1, 2, 3].map(n => `<button class="voto" data-ricordate="${n}">${n}</button>`).join("")}</div></div>`;
+}
+function votaRicordo(n) {
+  registraRip("r", ricordo.id, n);
+  if (ricordo.testo) localStorage.setItem(chiave(CHIAVE_APPUNTI),
+    JSON.stringify([...appuntiLocali(), { id: ricordo.id, testo: ricordo.testo, data: OGGI, daInviare: true }]));
+  ricordo.voto = n;
+  inviaRipasso();
+}
+
+// ---------- verifica ogni 30 giorni (le domande le sceglie il bot: sono le stesse su Telegram) ----------
+function verifiche() {   // con le risposte date qui e non ancora registrate; vale la prima risposta
+  const v = structuredClone(S.rip.verifiche || []);
+  for (const r of ripLocale()) if (r.t === "v") {
+    const x = v.findLast(y => y.domande.includes(r.id));
+    if (x && !(r.id in x.esiti)) x.esiti[r.id] = r.e;
+  }
+  return v;
+}
+const domandeMancanti = v => v.chiusa ? [] : v.domande.filter(d => !(d in v.esiti) && S.quiz.some(q => q.id === d));
+function invitoVerifica() {
+  const v = verifiche().at(-1), n = v ? domandeMancanti(v).length : 0;
+  return n ? `<a class="card row" href="#/verifica" style="text-decoration:none;color:inherit;justify-content:space-between">
+    <span>🎓 <b>Verifica dei ${v.n * 30} giorni</b>: ${n} domande</span><span class="muted">Inizia →</span></a>` : "";
+}
+const percento = e => Math.round(100 * e.reduce((a, b) => a + b, 0) / e.length);
+function esitoVerifica(v, prima) {
+  const lez = Object.fromEntries(S.lezioni.map(l => [l.id, l])), di = q => lez[q.replace(/-[^-]*$/, "")];
+  const voci = Object.entries(v.esiti), titolo = `Verifica dei ${v.n * 30} giorni`;
+  if (!voci.length) return `<div class="card"><b>${titolo}</b><p class="muted">Saltata.</p></div>`;
+  const righe = Object.entries(S.aree).map(([a, nome]) => {
+    const e = voci.filter(([q]) => di(q).area === a).map(x => x[1]);
+    return e.length ? `<div class="arearow"><span><i class="dot" style="background:${colore(a)}"></i> ${esc(nome)}</span>
+      <span class="muted">${e.reduce((x, y) => x + y, 0)}/${e.length}</span><div class="bar"><div style="width:${percento(e)}%;background:${colore(a)}"></div></div></div>` : "";
+  }).join("");
+  const mese = aggiungiGiorni(v.data, -30), rec = voci.filter(([q]) => di(q).data >= mese).map(x => x[1]), vec = voci.filter(([q]) => di(q).data < mese).map(x => x[1]);
+  const riprendere = [...new Set(voci.filter(x => !x[1]).map(([q]) => di(q)))];
+  return `<div class="card"><div class="q" style="font-size:22px"><b>${voci.filter(x => x[1]).length}/${voci.length}</b> · ${percento(voci.map(x => x[1]))}%</div>
+      <p class="muted">${titolo}, ${v.data.split("-").reverse().join("/")}${prima && Object.keys(prima.esiti).length ? ` · la volta prima ${percento(Object.values(prima.esiti))}%` : ""}
+      ${rec.length && vec.length ? `<br>Lezioni dell'ultimo mese ${percento(rec)}% · più vecchie ${percento(vec)}%` : ""}</p>${righe}</div>
+    ${riprendere.length ? `<h2 class="sec">Da riprendere</h2><div class="card list">${riprendere.map(voceLista).join("")}</div>` : ""}`;
+}
+let sceltaVerifica = null;   // { q, scelta }: la domanda appena risposta, finché non si preme Avanti
+function vistaVerifica() {
+  const tutte = verifiche(), v = tutte.at(-1), intro = schedeRipasso("verifica");
+  const mancano = v ? domandeMancanti(v) : [];
+  if (sceltaVerifica || mancano.length) {
+    const id = sceltaVerifica?.q || mancano[0], q = S.quiz.find(x => x.id === id), scelta = sceltaVerifica?.scelta;
+    const opzioni = [q.giusta, ...q.sbagliate].sort((a, b) => ordine(a + q.id) - ordine(b + q.id));   // mescolate, ma sempre uguali
+    return `${intro}<p class="muted">Verifica dei ${v.n * 30} giorni · domanda ${v.domande.indexOf(id) + 1} di ${v.domande.length} · senza guardare le lezioni</p>
+      <div class="card"><p class="domanda">${esc(q.domanda)}</p><div class="opzioni">${opzioni.map(o =>
+        `<button class="opzione${scelta === undefined ? "" : o === q.giusta ? " giusta" : o === scelta ? " sbagliata" : " spenta"}" ${scelta === undefined ? "" : "disabled"} data-verifica="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      ${scelta === undefined ? "" : `<p class="spiega">${scelta === q.giusta ? "✅ Giusto." : "❌ Era: <b>" + esc(q.giusta) + "</b>."} ${esc(q.spiegazione || "")}</p>
+        <button class="btn" style="width:100%" data-verifica-avanti>${mancano.length ? "Avanti" : "Vedi i risultati"}</button>`}</div>${boxSincro()}`;
+  }
+  const inizio = S.lezioni[0].data, passati = Math.round((new Date(OGGI + "T12:00:00") - new Date(inizio + "T12:00:00")) / 864e5);
+  const prossima = aggiungiGiorni(inizio, Math.max(1, Math.floor(passati / 30) + 1) * 30);
+  return `${intro}<p class="muted">Ogni 30 giorni due domande per area sulle lezioni che hai fatto, comprese quelle vecchie: così vedi che cosa è rimasto davvero. La prossima è ${dataIt(prossima)}.</p>
+    ${tutte.map((x, i) => esitoVerifica(x, tutte[i - 1])).reverse().join("")}${tutte.length ? boxSincro() : ""}`;
+}
+const ordine = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+
 // ---------- router ----------
 async function render() {
   const [, vista = "oggi", arg] = (location.hash || "#/oggi").split("/");
-  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : vista === "quiz" ? "ripasso" : vista)));
-  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, quiz: vistaQuiz, tempo: vistaTempo, mappa: vistaMappa };
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (vista === "lezione" ? "" : vista === "mappa" ? "tempo" : ["quiz", "verifica", "richiamo"].includes(vista) ? "ripasso" : vista)));
+  const viste = { oggi: vistaOggi, calendario: vistaCalendario, archivio: vistaArchivio, progressi: vistaProgressi, ripasso: vistaRipasso, quiz: vistaQuiz, verifica: vistaVerifica, tempo: vistaTempo, mappa: vistaMappa };
   try {
-    $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : await (viste[vista] || vistaOggi)();
+    $app.innerHTML = vista === "lezione" ? await vistaLezione(arg) : vista === "richiamo" ? await vistaRichiamo(arg) : await (viste[vista] || vistaOggi)();
     if (vista === "mappa") disegnaMappa();
   } catch (e) {
     $app.innerHTML = `<p class="muted">Errore nel caricamento: ${esc(e.message)}</p>`;
@@ -717,6 +821,15 @@ $app.addEventListener("click", e => {
     t.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === t));
   }
   if (t.dataset.salvaAppunto) salvaAppunto(t.dataset.salvaAppunto);
+  if (t.hasAttribute("data-confronta")) { ricordo.testo = document.getElementById("ricordo").value.trim(); ricordo.punti = true; render(); }
+  if (t.dataset.ricordate) { votaRicordo(+t.dataset.ricordate); render(); }
+  if (t.dataset.verifica) {
+    const id = domandeMancanti(verifiche().at(-1))[0], q = S.quiz.find(x => x.id === id);
+    registraRip("v", id, t.dataset.verifica === q.giusta);
+    sceltaVerifica = { q: id, scelta: t.dataset.verifica };
+    render();
+  }
+  if (t.hasAttribute("data-verifica-avanti")) { sceltaVerifica = null; if (!domandeMancanti(verifiche().at(-1)).length) inviaRipasso(); render(); }
   if (t.hasAttribute("data-mostra")) { mostra = true; render(); }
   if (t.hasAttribute("data-extra")) { coda = codaCarte().extra.slice(0, 5); mostra = false; render(); }
   if (t.dataset.esito) { rispondi(t.dataset.esito === "1"); render(); }
@@ -732,7 +845,7 @@ $app.addEventListener("input", async e => {
   const tmp = document.createElement("div"); tmp.innerHTML = await vistaArchivio();
   document.getElementById("risultati").replaceWith(tmp.querySelector("#risultati"));
 });
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; avvisoAppunto = ""; if (location.hash !== "#/quiz") giro = null; inviaRipasso(); render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); avviso = ""; avvisoAppunto = ""; if (location.hash !== "#/quiz") giro = null; sceltaVerifica = ricordo = null; inviaRipasso(); render(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) inviaRipasso(); });   // app chiusa a metà ripasso
 
 // sito installabile e leggibile senza rete: le lezioni di ieri, oggi e dei prossimi 7 giorni restano sul telefono

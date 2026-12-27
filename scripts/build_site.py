@@ -123,7 +123,8 @@ def main():
         scrivi(f"utenti/{nome}/ripasso.json", {"carte": progressi.get("carte", {}), "quiz": progressi.get("quiz", {}),
                                                "ultimo_quiz": progressi.get("ultimo_quiz"), "lotti": progressi.get("lotti_web", []),
                                                "storico": progressi.get("storico", {}),
-                                               "carte_mie": progressi.get("carte_mie", []), "prima": progressi.get("prima", {})})
+                                               "carte_mie": progressi.get("carte_mie", []), "prima": progressi.get("prima", {}),
+                                               "richiami": progressi.get("richiami", {}), "verifiche": progressi.get("verifiche", [])})
     # compatibilità: le versioni del sito già salvate sui telefoni leggono ancora i file del primo profilo qui
     primo = next(iter(profili()))
     for nome_file in ("progressi.json", "appunti.json", "ripasso.json"):
