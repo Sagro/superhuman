@@ -1,7 +1,7 @@
 {
  "telegram_offset": 359336403,
  "diagnostica": {
-  "quando": "2026-12-28 19:31",
+  "quando": "2026-12-28 21:15",
   "errori": [
    "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
