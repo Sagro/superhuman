@@ -559,13 +559,16 @@
  "richiami": {
   "s02g6": {
    "data": "2026-12-27"
+  },
+  "s03g1": {
+   "data": "2026-12-29"
   }
  },
  "richiamo_aperto": {
-  "id": "s02g6",
-  "data": "2026-12-27"
+  "id": "s03g1",
+  "data": "2026-12-29"
  },
- "ultimo_richiamo": "2026-12-27",
+ "ultimo_richiamo": "2026-12-29",
  "lotti_web": [
   "ds4aye"
  ]
