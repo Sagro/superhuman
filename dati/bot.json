@@ -1,9 +1,10 @@
 {
  "telegram_offset": 359336436,
  "diagnostica": {
-  "quando": "2026-12-30 18:31",
+  "quando": "2026-12-30 19:05",
   "errori": [
-   "RuntimeError: Telegram ha rifiutato il messaggio: {'ok': False, 'description': 'URLError: <urlopen error [Errno 104] Connection reset by peer>'}"
+   "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "getUpdates: URLError: <urlopen error [Errno 104] Connection reset by peer>"
   ],
   "messaggi_da_altre_chat": 0
  }
