@@ -646,15 +646,18 @@
   },
   "s03g2": {
    "data": "2026-12-30"
+  },
+  "s03g3": {
+   "data": "2026-12-31"
   }
  },
- "ultimo_richiamo": "2026-12-30",
+ "ultimo_richiamo": "2026-12-31",
  "lotti_web": [
   "ds4aye",
   "57p8pj"
  ],
  "richiamo_aperto": {
-  "id": "s03g2",
-  "data": "2026-12-30"
+  "id": "s03g3",
+  "data": "2026-12-31"
  }
 }
