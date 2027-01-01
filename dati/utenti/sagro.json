@@ -717,7 +717,9 @@
   "s03g3-1": 1,
   "s03g3-2": 0,
   "s01g3-1": 0,
-  "s01g3-2": 1
+  "s01g3-2": 1,
+  "s03g4-1": 1,
+  "s03g4-2": 0
  },
  "ultimo_bilancio": "2026-12-27",
  "verifiche": [],
@@ -741,7 +743,8 @@
   "57p8pj",
   "wj74nb",
   "qqq44j",
-  "ai5q7f"
+  "ai5q7f",
+  "m4jksr"
  ],
  "richiamo_aperto": {
   "id": "s03g3",
