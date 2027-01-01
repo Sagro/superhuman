@@ -74,7 +74,7 @@
    "voto": 4
   }
  },
- "ultimo_quiz": "2026-12-31",
+ "ultimo_quiz": "2027-01-01",
  "storico": {
   "2026-12-13": {
    "errori": 8
@@ -185,6 +185,10 @@
    "c": [
     7,
     10
+   ],
+   "q": [
+    3,
+    5
    ]
   }
  },
@@ -400,9 +404,10 @@
    "ultimo_esito": true
   },
   "s01g4-4": {
-   "ultima": "2026-12-28",
+   "ultima": "2027-01-01",
    "giuste": 1,
-   "ultimo_esito": true
+   "ultimo_esito": false,
+   "sbagliate": 1
   },
   "s01g5-1": {
    "ultima": "2026-12-26",
@@ -410,12 +415,15 @@
    "ultimo_esito": true
   },
   "s01g4-1": {
-   "ultima": "2026-12-30",
+   "ultima": "2027-01-01",
    "giuste": 1,
-   "ultimo_esito": true
+   "ultimo_esito": false,
+   "sbagliate": 1
   },
   "s01g3-1": {
-   "ultima": "2026-12-30"
+   "ultima": "2027-01-01",
+   "giuste": 1,
+   "ultimo_esito": true
   },
   "s01g6-2": {
    "ultima": "2026-12-26",
@@ -431,8 +439,8 @@
    "ultimo_esito": true
   },
   "s01g4-2": {
-   "ultima": "2026-12-20",
-   "giuste": 1,
+   "ultima": "2027-01-01",
+   "giuste": 2,
    "ultimo_esito": true
   },
   "s01g6-3": {
@@ -446,8 +454,8 @@
    "ultimo_esito": true
   },
   "parola-s01g2": {
-   "ultima": "2026-12-28",
-   "giuste": 1,
+   "ultima": "2027-01-01",
+   "giuste": 2,
    "ultimo_esito": true
   },
   "s02g1-4": {
@@ -744,7 +752,8 @@
   "wj74nb",
   "qqq44j",
   "ai5q7f",
-  "m4jksr"
+  "m4jksr",
+  "hzuoyj"
  ],
  "richiamo_aperto": {
   "id": "s03g3",
