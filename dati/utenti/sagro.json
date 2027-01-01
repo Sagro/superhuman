@@ -661,7 +661,9 @@
   "s03g2-1": 1,
   "s03g2-2": 0,
   "s03g3-1": 1,
-  "s03g3-2": 0
+  "s03g3-2": 0,
+  "s01g3-1": 0,
+  "s01g3-2": 1
  },
  "ultimo_bilancio": "2026-12-27",
  "verifiche": [],
@@ -682,7 +684,8 @@
  "ultimo_richiamo": "2026-12-31",
  "lotti_web": [
   "ds4aye",
-  "57p8pj"
+  "57p8pj",
+  "wj74nb"
  ],
  "richiamo_aperto": {
   "id": "s03g3",
