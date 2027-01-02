@@ -84,7 +84,7 @@
    "voto": 5
   }
  },
- "ultimo_quiz": "2027-01-01",
+ "ultimo_quiz": "2027-01-02",
  "storico": {
   "2026-12-13": {
    "errori": 8
@@ -202,7 +202,7 @@
    ]
   }
  },
- "ultime_carte": "2027-01-01",
+ "ultime_carte": "2027-01-02",
  "quiz_aperti": {
   "5841543980877088046": {
    "q": "s01g1-4",
@@ -317,6 +317,18 @@
   "5884484011635509111": {
    "q": "s02g6-2",
    "giusta": 3
+  },
+  "5893004496606332147": {
+   "q": "s01g4-4",
+   "giusta": 0
+  },
+  "5893004496606332148": {
+   "q": "s01g4-1",
+   "giusta": 1
+  },
+  "5893004496606332149": {
+   "q": "s02g5-1",
+   "giusta": 0
   }
  },
  "quiz": {
@@ -382,7 +394,7 @@
    "ultimo_esito": true
   },
   "s01g4-4": {
-   "ultima": "2027-01-01",
+   "ultima": "2027-01-02",
    "giuste": 1,
    "ultimo_esito": false,
    "sbagliate": 1
@@ -393,7 +405,7 @@
    "ultimo_esito": true
   },
   "s01g4-1": {
-   "ultima": "2027-01-01",
+   "ultima": "2027-01-02",
    "giuste": 1,
    "ultimo_esito": false,
    "sbagliate": 1
@@ -489,6 +501,9 @@
    "ultima": "2027-01-01",
    "giuste": 1,
    "ultimo_esito": true
+  },
+  "s02g5-1": {
+   "ultima": "2027-01-02"
   }
  },
  "ultimo_promemoria": "2026-12-31",
