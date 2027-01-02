@@ -730,9 +730,12 @@
   },
   "s03g3": {
    "data": "2026-12-31"
+  },
+  "s03g5": {
+   "data": "2027-01-02"
   }
  },
- "ultimo_richiamo": "2026-12-31",
+ "ultimo_richiamo": "2027-01-02",
  "lotti_web": [
   "ds4aye",
   "57p8pj",
@@ -743,7 +746,7 @@
   "hzuoyj"
  ],
  "richiamo_aperto": {
-  "id": "s03g3",
-  "data": "2026-12-31"
+  "id": "s03g5",
+  "data": "2027-01-02"
  }
 }
